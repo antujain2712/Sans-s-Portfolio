@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portfolio of Sanskriti Jain: interior designer, stylist and 3D visualiser based in Mumbai.">
+<meta name="description" content="Portfolio of Sanskriti Jain: creative director, game designer and interior stylist based in Mumbai.">
 <meta property="og:title" content="Sanskriti Jain - Portfolio">
-<meta property="og:description" content="Interior designer, stylist and 3D visualiser. Mumbai.">
+<meta property="og:description" content="Creative director, game designer and interior stylist. Mumbai.">
 <meta property="og:image" content="roha-01.jpg">
 <meta name="color-scheme" content="light dark">
 <title>Sanskriti Jain - Portfolio</title>
@@ -44,7 +44,8 @@ header.top .r{display:flex;gap:28px}
 
 /* hero */
 .hero{padding-top:clamp(70px,14vw,170px);padding-bottom:clamp(56px,8vw,110px)}
-.hero .tag{margin-bottom:22px}
+.hero .tag{margin-bottom:22px;color:var(--ink);color:var(--topfg)}
+.hero .name{font-family:var(--display);font-weight:900;font-size:clamp(48px,6.4vw,96px);line-height:.88;letter-spacing:-.005em;text-transform:uppercase;margin:0 0 22px}
 .hero p.lede{max-width:56ch}
 .hlinks{display:flex;gap:24px;margin-top:22px}
 .hlinks a{border-bottom:1px solid var(--ink);padding-bottom:2px}
@@ -59,14 +60,14 @@ html.dk{--topfg:#F4F2F8;--topmuted:#B9B4C4}
 .hero,.strip{color:var(--ink);color:var(--topfg)}
 html.dk header.top,html.dk .hero,html.dk .strip{text-shadow:0 0 3px rgba(18,15,23,.95),0 0 9px rgba(18,15,23,.9)}
 header.top .m,.hero .m,.strip .m,.strip .n,.strip .ct{color:var(--muted);color:var(--topmuted)}
-.hero .pad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px;align-items:start}
+.hero .pad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:40px;align-items:start}
 .herotext{position:relative;z-index:0}
-.herotext::before{content:"";position:absolute;inset:-70px -110px -70px -70px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(18,15,23,.94) 62%,rgba(18,15,23,0));opacity:calc(1 - var(--p))}
+.herotext::before{content:"";position:absolute;inset:-110px -110px -80px -80px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(18,15,23,.94) 62%,rgba(18,15,23,0));opacity:calc(1 - var(--p))}
 .hero .hlinks a{border-bottom-color:currentColor}
 .me{margin:0}
 .me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;background:#fff}
 .me figcaption{margin-top:10px;display:flex;justify-content:space-between;gap:12px}
-@media(max-width:800px){.hero .pad{grid-template-columns:1fr}.me{max-width:230px}.herotext::before{inset:-30px -20px}}
+@media(max-width:800px){.hero .pad{grid-template-columns:1fr}.me{max-width:150px}.herotext::before{inset:-30px -20px}}
 
 /* index strip */
 .strip{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;padding:26px max(16px,env(safe-area-inset-left,0px)) 34px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
@@ -165,11 +166,11 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
 
 <section class="hero"><div class="pad">
   <div class="herotext">
-  <p class="tag m rise">Interior designer / stylist / 3D visualiser / 2026</p>
-  <p class="lede rise d1">Sanskriti Jain. I style, plan and render spaces that make people feel something. B.Des Interior Design, ISDI Atlas SkillTech University, with study at Parsons. Most recently Interior Stylist at West Elm India. Before that I took homes in Mumbai from 3D to site at The Last Goldfish.</p>
-  <p class="hlinks rise d2"><a href="Sanskriti-Jain-Resume.pdf" download="Sanskriti-Jain-Resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/sanskriti-jain-27b2321b9" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/s4nsxzy" target="_blank" rel="noopener">Instagram</a><a href="#contact">Email</a></p>
+  <p class="name rise">Sanskriti Jain</p>
+  <p class="tag rise d1">Interior designer / stylist / 3D visualiser</p>
+  <p class="lede rise d1">Creative director, game designer, interior stylist. Trained in interior design, curious about everything else. I learn fast, I think in ideas, and I act before I overthink. Give me five projects at once and I’m happiest.</p>
   </div>
-  <figure class="me rise d3"><img src="portrait.jpg" width="900" height="1088" alt="Portrait of Sanskriti Jain"><figcaption><span>Sanskriti Jain</span><span class="m">Mumbai</span></figcaption></figure>
+  <figure class="me rise d3"><img src="portrait-2.jpg" width="800" height="1000" alt="Portrait of Sanskriti Jain"><figcaption><span>Sanskriti Jain</span><span class="m">Mumbai</span></figcaption></figure>
 </div></section>
 
 <div class="strip rise d2" aria-label="Index of work">
