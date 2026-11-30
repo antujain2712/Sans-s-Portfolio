@@ -112,6 +112,8 @@ header.top .r{display:flex;gap:28px}
 @media(max-width:900px){.gal{columns:2}}
 @media(max-width:560px){.gal{columns:1}}
 .credit{margin-top:34px}
+#mono .big{font-size:clamp(40px,5.2vw,84px)}
+section[id]{scroll-margin-top:56px}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);display:none;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px))}
 .lb.on{display:flex}
@@ -132,7 +134,7 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
 
 
 <header class="top"><div class="pad">
-  <nav><a href="#interiors">Interiors</a><a href="#work">3D worlds</a><a href="#equal-fields">Equal Fields</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#interiors">Interiors</a><a href="#mono">Mono</a><a href="#work">3D worlds</a><a href="#equal-fields">Equal Fields</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   <div class="r"><span class="m">Mumbai</span><span class="m">Open to relocate</span></div>
 </div></header>
 
@@ -142,10 +144,11 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
 </div></section>
 
 <div class="strip rise d2" aria-label="Index of work">
-  <a class="chip" href="#roha"><span class="n">01</span><span class="th"><img src="roha-01.jpg" alt="" loading="lazy"></span><span class="ct">Roha Villa</span></a>
-  <a class="chip" href="#kala"><span class="n">02</span><span class="th"><img src="kala-01.jpg" alt="" loading="lazy"></span><span class="ct">Kala</span></a>
-  <a class="chip" href="#deco"><span class="n">03</span><span class="th"><img src="deco-01.jpg" alt="" loading="lazy"></span><span class="ct">Deco</span></a>
-  <a class="chip" href="#work"><span class="n">04</span><span class="th"><img src="fountain-meadow.jpg" alt="" loading="lazy"></span><span class="ct">3D worlds</span></a>
+  <a class="chip" href="#roha"><span class="n">01</span><span class="th"><img src="roha-01.jpg" width="1200" height="1638" alt="" loading="lazy"></span><span class="ct">Roha Villa</span></a>
+  <a class="chip" href="#kala"><span class="n">02</span><span class="th"><img src="kala-01.jpg" width="1200" height="1618" alt="" loading="lazy"></span><span class="ct">Kala</span></a>
+  <a class="chip" href="#deco"><span class="n">03</span><span class="th"><img src="deco-01.jpg" width="1200" height="1595" alt="" loading="lazy"></span><span class="ct">Deco</span></a>
+  <a class="chip" href="#mono"><span class="n">04</span><span class="th"><img src="mono-grid-1.jpg" width="1200" height="2135" alt="" loading="lazy"></span><span class="ct">Mono</span></a>
+  <a class="chip" href="#work"><span class="n">05</span><span class="th"><img src="fountain-meadow.jpg" alt="" loading="lazy"></span><span class="ct">3D worlds</span></a>
 </div>
 
 <div id="interiors"></div>
@@ -156,19 +159,19 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
     <div class="c3"><p>A brick-and-timber villa built as a quiet place away from the script. The architecture is by S.alt Studio. Everything inside it was chosen and styled by me and my team at West Elm India: the furniture, the linens, the accessories and the final styling.</p><p>I worked on the project from first selection through to the shoot day, when the rooms were finished and photographed.</p></div>
   </div>
   <div class="gal">
-    <figure><img src="roha-01.jpg" alt="Roha Villa interior photograph 1" loading="lazy"></figure>
+    <figure><img src="roha-01.jpg" width="1200" height="1638" alt="Roha Villa interior photograph 1" loading="lazy"></figure>
     <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="roha-clip.jpg" data-src="roha-clip.mp4" data-fallback="roha-clip.webp" data-alt="Walkthrough of the Roha Villa living area" aria-label="Walkthrough of the Roha Villa living area"></video></figure>
-    <figure><img src="roha-02.jpg" alt="Roha Villa interior photograph 2" loading="lazy"></figure>
-    <figure><img src="roha-03.jpg" alt="Roha Villa interior photograph 3" loading="lazy"></figure>
-    <figure><img src="roha-04.jpg" alt="Roha Villa interior photograph 4" loading="lazy"></figure>
-    <figure><img src="roha-05.jpg" alt="Roha Villa interior photograph 5" loading="lazy"></figure>
-    <figure><img src="roha-06.jpg" alt="Roha Villa interior photograph 6" loading="lazy"></figure>
-    <figure><img src="roha-07.jpg" alt="Roha Villa interior photograph 7" loading="lazy"></figure>
-    <figure><img src="roha-08.jpg" alt="Roha Villa interior photograph 8" loading="lazy"></figure>
-    <figure><img src="roha-09.jpg" alt="Roha Villa interior photograph 9" loading="lazy"></figure>
-    <figure><img src="roha-10.jpg" alt="Roha Villa interior photograph 10" loading="lazy"></figure>
-    <figure><img src="roha-11.jpg" alt="Roha Villa interior photograph 11" loading="lazy"></figure>
-    <figure><img src="roha-12.jpg" alt="Roha Villa interior photograph 12" loading="lazy"></figure>
+    <figure><img src="roha-02.jpg" width="1200" height="1743" alt="Roha Villa interior photograph 2" loading="lazy"></figure>
+    <figure><img src="roha-03.jpg" width="1200" height="1625" alt="Roha Villa interior photograph 3" loading="lazy"></figure>
+    <figure><img src="roha-04.jpg" width="1200" height="1606" alt="Roha Villa interior photograph 4" loading="lazy"></figure>
+    <figure><img src="roha-05.jpg" width="1200" height="1506" alt="Roha Villa interior photograph 5" loading="lazy"></figure>
+    <figure><img src="roha-06.jpg" width="1200" height="1659" alt="Roha Villa interior photograph 6" loading="lazy"></figure>
+    <figure><img src="roha-07.jpg" width="1200" height="1390" alt="Roha Villa interior photograph 7" loading="lazy"></figure>
+    <figure><img src="roha-08.jpg" width="1200" height="1665" alt="Roha Villa interior photograph 8" loading="lazy"></figure>
+    <figure><img src="roha-09.jpg" width="1200" height="1625" alt="Roha Villa interior photograph 9" loading="lazy"></figure>
+    <figure><img src="roha-10.jpg" width="1200" height="1629" alt="Roha Villa interior photograph 10" loading="lazy"></figure>
+    <figure><img src="roha-11.jpg" width="1200" height="1314" alt="Roha Villa interior photograph 11" loading="lazy"></figure>
+    <figure><img src="roha-12.jpg" width="1200" height="1713" alt="Roha Villa interior photograph 12" loading="lazy"></figure>
   </div>
 </div></section>
 <section class="sec proj" id="kala"><div class="pad">
@@ -178,12 +181,12 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
     <div class="c3"><p>A Mumbai home completed from the ground up, with handcrafted furniture made for the rooms and a palette of timber, terrazzo and soft floral wallpaper.</p><p>This house was under me for most of the project. I took it from 3D to selection, checked sizes, sourced the products, followed them to site and made sure everything came together. I spoke to the clients directly and had room to make some design decisions.</p></div>
   </div>
   <div class="gal">
-    <figure><img src="kala-01.jpg" alt="Kala interior photograph 1" loading="lazy"></figure>
+    <figure><img src="kala-01.jpg" width="1200" height="1618" alt="Kala interior photograph 1" loading="lazy"></figure>
     <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="kala-clip.jpg" data-src="kala-clip.mp4" data-fallback="kala-clip.webp" data-alt="Walkthrough of the Kala home" aria-label="Walkthrough of the Kala home"></video></figure>
-    <figure><img src="kala-02.jpg" alt="Kala interior photograph 2" loading="lazy"></figure>
-    <figure><img src="kala-03.jpg" alt="Kala interior photograph 3" loading="lazy"></figure>
-    <figure><img src="kala-04.jpg" alt="Kala interior photograph 4" loading="lazy"></figure>
-    <figure><img src="kala-05.jpg" alt="Kala interior photograph 5" loading="lazy"></figure>
+    <figure><img src="kala-02.jpg" width="1200" height="1546" alt="Kala interior photograph 2" loading="lazy"></figure>
+    <figure><img src="kala-03.jpg" width="1200" height="1677" alt="Kala interior photograph 3" loading="lazy"></figure>
+    <figure><img src="kala-04.jpg" width="1200" height="1610" alt="Kala interior photograph 4" loading="lazy"></figure>
+    <figure><img src="kala-05.jpg" width="1200" height="1678" alt="Kala interior photograph 5" loading="lazy"></figure>
   </div>
 </div></section>
 <section class="sec proj" id="deco"><div class="pad">
@@ -193,21 +196,45 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
     <div class="c3"><p>A 3,000 sq. ft. residence in an Art Deco building on Marine Drive. Warm timber, patinated brass in the kitchen, and bathtubs, basins and counters cast on site.</p><p>Like Kala, this house was under me for most of the project. I handled it from 3D through to selection, sizing, sourcing and installation on site, worked directly with the clients and made some of the design decisions.</p></div>
   </div>
   <div class="gal">
-    <figure><img src="deco-01.jpg" alt="Deco interior photograph 1" loading="lazy"></figure>
+    <figure><img src="deco-01.jpg" width="1200" height="1595" alt="Deco interior photograph 1" loading="lazy"></figure>
     <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="deco-clip.jpg" data-src="deco-clip.mp4" data-fallback="deco-clip.webp" data-alt="Walkthrough of the Deco residence" aria-label="Walkthrough of the Deco residence"></video></figure>
-    <figure><img src="deco-02.jpg" alt="Deco interior photograph 2" loading="lazy"></figure>
-    <figure><img src="deco-03.jpg" alt="Deco interior photograph 3" loading="lazy"></figure>
-    <figure><img src="deco-04.jpg" alt="Deco interior photograph 4" loading="lazy"></figure>
-    <figure><img src="deco-05.jpg" alt="Deco interior photograph 5" loading="lazy"></figure>
-    <figure><img src="deco-06.jpg" alt="Deco interior photograph 6" loading="lazy"></figure>
-    <figure><img src="deco-07.jpg" alt="Deco interior photograph 7" loading="lazy"></figure>
-    <figure><img src="deco-08.jpg" alt="Deco interior photograph 8" loading="lazy"></figure>
-    <figure><img src="deco-09.jpg" alt="Deco interior photograph 9" loading="lazy"></figure>
-    <figure><img src="deco-10.jpg" alt="Deco interior photograph 10" loading="lazy"></figure>
-    <figure><img src="deco-11.jpg" alt="Deco interior photograph 11" loading="lazy"></figure>
-    <figure><img src="deco-12.jpg" alt="Deco interior photograph 12" loading="lazy"></figure>
+    <figure><img src="deco-02.jpg" width="1200" height="1487" alt="Deco interior photograph 2" loading="lazy"></figure>
+    <figure><img src="deco-03.jpg" width="1200" height="1600" alt="Deco interior photograph 3" loading="lazy"></figure>
+    <figure><img src="deco-04.jpg" width="1200" height="1469" alt="Deco interior photograph 4" loading="lazy"></figure>
+    <figure><img src="deco-05.jpg" width="1200" height="1470" alt="Deco interior photograph 5" loading="lazy"></figure>
+    <figure><img src="deco-06.jpg" width="1200" height="1472" alt="Deco interior photograph 6" loading="lazy"></figure>
+    <figure><img src="deco-07.jpg" width="1200" height="1497" alt="Deco interior photograph 7" loading="lazy"></figure>
+    <figure><img src="deco-08.jpg" width="1200" height="1688" alt="Deco interior photograph 8" loading="lazy"></figure>
+    <figure><img src="deco-09.jpg" width="1200" height="1517" alt="Deco interior photograph 9" loading="lazy"></figure>
+    <figure><img src="deco-10.jpg" width="1200" height="1671" alt="Deco interior photograph 10" loading="lazy"></figure>
+    <figure><img src="deco-11.jpg" width="1200" height="1723" alt="Deco interior photograph 11" loading="lazy"></figure>
+    <figure><img src="deco-12.jpg" width="1200" height="1622" alt="Deco interior photograph 12" loading="lazy"></figure>
   </div>
   <p class="m credit">Project photographs courtesy of S.alt Studio and The Last Goldfish.</p>
+</div></section>
+<section class="sec proj" id="mono"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">04 / Media / Mono Architecture</p><p class="big">Mono<br>Architecture</p></div>
+    <div class="meta"><div><p class="m">Role</p><p>Creative Producer and Designer, senior-most on the shoot days</p></div><div><p class="m">Studio</p><p>Mono Architecture, architecture and design media</p></div><div><p class="m">Scope</p><p>Set styling, sourcing, scripts, creatives, social media, two print editions</p></div><div><p class="m">Guests</p><p>25+ of India’s leading designers</p></div></div>
+    <div class="c3"><p>I styled the sets for Mono’s talk shows. With my team I decided where each chair goes, which rug to use, what the background should be and where every piece sits, then sourced the materials and had them on site for the day.</p><p>I also wrote the talk-show scripts, the questionnaires and the games. I hosted the designers on shoot days, took them around, introduced them to our sponsors and made sure they had everything they needed. I have worked with more than 25 of the best designers in India.</p><p>On the creative side I pulled references, selected the creatives and ran the photo shoots and reels for social media, keeping the talk show and the content on time and on one aesthetic. That covered the covers and the look of Mono’s Instagram.</p><p>I edited two editions of Mono’s publication: choosing and editing the projects, reaching out to people who wanted to be featured, and selecting projects for Mono’s Instagram, which run on social only and not in print.</p></div>
+  </div>
+  <div class="gal">
+    <figure><img src="mono-grid-1.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of talk-show creatives" loading="lazy"></figure>
+    <figure class="vid" style="aspect-ratio:540/720"><video class="clip" muted loop playsinline preload="auto" poster="mono-red-set.jpg" data-src="mono-red-set.mp4" data-fallback="mono-red-set.webp" data-alt="Behind the scenes on a red-draped talk-show set" aria-label="Behind the scenes on a red-draped talk-show set"></video></figure>
+    <figure><img src="mono-bts-01.jpg" width="1199" height="2137" alt="Talk-show set with arched windows, a rug and two chairs" loading="lazy"></figure>
+    <figure><img src="mono-bts-02.jpg" width="1199" height="1601" alt="Talk-show set with red drapes and studio lights" loading="lazy"></figure>
+    <figure class="vid" style="aspect-ratio:720/406"><video class="clip" muted loop playsinline preload="auto" poster="mono-rugs.jpg" data-src="mono-rugs.mp4" data-fallback="mono-rugs.webp" data-alt="Choosing rugs at a showroom for the talk-show sets" aria-label="Choosing rugs at a showroom for the talk-show sets"></video></figure>
+    <figure><img src="mono-grid-2.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer episode creatives" loading="lazy"></figure>
+    <figure><img src="mono-bts-03.jpg" width="1199" height="1601" alt="Talk-show set with a terracotta wall and cameras" loading="lazy"></figure>
+    <figure><img src="mono-bts-04.jpg" width="1199" height="1601" alt="Talk-show set in an industrial space with shelving" loading="lazy"></figure>
+    <figure class="vid" style="aspect-ratio:720/406"><video class="clip" muted loop playsinline preload="auto" poster="mono-painting-set.jpg" data-src="mono-painting-set.mp4" data-fallback="mono-painting-set.webp" data-alt="Behind the scenes on a white studio set with an easel" aria-label="Behind the scenes on a white studio set with an easel"></video></figure>
+    <figure><img src="mono-bts-05.jpg" width="1199" height="2137" alt="Studio set with a draped fabric ceiling" loading="lazy"></figure>
+    <figure><img src="mono-grid-3.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer jury and episode creatives" loading="lazy"></figure>
+    <figure><img src="mono-bts-06.jpg" width="1199" height="1601" alt="Talk-show set with dark walls and a red lamp" loading="lazy"></figure>
+    <figure class="vid" style="aspect-ratio:540/960"><video class="clip" muted loop playsinline preload="auto" poster="mono-ceiling-set.jpg" data-src="mono-ceiling-set.mp4" data-fallback="mono-ceiling-set.webp" data-alt="Draped ceiling set on a Mono shoot day" aria-label="Draped ceiling set on a Mono shoot day"></video></figure>
+    <figure><img src="mono-bts-07.jpg" width="1199" height="1601" alt="Talk-show set with leopard-print wallpaper and an orange wall" loading="lazy"></figure>
+    <figure><img src="mono-bts-08.jpg" width="1199" height="2137" alt="Talk-show set with a sofa, a coffee table and the Mono magazine" loading="lazy"></figure>
+  </div>
 </div></section>
 <section id="work"><div class="pad work">
   <aside>
@@ -259,7 +286,7 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
   <ul class="exp">
     <li><span class="m">2026</span><span>West Elm India</span><span class="m">Interior Stylist. Client design and sales, 3D visualisations and AutoCAD layouts, site visits and styling, showroom visual merchandising. Styled Roha Villa from selection to shoot day. Reached 150% of target in my second month.</span></li>
     <li><span class="m">Mumbai</span><span>The Last Goldfish</span><span class="m">Interiors. Took the homes Kala and Deco from 3D to site: selection, sizing, sourcing and installation, with direct client contact. Both featured in Architectural Digest India.</span></li>
-    <li><span class="m">2025</span><span>Mono Architecture</span><span class="m">Creative Producer and Designer. Design and creative direction for an architecture and design magazine and its launch event for 150+ guests. Researched and shot long-form interviews with leading Indian designers.</span></li>
+    <li><span class="m">2025</span><span>Mono Architecture</span><span class="m">Creative Producer and Designer, senior-most on the shoot days. Styled and sourced the talk-show sets, wrote the scripts, questionnaires and games, hosted 25+ leading Indian designers, ran the creatives and social media, and edited two editions of the publication.</span></li>
     <li><span class="m">2023</span><span>Better Alt / AlcoveDesigns</span><span class="m">Product and visual design for a US startup. Social media and 3D lookbook work for an architectural and interior design studio.</span></li>
     <li><span class="m">2021 - now</span><span>Ethereal Rocks</span><span class="m">Founder. Built and grew a crystals brand with its own e-commerce site and a furniture line.</span></li>
   </ul>
