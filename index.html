@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of Sanskriti Jain: interior designer, stylist and 3D visualiser based in Mumbai.">
+<meta property="og:title" content="Sanskriti Jain - Portfolio">
+<meta property="og:description" content="Interior designer, stylist and 3D visualiser. Mumbai.">
+<meta property="og:image" content="media/roha-01.jpg">
+<meta name="color-scheme" content="light dark">
+<title>Sanskriti Jain - Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sofia+Sans+Extra+Condensed:wght@700;900&display=swap">
+<style>
+/* Layout: editorial index. Tiny mono capitals, huge white space, numbered thumbnail strip, sticky notes beside a long image stack, giant condensed wordmark at the end. */
+:root{
+  --bg:#F6F6F4; --ink:#121212; --muted:#8A8A85; --line:#DCDCD8; --accent:#7D63E8;
+  --display:'Sofia Sans Extra Condensed','Arial Narrow',Impact,sans-serif;
+  --mono:'DM Mono','American Typewriter','Courier New',monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#101011;--ink:#EDEDE9;--muted:#8C8C87;--line:#2B2B2D;--accent:#A692FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101011;--ink:#EDEDE9;--muted:#8C8C87;--line:#2B2B2D;--accent:#A692FF;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:11px;line-height:1.65;letter-spacing:.03em;text-transform:uppercase;overflow-x:hidden}
+.pad{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.m{color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+header.top .pad{display:flex;justify-content:space-between;gap:20px;padding-block:16px}
+header.top nav{display:flex;gap:28px}
+header.top .r{display:flex;gap:28px}
+@media(max-width:700px){header.top .r{display:none}header.top nav{gap:18px;flex-wrap:wrap}}
+
+/* hero */
+.hero{padding-top:clamp(70px,14vw,170px);padding-bottom:clamp(56px,8vw,110px)}
+.hero .tag{margin-bottom:22px}
+.hero p.lede{max-width:56ch}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.36s}
+@keyframes rise{from{transform:translateY(26px)}to{transform:none}}
+
+/* index strip */
+.strip{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;padding:26px max(16px,env(safe-area-inset-left,0px)) 34px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.strip::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;width:clamp(104px,12vw,150px);scroll-snap-align:center;display:block}
+.chip .n{display:block;margin-bottom:10px}
+.chip .th{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--line);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.chip img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.55);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.chip:hover .th{transform:translateY(-8px)}
+.chip:hover img{filter:none;transform:scale(1.06)}
+
+/* work: sticky notes + image stack */
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px);padding-block:clamp(60px,9vw,130px)}
+.work aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);align-self:start;display:grid;gap:44px}
+.work aside .big{font-family:var(--display);font-weight:900;font-size:clamp(38px,4.6vw,64px);line-height:.9;letter-spacing:-.005em}
+.work .mid{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);display:grid;gap:22px}
+.stack{display:grid;gap:clamp(14px,2vw,26px)}
+.fig{margin:0;position:relative;aspect-ratio:5/6;overflow:hidden;background:var(--line);scroll-margin-top:70px}
+.fig img,.fig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+@media(max-width:900px){
+  .work{grid-template-columns:1fr}
+  .work aside,.work .mid{position:static}
+  .work aside .big{font-size:clamp(44px,13vw,70px)}
+  .work aside .cnt{display:none}
+}
+
+/* sections */
+.sec{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,130px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px)}
+.cols .c1 .big{font-family:var(--display);font-weight:900;font-size:clamp(46px,7vw,110px);line-height:.88;letter-spacing:-.005em}
+.cols .c3{display:grid;gap:22px;align-content:start}
+.list{display:grid;gap:0;padding:0;margin:8px 0 0}
+.list li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding-block:11px;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.btn{display:inline-block;border-bottom:1px solid var(--ink);padding-bottom:3px;justify-self:start;transition:letter-spacing .4s}
+.btn:hover{letter-spacing:.12em;border-color:var(--accent)}
+.nda{border:1px dashed var(--muted);padding:22px;display:grid;gap:10px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+
+.exp{padding:0;margin:0;list-style:none}
+.exp li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.9fr);gap:12px clamp(16px,3vw,48px);padding-block:20px;border-top:1px solid var(--line)}
+.exp li:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:800px){.exp li{grid-template-columns:1fr}}
+
+.rows{display:grid;margin-top:4px;max-width:640px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:13px;border-top:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:1px solid var(--line)}
+.copy{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:4px 11px;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.row b{font-weight:500;overflow-wrap:anywhere}
+
+
+.chip .ct{display:block;margin-top:10px}
+.chip{width:clamp(120px,15vw,190px)}
+/* projects */
+.proj .cols{margin-bottom:clamp(34px,5vw,64px)}
+.meta{display:grid;gap:18px;align-content:start}
+.meta p.m{margin-bottom:2px}
+.gal{columns:3;column-gap:clamp(12px,1.6vw,22px)}
+.gal figure{margin:0 0 clamp(12px,1.6vw,22px);break-inside:avoid;background:var(--line);position:relative;overflow:hidden}
+.gal img{display:block;width:100%;height:auto;cursor:zoom-in;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.025)}
+.gal .vid{aspect-ratio:540/900}
+.gal video,.gal .vid img{width:100%;height:100%;object-fit:cover;display:block;cursor:default}
+@media(max-width:900px){.gal{columns:2}}
+@media(max-width:560px){.gal{columns:1}}
+.credit{margin-top:34px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);display:none;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px))}
+.lb.on{display:flex}
+.lb img{max-width:min(94vw,1100px);max-height:86vh;width:auto;height:auto;display:block}
+.lb button{position:absolute;font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--ink);cursor:pointer;padding:12px}
+.lb .x{top:max(14px,env(safe-area-inset-top,0px));right:14px}
+.lb .pv{left:6px;top:50%}.lb .nx{right:6px;top:50%}
+.lb .ct2{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%)}
+
+/* wordmark */
+.mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,24vw,360px);line-height:.78;letter-spacing:-.01em;padding-top:clamp(40px,6vw,80px);white-space:nowrap;overflow:hidden}
+footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:22px 34px;border-top:1px solid var(--line);margin-top:24px}
+
+@media(prefers-reduced-motion:reduce){.rise{animation:none}.chip .th,.chip img,.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<header class="top"><div class="pad">
+  <nav><a href="#interiors">Interiors</a><a href="#work">3D worlds</a><a href="#equal-fields">Equal Fields</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <div class="r"><span class="m">Mumbai</span><span class="m">Open to relocate</span></div>
+</div></header>
+
+<section class="hero"><div class="pad">
+  <p class="tag m rise">Interior designer / stylist / 3D visualiser / 2026</p>
+  <p class="lede rise d1">Sanskriti Jain. I style, plan and render spaces that make people feel something. B.Des Interior Design, ISDI Atlas SkillTech University, with study at Parsons. Most recently Interior Stylist at West Elm India. Before that I took homes in Mumbai from 3D to site at The Last Goldfish.</p>
+</div></section>
+
+<div class="strip rise d2" aria-label="Index of work">
+  <a class="chip" href="#roha"><span class="n">01</span><span class="th"><img src="media/roha-01.jpg" alt="" loading="lazy"></span><span class="ct">Roha Villa</span></a>
+  <a class="chip" href="#kala"><span class="n">02</span><span class="th"><img src="media/kala-01.jpg" alt="" loading="lazy"></span><span class="ct">Kala</span></a>
+  <a class="chip" href="#deco"><span class="n">03</span><span class="th"><img src="media/deco-01.jpg" alt="" loading="lazy"></span><span class="ct">Deco</span></a>
+  <a class="chip" href="#work"><span class="n">04</span><span class="th"><img src="media/fountain-meadow.jpg" alt="" loading="lazy"></span><span class="ct">3D worlds</span></a>
+</div>
+
+<div id="interiors"></div>
+<section class="sec proj" id="roha"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">01 / Interiors / West Elm India</p><p class="big">Roha<br>Villa</p></div>
+    <div class="meta"><div><p class="m">Residence of</p><p>Filmmaker Hansal Mehta</p></div><div><p class="m">Architecture</p><p>S.alt Studio</p></div><div><p class="m">Styling and furnishing</p><p>West Elm India</p></div><div><p class="m">My role</p><p>Led the interior styling with my West Elm team, from furniture and linen selection to the shoot day</p></div></div>
+    <div class="c3"><p>A brick-and-timber villa built as a quiet place away from the script. The architecture is by S.alt Studio. Everything inside it was chosen and styled by me and my team at West Elm India: the furniture, the linens, the accessories and the final styling.</p><p>I worked on the project from first selection through to the shoot day, when the rooms were finished and photographed.</p></div>
+  </div>
+  <div class="gal">
+    <figure><img src="media/roha-01.jpg" alt="Roha Villa interior photograph 1" loading="lazy"></figure>
+    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="media/roha-clip.jpg" data-src="media/roha-clip.mp4" data-fallback="media/roha-clip.webp" data-alt="Walkthrough of the Roha Villa living area" aria-label="Walkthrough of the Roha Villa living area"></video></figure>
+    <figure><img src="media/roha-02.jpg" alt="Roha Villa interior photograph 2" loading="lazy"></figure>
+    <figure><img src="media/roha-03.jpg" alt="Roha Villa interior photograph 3" loading="lazy"></figure>
+    <figure><img src="media/roha-04.jpg" alt="Roha Villa interior photograph 4" loading="lazy"></figure>
+    <figure><img src="media/roha-05.jpg" alt="Roha Villa interior photograph 5" loading="lazy"></figure>
+    <figure><img src="media/roha-06.jpg" alt="Roha Villa interior photograph 6" loading="lazy"></figure>
+    <figure><img src="media/roha-07.jpg" alt="Roha Villa interior photograph 7" loading="lazy"></figure>
+    <figure><img src="media/roha-08.jpg" alt="Roha Villa interior photograph 8" loading="lazy"></figure>
+    <figure><img src="media/roha-09.jpg" alt="Roha Villa interior photograph 9" loading="lazy"></figure>
+    <figure><img src="media/roha-10.jpg" alt="Roha Villa interior photograph 10" loading="lazy"></figure>
+    <figure><img src="media/roha-11.jpg" alt="Roha Villa interior photograph 11" loading="lazy"></figure>
+    <figure><img src="media/roha-12.jpg" alt="Roha Villa interior photograph 12" loading="lazy"></figure>
+  </div>
+</div></section>
+<section class="sec proj" id="kala"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">02 / Interiors / The Last Goldfish</p><p class="big">Kala</p></div>
+    <div class="meta"><div><p class="m">Location</p><p>Mumbai</p></div><div><p class="m">Studio</p><p>The Last Goldfish</p></div><div><p class="m">Press</p><p>Featured in Architectural Digest India</p></div><div><p class="m">My role</p><p>3D, product selection, size checks, sourcing, on-site installation, direct client contact</p></div></div>
+    <div class="c3"><p>A Mumbai home completed from the ground up, with handcrafted furniture made for the rooms and a palette of timber, terrazzo and soft floral wallpaper.</p><p>This house was under me for most of the project. I took it from 3D to selection, checked sizes, sourced the products, followed them to site and made sure everything came together. I spoke to the clients directly and had room to make some design decisions.</p></div>
+  </div>
+  <div class="gal">
+    <figure><img src="media/kala-01.jpg" alt="Kala interior photograph 1" loading="lazy"></figure>
+    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="media/kala-clip.jpg" data-src="media/kala-clip.mp4" data-fallback="media/kala-clip.webp" data-alt="Walkthrough of the Kala home" aria-label="Walkthrough of the Kala home"></video></figure>
+    <figure><img src="media/kala-02.jpg" alt="Kala interior photograph 2" loading="lazy"></figure>
+    <figure><img src="media/kala-03.jpg" alt="Kala interior photograph 3" loading="lazy"></figure>
+    <figure><img src="media/kala-04.jpg" alt="Kala interior photograph 4" loading="lazy"></figure>
+    <figure><img src="media/kala-05.jpg" alt="Kala interior photograph 5" loading="lazy"></figure>
+  </div>
+</div></section>
+<section class="sec proj" id="deco"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">03 / Interiors / The Last Goldfish</p><p class="big">Deco</p></div>
+    <div class="meta"><div><p class="m">Location</p><p>Marine Drive, Mumbai</p></div><div><p class="m">Studio</p><p>The Last Goldfish</p></div><div><p class="m">Press</p><p>Featured in Architectural Digest India</p></div><div><p class="m">Photography</p><p>Yadnyesh Joshi</p></div><div><p class="m">My role</p><p>3D, product selection, size checks, sourcing, on-site installation, direct client contact</p></div></div>
+    <div class="c3"><p>A 3,000 sq. ft. residence in an Art Deco building on Marine Drive. Warm timber, patinated brass in the kitchen, and bathtubs, basins and counters cast on site.</p><p>Like Kala, this house was under me for most of the project. I handled it from 3D through to selection, sizing, sourcing and installation on site, worked directly with the clients and made some of the design decisions.</p></div>
+  </div>
+  <div class="gal">
+    <figure><img src="media/deco-01.jpg" alt="Deco interior photograph 1" loading="lazy"></figure>
+    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="media/deco-clip.jpg" data-src="media/deco-clip.mp4" data-fallback="media/deco-clip.webp" data-alt="Walkthrough of the Deco residence" aria-label="Walkthrough of the Deco residence"></video></figure>
+    <figure><img src="media/deco-02.jpg" alt="Deco interior photograph 2" loading="lazy"></figure>
+    <figure><img src="media/deco-03.jpg" alt="Deco interior photograph 3" loading="lazy"></figure>
+    <figure><img src="media/deco-04.jpg" alt="Deco interior photograph 4" loading="lazy"></figure>
+    <figure><img src="media/deco-05.jpg" alt="Deco interior photograph 5" loading="lazy"></figure>
+    <figure><img src="media/deco-06.jpg" alt="Deco interior photograph 6" loading="lazy"></figure>
+    <figure><img src="media/deco-07.jpg" alt="Deco interior photograph 7" loading="lazy"></figure>
+    <figure><img src="media/deco-08.jpg" alt="Deco interior photograph 8" loading="lazy"></figure>
+    <figure><img src="media/deco-09.jpg" alt="Deco interior photograph 9" loading="lazy"></figure>
+    <figure><img src="media/deco-10.jpg" alt="Deco interior photograph 10" loading="lazy"></figure>
+    <figure><img src="media/deco-11.jpg" alt="Deco interior photograph 11" loading="lazy"></figure>
+    <figure><img src="media/deco-12.jpg" alt="Deco interior photograph 12" loading="lazy"></figure>
+  </div>
+  <p class="m credit">Project photographs courtesy of S.alt Studio and The Last Goldfish.</p>
+</div></section>
+<section id="work"><div class="pad work">
+  <aside>
+    <div><p class="m">3D worlds / personal work</p><p class="big" id="curTitle" style="margin-top:14px">The Fountain Field</p></div>
+    <div class="cnt"><p class="m">Index</p><p id="curNum">01 / 10</p></div>
+    <p class="m">3D worlds / renders / motion.<br>Surreal worlds built for myself.</p>
+  </aside>
+  <div class="mid">
+    <p class="m">Curated by<br>Sanskriti Jain</p>
+    <p>Surreal spaces built in 3D. Quiet, odd and a little cinematic, made to feel like somewhere you have almost been.</p>
+  </div>
+  <div class="stack">
+    <figure class="fig" id="w1" data-title="The Fountain Field" data-n="01"><video class="clip" muted loop playsinline preload="auto" poster="media/fountain-clip.jpg" data-src="media/fountain-clip.mp4" data-fallback="media/fountain-clip.webp" data-alt="Looping clip of water pouring in a stone fountain" aria-label="Looping clip of water pouring in a stone fountain"></video><figcaption><span>01 The Fountain Field</span><span>3D animation</span></figcaption></figure>
+    <figure class="fig" id="w2" data-title="The Fountain Field" data-n="02"><img src="media/fountain-meadow.jpg" alt="A stone fountain in a wildflower meadow under a grey sky" loading="lazy"><figcaption><span>02 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="fig" id="w3" data-title="Red Rain" data-n="03"><img src="media/red-figure.jpg" alt="A red spiked figure in a rainy night garden next to a wet floor sign" loading="lazy"><figcaption><span>03 Red Rain</span><span>Render</span></figcaption></figure>
+    <figure class="fig" id="w4" data-title="Red Rain" data-n="04"><video class="clip" muted loop playsinline preload="auto" poster="media/red-rain-clip.jpg" data-src="media/red-rain-clip.mp4" data-fallback="media/red-rain-clip.webp" data-alt="Looping clip of red spiked figures in a rainy night garden" aria-label="Looping clip of red spiked figures in a rainy night garden"></video><figcaption><span>04 Red Rain</span><span>3D animation</span></figcaption></figure>
+    <figure class="fig" id="w5" data-title="Caladium Pond" data-n="05"><img src="media/caladium-pond.jpg" alt="Red and green caladium leaves beside a pond and pale stones" loading="lazy"><figcaption><span>05 Caladium Pond</span><span>Render</span></figcaption></figure>
+    <figure class="fig" id="w6" data-title="Dusk Table" data-n="06"><img src="media/dusk-table.jpg" alt="A dark figure beside a table under a ringed sky at dusk" loading="lazy"><figcaption><span>06 Dusk Table</span><span>Render</span></figcaption></figure>
+    <figure class="fig" id="w7" data-title="Dusk Monolith" data-n="07"><video class="clip" muted loop playsinline preload="auto" poster="media/dusk-moon-clip.jpg" data-src="media/dusk-moon-clip.mp4" data-fallback="media/dusk-moon-clip.webp" data-alt="Looping clip of a dark figure against a pale moon at dusk" aria-label="Looping clip of a dark figure against a pale moon at dusk"></video><figcaption><span>07 Dusk Monolith</span><span>3D animation</span></figcaption></figure>
+    <figure class="fig" id="w8" data-title="Ice Temple" data-n="08"><img src="media/ice-temple.jpg" alt="A ruined temple and obelisk among frozen mountains" loading="lazy"><figcaption><span>08 Ice Temple</span><span>Render</span></figcaption></figure>
+    <figure class="fig" id="w9" data-title="Temple at Dusk" data-n="09"><img src="media/temple-dusk.jpg" alt="The same temple lit by glowing lamps at dusk" loading="lazy"><figcaption><span>09 Temple at Dusk</span><span>Render</span></figcaption></figure>
+    <figure class="fig" id="w10" data-title="Backrooms" data-n="10"><video class="clip" muted loop playsinline preload="auto" poster="media/backrooms-clip.jpg" data-src="media/backrooms-clip.mp4" data-fallback="media/backrooms-clip.webp" data-alt="Looping clip of a red-lit corridor of patterned walls" aria-label="Looping clip of a red-lit corridor of patterned walls"></video><figcaption><span>10 Backrooms</span><span>3D animation</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec" id="confidential"><div class="pad cols">
+  <div class="c1"><p class="m">Confidential work</p></div>
+  <div></div>
+  <div class="c3 nda">
+    <p>Most of my recent professional 3D and design work is under NDA and cannot be shared on any public link.</p>
+    <p class="m">I am happy to walk you through it in person or on a call. Just ask.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="equal-fields"><div class="pad cols">
+  <div class="c1"><p class="m" style="margin-bottom:18px">End-semester project / Atlas SkillTech University</p><p class="big">Equal<br>Fields</p></div>
+  <div><p class="m">Role</p><p>Futures &amp; Innovation Strategist</p><p class="m" style="margin-top:22px">Team</p><p>Sian Mendonca<br>Aniket Pandirkar<br>Jiya Galla<br>Sanskriti Jain</p><p class="m" style="margin-top:22px">Faculty</p><p>Prof. Divya Vijaychandran</p></div>
+  <div class="c3">
+    <p>Almost six months of research went into one idea: bring sport to everyone in the country, whatever their background. Equal Fields is a national sports innovation lab that closes the gap between grassroots play and elite performance.</p>
+    <p>The lab works in three stages: insight from athletes and coaches in the field, devices engineered and serialised at scale, and a data loop that makes each product smarter the more people use it. We also planned a partnership with an NGO that runs a library on wheels, so sport could reach communities where they already are.</p>
+    <p>My part was scanning global trends in sport, wellness and tech to shape future-ready products, spaces and narratives that can scale across India.</p>
+    <ul class="list"><li><span>Athlete Tracking System</span><span class="m">01</span></li><li><span>Smart Yoga Pants</span><span class="m">02</span></li><li><span>AR/VR Sports Learning Game</span><span class="m">03</span></li></ul>
+    <a class="btn" href="https://equalfields.framer.website/" target="_blank" rel="noopener">View the project</a>
+  </div>
+</div></section>
+
+<section class="sec" id="experience"><div class="pad">
+  <p class="m" style="margin-bottom:28px">Experience / selected roles</p>
+  <ul class="exp">
+    <li><span class="m">2026</span><span>West Elm India</span><span class="m">Interior Stylist. Client design and sales, 3D visualisations and AutoCAD layouts, site visits and styling, showroom visual merchandising. Styled Roha Villa from selection to shoot day. Reached 150% of target in my second month.</span></li>
+    <li><span class="m">Mumbai</span><span>The Last Goldfish</span><span class="m">Interiors. Took the homes Kala and Deco from 3D to site: selection, sizing, sourcing and installation, with direct client contact. Both featured in Architectural Digest India.</span></li>
+    <li><span class="m">2025</span><span>Mono Architecture</span><span class="m">Creative Producer and Designer. Design and creative direction for an architecture and design magazine and its launch event for 150+ guests. Researched and shot long-form interviews with leading Indian designers.</span></li>
+    <li><span class="m">2023</span><span>Better Alt / AlcoveDesigns</span><span class="m">Product and visual design for a US startup. Social media and 3D lookbook work for an architectural and interior design studio.</span></li>
+    <li><span class="m">2021 - now</span><span>Ethereal Rocks</span><span class="m">Founder. Built and grew a crystals brand with its own e-commerce site and a furniture line.</span></li>
+  </ul>
+  <p class="m" style="margin-top:26px">Tools / AutoCAD, SketchUp, Blender, Adobe Suite, Lightroom. Also / Space planning, Vastu consultation, furniture design, creative direction.</p>
+</div></section>
+
+<section class="sec" id="contact"><div class="pad cols">
+  <div class="c1"><p class="m">Contact</p></div>
+  <div></div>
+  <div class="c3">
+    <p>Open to relocate. Let us make something.</p>
+    <div class="rows">
+      <div class="row"><span class="m">Email</span><b id="em">sansjain777@gmail.com</b><button class="copy" data-t="em">Copy</button></div>
+      <div class="row"><span class="m">Phone</span><b id="ph">+91 83694 06911</b><button class="copy" data-t="ph">Copy</button></div>
+      <div class="row"><span class="m">LinkedIn</span><a href="https://www.linkedin.com/in/sanskriti-jain-27b2321b9" target="_blank" rel="noopener">sanskriti-jain-27b2321b9</a></div>
+      <div class="row"><span class="m">Instagram</span><a href="https://www.instagram.com/s4nsxzy" target="_blank" rel="noopener">@s4nsxzy</a></div>
+    </div>
+  </div>
+</div></section>
+
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbx">Close</button><button class="pv" id="lbp" aria-label="Previous">Prev</button><img id="lbi" alt=""><button class="nx" id="lbn" aria-label="Next">Next</button><span class="m ct2" id="lbc"></span></div>
+
+<footer>
+  <div class="pad"><div class="mark" aria-hidden="true">Sans.</div></div>
+  <div class="pad end"><span>Sanskriti Jain / Portfolio</span><span class="m">Mumbai / 2026</span><span class="m">Index <span id="foot">01</span></span></div>
+</footer>
+
+<script>
+(function(){
+  /* copy buttons */
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.t);
+      var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+      try{navigator.clipboard.writeText(el.textContent).then(done,function(){sel(el)})}catch(e){sel(el)}
+    });
+  });
+  function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+  /* videos: load as blob, fall back to an animated image */
+  function fallback(v){
+    if(v.dataset.done)return; v.dataset.done='1';
+    var i=new Image(); i.src=v.dataset.fallback; i.alt=v.dataset.alt; i.loading='lazy';
+    v.replaceWith(i);
+  }
+  document.querySelectorAll('video.clip').forEach(function(v){
+    v.addEventListener('error',function(){fallback(v)});
+    fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+      v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));
+      var p=v.play(); if(p&&p.catch)p.catch(function(){});
+    }).catch(function(){fallback(v)});
+  });
+
+  /* sticky note follows the image in view */
+  var t=document.getElementById('curTitle'),n=document.getElementById('curNum'),f=document.getElementById('foot');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var el=e.target; t.textContent=el.dataset.title; n.textContent=el.dataset.n+' / 10'; f.textContent=el.dataset.n;
+        }
+      });
+    },{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('.fig').forEach(function(el){io.observe(el)});
+  }
+
+  /* lightbox */
+  (function(){
+    var box=document.getElementById('lb'),im=document.getElementById('lbi'),cnt=document.getElementById('lbc'),list=[],i=0;
+    function show(){var a=list[i];im.src=a.src;im.alt=a.alt;cnt.textContent=(i+1)+' / '+list.length}
+    function open(g,el){list=[].slice.call(g.querySelectorAll('img:not([data-fallback])'));i=list.indexOf(el);if(i<0)return;show();box.classList.add('on')}
+    function close(){box.classList.remove('on');im.removeAttribute('src')}
+    document.querySelectorAll('.gal').forEach(function(g){g.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&!e.target.closest('.vid'))open(g,e.target)})});
+    document.getElementById('lbx').onclick=close;box.addEventListener('click',function(e){if(e.target===box)close()});
+    document.getElementById('lbp').onclick=function(){i=(i-1+list.length)%list.length;show()};
+    document.getElementById('lbn').onclick=function(){i=(i+1)%list.length;show()};
+    document.addEventListener('keydown',function(e){if(!box.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')document.getElementById('lbp').onclick();if(e.key==='ArrowRight')document.getElementById('lbn').onclick()});
+  })();
+})();
+</script>
+
+</body>
+</html>
