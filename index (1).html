@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of Sanskriti Jain: creative director, game designer and interior stylist based in Mumbai.">
+<meta property="og:title" content="Sanskriti Jain - Portfolio">
+<meta property="og:description" content="Creative director, game designer and interior stylist. Mumbai.">
+<meta property="og:image" content="roha-01.jpg">
+<meta name="color-scheme" content="light dark">
+<title>Sanskriti Jain - Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sofia+Sans+Extra+Condensed:wght@700;900&display=swap">
+<style>
+/* Layout: editorial index. Tiny mono capitals, huge white space, numbered thumbnail strip, sticky notes beside a long image stack, giant condensed wordmark at the end. */
+:root{
+  --bg:#F6F6F4; --ink:#121212; --muted:#8A8A85; --line:#DCDCD8; --accent:#7D63E8;
+  --p:1;
+  --topfg:var(--ink);
+  --topmuted:var(--muted);
+  --display:'Sofia Sans Extra Condensed','Arial Narrow',Impact,sans-serif;
+  --mono:'DM Mono','American Typewriter','Courier New',monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#101011;--ink:#EDEDE9;--muted:#8C8C87;--line:#2B2B2D;--accent:#A692FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101011;--ink:#EDEDE9;--muted:#8C8C87;--line:#2B2B2D;--accent:#A692FF;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:11px;line-height:1.65;letter-spacing:.03em;text-transform:uppercase;overflow-x:hidden}
+.pad{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.m{color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) calc(var(--p)*100%),transparent)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;color:var(--ink);color:var(--topfg);background:color-mix(in srgb,var(--bg) calc(var(--p)*100%),rgba(18,15,23,.72));backdrop-filter:blur(calc(var(--p)*8px));-webkit-backdrop-filter:blur(calc(var(--p)*8px))}
+header.top a:hover,.hero a:hover{color:var(--accent)}
+header.top .pad{display:flex;justify-content:space-between;gap:20px;padding-block:16px}
+header.top nav{display:flex;gap:28px}
+header.top .r{display:flex;gap:28px}
+@media(max-width:700px){header.top .r{display:none}header.top nav{gap:18px;flex-wrap:wrap}}
+
+/* hero */
+.hero{padding-top:clamp(70px,14vw,170px);padding-bottom:clamp(56px,8vw,110px)}
+.hero .tag{margin-bottom:22px;color:var(--ink);color:var(--topfg)}
+.hero .name{font-family:var(--display);font-weight:900;font-size:clamp(48px,6.4vw,96px);line-height:.88;letter-spacing:-.005em;text-transform:uppercase;margin:0 0 22px}
+.hero p.lede{max-width:56ch}
+.hlinks{display:flex;gap:24px;margin-top:22px}
+.hlinks a{border-bottom:1px solid var(--ink);padding-bottom:2px}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.36s}
+@keyframes rise{from{transform:translateY(26px)}to{transform:none}}
+
+
+/* dither background: fixed behind the first screen, fades out as you scroll */
+html.dk{--topfg:#F4F2F8;--topmuted:#B9B4C4}
+.dither-container{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#120f17}
+.dither-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.hero,.strip{color:var(--ink);color:var(--topfg)}
+html.dk header.top,html.dk .hero,html.dk .strip{text-shadow:0 0 3px rgba(18,15,23,.95),0 0 9px rgba(18,15,23,.9)}
+header.top .m,.hero .m,.strip .m,.strip .n,.strip .ct{color:var(--muted);color:var(--topmuted)}
+.hero .pad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:40px;align-items:start}
+.herotext{position:relative;z-index:0}
+.herotext::before{content:"";position:absolute;inset:-110px -110px -80px -80px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(18,15,23,.94) 62%,rgba(18,15,23,0));opacity:calc(1 - var(--p))}
+.hero .hlinks a{border-bottom-color:currentColor}
+.me{margin:0}
+.me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;background:#fff}
+.me figcaption{margin-top:10px;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:800px){.hero .pad{grid-template-columns:1fr}.me{max-width:150px}.herotext::before{inset:-30px -20px}}
+
+/* index strip */
+.strip{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;padding:26px max(16px,env(safe-area-inset-left,0px)) 34px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.strip::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;width:clamp(104px,12vw,150px);scroll-snap-align:center;display:block}
+.chip .n{display:block;margin-bottom:10px}
+.chip .th{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--line);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.chip img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.55);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.chip:hover .th{transform:translateY(-8px)}
+.chip:hover img{filter:none;transform:scale(1.06)}
+
+/* work: sticky notes + image stack */
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px);padding-block:clamp(60px,9vw,130px)}
+.work aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);align-self:start;display:grid;gap:44px}
+.work aside .big{font-family:var(--display);font-weight:900;font-size:clamp(38px,4.6vw,64px);line-height:.9;letter-spacing:-.005em}
+.work .mid{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);display:grid;gap:22px}
+.stack{display:grid;gap:clamp(14px,2vw,26px)}
+.fig{margin:0;position:relative;aspect-ratio:5/6;overflow:hidden;background:var(--line);scroll-margin-top:70px}
+.fig img,.fig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+@media(max-width:900px){
+  .work{grid-template-columns:1fr}
+  .work aside,.work .mid{position:static}
+  .work aside .big{font-size:clamp(44px,13vw,70px)}
+  .work aside .cnt{display:none}
+}
+
+/* sections */
+.sec{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,130px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px)}
+.cols .c1 .big{font-family:var(--display);font-weight:900;font-size:clamp(46px,7vw,110px);line-height:.88;letter-spacing:-.005em}
+.cols .c3{display:grid;gap:22px;align-content:start}
+.list{display:grid;gap:0;padding:0;margin:8px 0 0}
+.list li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding-block:11px;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.btn{display:inline-block;border-bottom:1px solid var(--ink);padding-bottom:3px;justify-self:start;transition:letter-spacing .4s}
+.btn:hover{letter-spacing:.12em;border-color:var(--accent)}
+.nda{border:1px dashed var(--muted);padding:22px;display:grid;gap:10px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+
+.exp{padding:0;margin:0;list-style:none}
+.exp li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.9fr);gap:12px clamp(16px,3vw,48px);padding-block:20px;border-top:1px solid var(--line)}
+.exp li:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:800px){.exp li{grid-template-columns:1fr}}
+
+.rows{display:grid;margin-top:4px;max-width:640px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:13px;border-top:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:1px solid var(--line)}
+.copy{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:4px 11px;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.row b{font-weight:500;overflow-wrap:anywhere}
+
+
+.chip .ct{display:block;margin-top:10px}
+.chip{width:clamp(120px,15vw,190px)}
+/* projects */
+.proj .cols{margin-bottom:clamp(34px,5vw,64px)}
+.meta{display:grid;gap:18px;align-content:start}
+.meta p.m{margin-bottom:2px}
+.gal{columns:3;column-gap:clamp(12px,1.6vw,22px)}
+.gal figure{margin:0 0 clamp(12px,1.6vw,22px);break-inside:avoid;background:var(--line);position:relative;overflow:hidden}
+.gal img{display:block;width:100%;height:auto;cursor:zoom-in;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.025)}
+.gal .vid{aspect-ratio:540/900}
+.gal video,.gal .vid img{width:100%;height:100%;object-fit:cover;display:block;cursor:default}
+@media(max-width:900px){.gal{columns:2}}
+.gal.wide{columns:2}
+@media(max-width:560px){.gal,.gal.wide{columns:1}}
+.credit{margin-top:34px}
+#mono .big{font-size:clamp(40px,5.2vw,84px)}
+section[id]{scroll-margin-top:56px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);display:none;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px))}
+.lb.on{display:flex}
+.lb img{max-width:min(94vw,1100px);max-height:86vh;width:auto;height:auto;display:block}
+.lb button{position:absolute;font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--ink);cursor:pointer;padding:12px}
+.lb .x{top:max(14px,env(safe-area-inset-top,0px));right:14px}
+.lb .pv{left:6px;top:50%}.lb .nx{right:6px;top:50%}
+.lb .ct2{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%)}
+
+
+/* 3D worlds: horizontal scroller */
+.hshead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:clamp(60px,9vw,130px) 0 28px}
+.hshead .big{font-family:var(--display);font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.9;margin-top:14px}
+.hsctl{display:flex;align-items:center;gap:12px}
+.hsctl button,.pl{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;cursor:pointer}
+.hsctl button:hover,.pl:hover{border-color:var(--accent);color:var(--accent)}
+.hs{position:relative;display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:16px;cursor:grab;scrollbar-width:thin;overscroll-behavior-x:contain}
+.hs.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.hi{flex:0 0 auto;margin:0;position:relative;overflow:hidden;background:var(--line);scroll-snap-align:start;aspect-ratio:var(--ar);width:min(88vw,calc(clamp(240px,62vh,560px)*var(--ar)))}
+.hi img,.hi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.hi figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.pl{position:absolute;left:12px;top:12px;z-index:3;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.pl[hidden]{display:none}
+.hint{margin-top:14px}
+
+
+/* 3D projects: one sideways row per project */
+.proj3d .big{font-size:clamp(40px,4.6vw,72px)}
+.big3d{font-family:var(--display);font-weight:900;font-size:clamp(56px,10vw,150px);line-height:.88;margin-top:16px}
+.intro3d{margin-top:22px;max-width:56ch}
+.proj3d .hs{--hh:clamp(220px,54vh,480px)}
+.proj3d .hi{width:min(88vw,calc(var(--hh)*var(--ar)))}
+.hsbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:14px}
+.hsbar button{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;cursor:pointer}
+.hsbar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* wordmark */
+.mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,24vw,360px);line-height:.78;letter-spacing:-.01em;padding-top:clamp(40px,6vw,80px);white-space:nowrap;overflow:hidden}
+footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:22px 34px;border-top:1px solid var(--line);margin-top:24px}
+
+@media(prefers-reduced-motion:reduce){.rise{animation:none}.chip .th,.chip img,.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<div class="dither-container" id="dither" aria-hidden="true"><canvas class="dither-canvas" id="ditherCanvas"></canvas></div>
+
+<header class="top"><div class="pad">
+  <nav><a href="#interiors">Interiors</a><a href="#mono">Mono</a><a href="#work">3D worlds</a><a href="#equal-fields">Equal Fields</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <div class="r"><a href="Sanskriti-Jain-Resume.pdf" download="Sanskriti-Jain-Resume.pdf">Resume</a><a href="https://www.instagram.com/s4nsxzy" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/sanskriti-jain-27b2321b9" target="_blank" rel="noopener">LinkedIn</a><span class="m">Open to relocate</span></div>
+</div></header>
+
+<section class="hero"><div class="pad">
+  <div class="herotext">
+  <p class="name rise">Sanskriti Jain</p>
+  <p class="tag rise d1">Interior designer / stylist / 3D visualiser</p>
+  <p class="lede rise d1">Creative director, game designer, interior stylist. Trained in interior design, curious about everything else. I learn fast, I think in ideas, and I act before I overthink. Give me five projects at once and I’m happiest.</p>
+  </div>
+  <figure class="me rise d3"><img src="portrait-2.jpg" width="800" height="1000" alt="Portrait of Sanskriti Jain"><figcaption><span>Sanskriti Jain</span><span class="m">Mumbai</span></figcaption></figure>
+</div></section>
+
+<div class="strip rise d2" aria-label="Index of work">
+  <a class="chip" href="#roha"><span class="n">01</span><span class="th"><img src="roha-01.jpg" width="1200" height="1638" alt="" loading="lazy"></span><span class="ct">Roha Villa</span></a>
+  <a class="chip" href="#kala"><span class="n">02</span><span class="th"><img src="kala-01.jpg" width="1200" height="1618" alt="" loading="lazy"></span><span class="ct">Kala</span></a>
+  <a class="chip" href="#deco"><span class="n">03</span><span class="th"><img src="deco-01.jpg" width="1200" height="1595" alt="" loading="lazy"></span><span class="ct">Deco</span></a>
+  <a class="chip" href="#mono"><span class="n">04</span><span class="th"><img src="mono-grid-1.jpg" width="1200" height="2135" alt="" loading="lazy"></span><span class="ct">Mono</span></a>
+  <a class="chip" href="#work"><span class="n">05</span><span class="th"><img src="fountain-meadow.jpg" alt="" loading="lazy"></span><span class="ct">3D worlds</span></a>
+</div>
+
+<div id="interiors"></div>
+<section class="sec proj" id="roha"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">01 / Interiors / West Elm India</p><p class="big">Roha<br>Villa</p></div>
+    <div class="meta"><div><p class="m">Residence of</p><p>Filmmaker Hansal Mehta</p></div><div><p class="m">Architecture</p><p>S.alt Studio</p></div><div><p class="m">Styling and furnishing</p><p>West Elm India</p></div><div><p class="m">My role</p><p>Led the interior styling with my West Elm team, from furniture and linen selection to the shoot day</p></div></div>
+    <div class="c3"><p>A brick-and-timber villa built as a quiet place away from the script. The architecture is by S.alt Studio. Everything inside it was chosen and styled by me and my team at West Elm India: the furniture, the linens, the accessories and the final styling.</p><p>I worked on the project from first selection through to the shoot day, when the rooms were finished and photographed.</p></div>
+  </div>
+  <div class="gal">
+    <figure><img src="roha-01.jpg" width="1200" height="1638" alt="Roha Villa interior photograph 1" loading="lazy"></figure>
+    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="roha-clip.jpg" data-src="roha-clip.mp4" data-fallback="roha-clip.webp" data-alt="Walkthrough of the Roha Villa living area" aria-label="Walkthrough of the Roha Villa living area"></video></figure>
+    <figure><img src="roha-02.jpg" width="1200" height="1743" alt="Roha Villa interior photograph 2" loading="lazy"></figure>
+    <figure><img src="roha-03.jpg" width="1200" height="1625" alt="Roha Villa interior photograph 3" loading="lazy"></figure>
+    <figure><img src="roha-04.jpg" width="1200" height="1606" alt="Roha Villa interior photograph 4" loading="lazy"></figure>
+    <figure><img src="roha-05.jpg" width="1200" height="1506" alt="Roha Villa interior photograph 5" loading="lazy"></figure>
+    <figure><img src="roha-06.jpg" width="1200" height="1659" alt="Roha Villa interior photograph 6" loading="lazy"></figure>
+    <figure><img src="roha-07.jpg" width="1200" height="1390" alt="Roha Villa interior photograph 7" loading="lazy"></figure>
+    <figure><img src="roha-08.jpg" width="1200" height="1665" alt="Roha Villa interior photograph 8" loading="lazy"></figure>
+    <figure><img src="roha-09.jpg" width="1200" height="1625" alt="Roha Villa interior photograph 9" loading="lazy"></figure>
+    <figure><img src="roha-10.jpg" width="1200" height="1629" alt="Roha Villa interior photograph 10" loading="lazy"></figure>
+    <figure><img src="roha-11.jpg" width="1200" height="1314" alt="Roha Villa interior photograph 11" loading="lazy"></figure>
+    <figure><img src="roha-12.jpg" width="1200" height="1713" alt="Roha Villa interior photograph 12" loading="lazy"></figure>
+  </div>
+</div></section>
+<section class="sec proj" id="kala"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">02 / Interiors / The Last Goldfish</p><p class="big">Kala</p></div>
+    <div class="meta"><div><p class="m">Location</p><p>Mumbai</p></div><div><p class="m">Studio</p><p>The Last Goldfish</p></div><div><p class="m">Press</p><p>Featured in Architectural Digest India</p></div><div><p class="m">My role</p><p>3D, product selection, size checks, sourcing, on-site installation, direct client contact</p></div></div>
+    <div class="c3"><p>A Mumbai home completed from the ground up, with handcrafted furniture made for the rooms and a palette of timber, terrazzo and soft floral wallpaper.</p><p>This house was under me for most of the project. I took it from 3D to selection, checked sizes, sourced the products, followed them to site and made sure everything came together. I spoke to the clients directly and had room to make some design decisions.</p></div>
+  </div>
+  <div class="gal">
+    <figure><img src="kala-01.jpg" width="1200" height="1618" alt="Kala interior photograph 1" loading="lazy"></figure>
+    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="kala-clip.jpg" data-src="kala-clip.mp4" data-fallback="kala-clip.webp" data-alt="Walkthrough of the Kala home" aria-label="Walkthrough of the Kala home"></video></figure>
+    <figure><img src="kala-02.jpg" width="1200" height="1546" alt="Kala interior photograph 2" loading="lazy"></figure>
+    <figure><img src="kala-03.jpg" width="1200" height="1677" alt="Kala interior photograph 3" loading="lazy"></figure>
+    <figure><img src="kala-04.jpg" width="1200" height="1610" alt="Kala interior photograph 4" loading="lazy"></figure>
+    <figure><img src="kala-05.jpg" width="1200" height="1678" alt="Kala interior photograph 5" loading="lazy"></figure>
+  </div>
+</div></section>
+<section class="sec proj" id="deco"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">03 / Interiors / The Last Goldfish</p><p class="big">Deco</p></div>
+    <div class="meta"><div><p class="m">Location</p><p>Marine Drive, Mumbai</p></div><div><p class="m">Studio</p><p>The Last Goldfish</p></div><div><p class="m">Press</p><p>Featured in Architectural Digest India</p></div><div><p class="m">Photography</p><p>Yadnyesh Joshi</p></div><div><p class="m">My role</p><p>3D, product selection, size checks, sourcing, on-site installation, direct client contact</p></div></div>
+    <div class="c3"><p>A 3,000 sq. ft. residence in an Art Deco building on Marine Drive. Warm timber, patinated brass in the kitchen, and bathtubs, basins and counters cast on site.</p><p>Like Kala, this house was under me for most of the project. I handled it from 3D through to selection, sizing, sourcing and installation on site, worked directly with the clients and made some of the design decisions.</p></div>
+  </div>
+  <div class="gal">
+    <figure><img src="deco-01.jpg" width="1200" height="1595" alt="Deco interior photograph 1" loading="lazy"></figure>
+    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="deco-clip.jpg" data-src="deco-clip.mp4" data-fallback="deco-clip.webp" data-alt="Walkthrough of the Deco residence" aria-label="Walkthrough of the Deco residence"></video></figure>
+    <figure><img src="deco-02.jpg" width="1200" height="1487" alt="Deco interior photograph 2" loading="lazy"></figure>
+    <figure><img src="deco-03.jpg" width="1200" height="1600" alt="Deco interior photograph 3" loading="lazy"></figure>
+    <figure><img src="deco-04.jpg" width="1200" height="1469" alt="Deco interior photograph 4" loading="lazy"></figure>
+    <figure><img src="deco-05.jpg" width="1200" height="1470" alt="Deco interior photograph 5" loading="lazy"></figure>
+    <figure><img src="deco-06.jpg" width="1200" height="1472" alt="Deco interior photograph 6" loading="lazy"></figure>
+    <figure><img src="deco-07.jpg" width="1200" height="1497" alt="Deco interior photograph 7" loading="lazy"></figure>
+    <figure><img src="deco-08.jpg" width="1200" height="1688" alt="Deco interior photograph 8" loading="lazy"></figure>
+    <figure><img src="deco-09.jpg" width="1200" height="1517" alt="Deco interior photograph 9" loading="lazy"></figure>
+    <figure><img src="deco-10.jpg" width="1200" height="1671" alt="Deco interior photograph 10" loading="lazy"></figure>
+    <figure><img src="deco-11.jpg" width="1200" height="1723" alt="Deco interior photograph 11" loading="lazy"></figure>
+    <figure><img src="deco-12.jpg" width="1200" height="1622" alt="Deco interior photograph 12" loading="lazy"></figure>
+  </div>
+  <p class="m credit">Project photographs courtesy of S.alt Studio and The Last Goldfish.</p>
+</div></section>
+<section class="sec proj" id="mono"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">04 / Media / Mono Architecture / 2025</p><p class="big">Mono<br>Architecture</p></div>
+    <div class="meta"><div><p class="m">Role</p><p>Creative Producer and Designer, senior-most on the shoot days</p></div><div><p class="m">Studio</p><p>Mono Architecture, architecture and design media</p></div><div><p class="m">Scope</p><p>Set styling, sourcing, scripts, creatives, social media, two print editions</p></div><div><p class="m">Guests</p><p>25+ of India’s leading designers</p></div></div>
+    <div class="c3"><p>I styled the sets for Mono’s talk shows. With my team I decided where each chair goes, which rug to use, what the background should be and where every piece sits, then sourced the materials and had them on site for the day.</p><p>I also wrote the talk-show scripts, the questionnaires and the games. I hosted the designers on shoot days, took them around, introduced them to our sponsors and made sure they had everything they needed. I have worked with more than 25 of the best designers in India.</p><p>On the creative side I pulled references, selected the creatives and ran the photo shoots and reels for social media, keeping the talk show and the content on time and on one aesthetic. That covered the covers and the look of Mono’s Instagram.</p><p>I edited two editions of Mono’s publication: choosing and editing the projects, reaching out to people who wanted to be featured, and selecting projects for Mono’s Instagram, which run on social only and not in print.</p></div>
+  </div>
+  <div class="gal">
+    <figure><img src="mono-grid-1.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of talk-show creatives" loading="lazy"></figure>
+    <figure class="vid" style="aspect-ratio:540/720"><video class="clip" muted loop playsinline preload="auto" poster="mono-red-set.jpg" data-src="mono-red-set.mp4" data-fallback="mono-red-set.webp" data-alt="Behind the scenes on a red-draped talk-show set" aria-label="Behind the scenes on a red-draped talk-show set"></video></figure>
+    <figure><img src="mono-bts-01.jpg" width="1199" height="2137" alt="Talk-show set with arched windows, a rug and two chairs" loading="lazy"></figure>
+    <figure><img src="mono-bts-02.jpg" width="1199" height="1601" alt="Talk-show set with red drapes and studio lights" loading="lazy"></figure>
+    <figure class="vid" style="aspect-ratio:720/406"><video class="clip" muted loop playsinline preload="auto" poster="mono-rugs.jpg" data-src="mono-rugs.mp4" data-fallback="mono-rugs.webp" data-alt="Choosing rugs at a showroom for the talk-show sets" aria-label="Choosing rugs at a showroom for the talk-show sets"></video></figure>
+    <figure><img src="mono-grid-2.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer episode creatives" loading="lazy"></figure>
+    <figure><img src="mono-bts-03.jpg" width="1199" height="1601" alt="Talk-show set with a terracotta wall and cameras" loading="lazy"></figure>
+    <figure><img src="mono-bts-04.jpg" width="1199" height="1601" alt="Talk-show set in an industrial space with shelving" loading="lazy"></figure>
+    <figure class="vid" style="aspect-ratio:720/406"><video class="clip" muted loop playsinline preload="auto" poster="mono-painting-set.jpg" data-src="mono-painting-set.mp4" data-fallback="mono-painting-set.webp" data-alt="Behind the scenes on a white studio set with an easel" aria-label="Behind the scenes on a white studio set with an easel"></video></figure>
+    <figure><img src="mono-grid-3.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer jury and episode creatives" loading="lazy"></figure>
+    <figure><img src="mono-bts-06.jpg" width="1199" height="1601" alt="Talk-show set with dark walls and a red lamp" loading="lazy"></figure>
+    <figure class="vid" style="aspect-ratio:540/960"><video class="clip" muted loop playsinline preload="auto" poster="mono-ceiling-set.jpg" data-src="mono-ceiling-set.mp4" data-fallback="mono-ceiling-set.webp" data-alt="Draped ceiling set on a Mono shoot day" aria-label="Draped ceiling set on a Mono shoot day"></video></figure>
+    <figure><img src="mono-bts-07.jpg" width="1199" height="1601" alt="Talk-show set with leopard-print wallpaper and an orange wall" loading="lazy"></figure>
+    <figure><img src="mono-bts-08.jpg" width="1199" height="2137" alt="Talk-show set with a sofa, a coffee table and the Mono magazine" loading="lazy"></figure>
+  </div>
+</div></section>
+<section class="sec" id="worlds"><div class="pad">
+  <p class="m">3D worlds / personal work</p>
+  <p class="big3d">3D Worlds</p>
+  <p class="intro3d">Surreal worlds built for myself. Each project scrolls sideways.</p>
+</div></section>
+<section class="sec proj proj3d" id="work"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">01 / 3D world</p><p class="big">The Fountain<br>Field</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>5 renders and 1 animation</p></div></div>
+    <div class="c3"><p>A misty wildflower meadow around a stone fountain and a lone tower. Renders and a 3D animation.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 06</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="The Fountain Field, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="fountain-meadow.jpg" alt="A stone fountain in a wildflower meadow under a grey sky" loading="lazy" draggable="false"><figcaption><span>01 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="hi vd" style="--ar:1.7778" data-n="02"><video class="clip" muted loop playsinline preload="none" poster="fountain-clip.jpg" data-src="fountain-clip.mp4" data-fallback="fountain-clip.webp" data-alt="Looping clip of water pouring in a stone fountain" aria-label="Looping clip of water pouring in a stone fountain"></video><figcaption><span>02 The Fountain Field</span><span>3D animation</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="fountain-02.jpg" alt="Wildflowers and tall grass with a stone tower and fountain in the mist" loading="lazy" draggable="false"><figcaption><span>03 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="fountain-03.jpg" alt="Water falling into the basin of a stone fountain" loading="lazy" draggable="false"><figcaption><span>04 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="fountain-04.jpg" alt="Purple and yellow wildflowers in front of the fountain" loading="lazy" draggable="false"><figcaption><span>05 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="fountain-05.jpg" alt="Yellow flowers in the foreground of the fountain meadow" loading="lazy" draggable="false"><figcaption><span>06 The Fountain Field</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="metro"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">02 / 3D world</p><p class="big">Metro</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>10 renders</p></div></div>
+    <div class="c3"><p>A brutalist underground metro station with oversized animals. Renders.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 10</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Metro, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="metro-01.jpg" alt="Metro station render 1: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>01 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="metro-02.jpg" alt="Metro station render 2: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>02 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="metro-03.jpg" alt="Metro station render 3: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>03 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="metro-04.jpg" alt="Metro station render 4: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>04 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="metro-05.jpg" alt="Metro station render 5: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>05 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="metro-06.jpg" alt="Metro station render 6: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>06 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="07"><img src="metro-07.jpg" alt="Metro station render 7: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>07 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="08"><img src="metro-08.jpg" alt="Metro station render 8: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>08 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="09"><img src="metro-09.jpg" alt="Metro station render 9: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>09 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="10"><img src="metro-10.jpg" alt="Metro station render 10: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>10 Metro</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="mindweb"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">03 / 3D world</p><p class="big">Mindweb</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>1 animation</p></div></div>
+    <div class="c3"><p>A surreal night road: a plane landing where it should not, an overturned car, an ambulance and a calm deer. A 3D animation.</p></div>
+  </div>
+  
+  <div class="hs" tabindex="0" aria-label="Mindweb, scroll sideways">
+    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="mindweb-clip.jpg" data-src="mindweb-clip.mp4" data-fallback="mindweb-clip.webp" data-alt="Looping clip of a plane landing over a road with an overturned car, an ambulance and a deer" aria-label="Looping clip of a plane landing over a road with an overturned car, an ambulance and a deer"></video><figcaption><span>01 Mindweb</span><span>3D animation</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="red-rain"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">04 / 3D world</p><p class="big">Red<br>Rain</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>3 renders and 2 animations</p></div></div>
+    <div class="c3"><p>A rainy night garden with red, spiked figures and a wet-floor sign. Renders and two animations.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 05</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Red Rain, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="red-figure.jpg" alt="A red spiked figure in a rainy night garden next to a wet floor sign" loading="lazy" draggable="false"><figcaption><span>01 Red Rain</span><span>Render</span></figcaption></figure>
+    <figure class="hi vd" style="--ar:1.7778" data-n="02"><video class="clip" muted loop playsinline preload="none" poster="red-rain-clip.jpg" data-src="red-rain-clip.mp4" data-fallback="red-rain-clip.webp" data-alt="Looping clip of red spiked figures in a rainy night garden" aria-label="Looping clip of red spiked figures in a rainy night garden"></video><figcaption><span>02 Red Rain</span><span>3D animation</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="red-03.jpg" alt="A wide view of the rainy garden with two glowing red figures" loading="lazy" draggable="false"><figcaption><span>03 Red Rain</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="red-04.jpg" alt="A close-up of a red figure covered in golden spikes" loading="lazy" draggable="false"><figcaption><span>04 Red Rain</span><span>Render</span></figcaption></figure>
+    <figure class="hi vd" style="--ar:1.7778" data-n="05"><video class="clip" muted loop playsinline preload="none" poster="red-rain-2-clip.jpg" data-src="red-rain-2-clip.mp4" data-fallback="red-rain-2-clip.webp" data-alt="Looping close-up clip of a red spiked figure" aria-label="Looping close-up clip of a red spiked figure"></video><figcaption><span>05 Red Rain</span><span>3D animation</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="backrooms"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">05 / 3D world</p><p class="big">Backrooms</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>1 animation</p></div></div>
+    <div class="c3"><p>A 3D animation of the Backrooms: endless corridors of patterned wallpaper under fluorescent lights.</p></div>
+  </div>
+  
+  <div class="hs" tabindex="0" aria-label="Backrooms, scroll sideways">
+    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="backrooms-clip.jpg" data-src="backrooms-clip.mp4" data-fallback="backrooms-clip.webp" data-alt="Looping clip of a red-lit corridor of patterned walls" aria-label="Looping clip of a red-lit corridor of patterned walls"></video><figcaption><span>01 Backrooms</span><span>3D animation</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="dusk"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">06 / 3D world</p><p class="big">Dusk<br>Monolith</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>4 renders and 1 animation</p></div></div>
+    <div class="c3"><p>A figure, a table and a dark monolith under a ringed sky at dusk. Renders and an animation.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 05</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Dusk Monolith, scroll sideways">
+    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="dusk-moon-clip.jpg" data-src="dusk-moon-clip.mp4" data-fallback="dusk-moon-clip.webp" data-alt="Looping clip of a dark figure against a pale moon at dusk" aria-label="Looping clip of a dark figure against a pale moon at dusk"></video><figcaption><span>01 Dusk Monolith</span><span>3D animation</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="dusk-table.jpg" alt="A dark figure beside a table under a ringed sky at dusk" loading="lazy" draggable="false"><figcaption><span>02 Dusk Monolith</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="dusk-02.jpg" alt="A close view of the dark figure in front of a pale moon" loading="lazy" draggable="false"><figcaption><span>03 Dusk Monolith</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="dusk-03.jpg" alt="A tall dark monolith on a dusk hillside" loading="lazy" draggable="false"><figcaption><span>04 Dusk Monolith</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="dusk-04.jpg" alt="Two small figures walking toward the monolith under a ring in the sky" loading="lazy" draggable="false"><figcaption><span>05 Dusk Monolith</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="caladium"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">07 / 3D world</p><p class="big">Caladium<br>Pond</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>1 render</p></div></div>
+    <div class="c3"><p>Red and green caladium leaves beside a still pond and pale stones.</p></div>
+  </div>
+  
+  <div class="hs" tabindex="0" aria-label="Caladium Pond, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="caladium-pond.jpg" alt="Red and green caladium leaves beside a pond and pale stones" loading="lazy" draggable="false"><figcaption><span>01 Caladium Pond</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="meadow"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">08 / 3D world</p><p class="big">Pink<br>Meadow</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>9 renders</p></div></div>
+    <div class="c3"><p>A pink-sky meadow with chrome figures, a mirrored ring, a rabbit and a deer. Renders.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 09</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Pink Meadow, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="meadow-01.jpg" alt="Pink meadow render 1: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>01 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="meadow-02.jpg" alt="Pink meadow render 2: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>02 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="meadow-03.jpg" alt="Pink meadow render 3: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>03 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="meadow-04.jpg" alt="Pink meadow render 4: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>04 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="meadow-05.jpg" alt="Pink meadow render 5: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>05 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="meadow-06.jpg" alt="Pink meadow render 6: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>06 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="07"><img src="meadow-07.jpg" alt="Pink meadow render 7: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>07 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="08"><img src="meadow-08.jpg" alt="Pink meadow render 8: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>08 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="09"><img src="meadow-09.jpg" alt="Pink meadow render 9: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>09 Pink Meadow</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="dusk-garden"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">09 / 3D world</p><p class="big">Dusk<br>Garden</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>1 render</p></div></div>
+    <div class="c3"><p>A giant cat looking over a garden wall at dusk, with a pink tree and a misty pond. A render.</p></div>
+  </div>
+  
+  <div class="hs" tabindex="0" aria-label="Dusk Garden, scroll sideways">
+    <figure class="hi img" style="--ar:1.7778" data-n="01"><img src="dusk-cat.jpg" alt="A giant cat looking over a garden wall at dusk, with a pink tree and a misty pond" loading="lazy" draggable="false"><figcaption><span>01 Dusk Garden</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="temple"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">10 / 3D world</p><p class="big">Ice<br>Temple</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>3 renders</p></div></div>
+    <div class="c3"><p>A ruined temple and obelisk among frozen mountains, shown by day, at dusk and at night.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 03</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Ice Temple, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="ice-temple.jpg" alt="A ruined temple and obelisk among frozen mountains" loading="lazy" draggable="false"><figcaption><span>01 Ice Temple</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="temple-dusk.jpg" alt="The same temple at dusk with golden light" loading="lazy" draggable="false"><figcaption><span>02 Ice Temple</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="temple-night.jpg" alt="The temple at night lit by glowing lamps" loading="lazy" draggable="false"><figcaption><span>03 Ice Temple</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec" id="confidential"><div class="pad cols">
+  <div class="c1"><p class="m">Confidential work</p></div>
+  <div></div>
+  <div class="c3 nda">
+    <p>Most of my recent professional 3D and design work is under NDA and cannot be shared on any public link.</p>
+    <p class="m">I am happy to walk you through it in person or on a call. Just ask.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="equal-fields"><div class="pad cols">
+  <div class="c1"><p class="m" style="margin-bottom:18px">End-semester project / Atlas SkillTech University</p><p class="big">Equal<br>Fields</p></div>
+  <div><p class="m">Role</p><p>Futures &amp; Innovation Strategist</p><p class="m" style="margin-top:22px">Team</p><p>Sian Mendonca<br>Aniket Pandirkar<br>Jiya Galla<br>Sanskriti Jain</p><p class="m" style="margin-top:22px">Faculty</p><p>Prof. Divya Vijaychandran</p></div>
+  <div class="c3">
+    <p>Almost six months of research went into one idea: bring sport to everyone in the country, whatever their background. Equal Fields is a national sports innovation lab that closes the gap between grassroots play and elite performance.</p>
+    <p>The lab works in three stages: insight from athletes and coaches in the field, devices engineered and serialised at scale, and a data loop that makes each product smarter the more people use it. We also planned a partnership with an NGO that runs a library on wheels, so sport could reach communities where they already are.</p>
+    <p>My part was scanning global trends in sport, wellness and tech to shape future-ready products, spaces and narratives that can scale across India.</p>
+    <ul class="list"><li><span>Athlete Tracking System</span><span class="m">01</span></li><li><span>Smart Yoga Pants</span><span class="m">02</span></li><li><span>AR/VR Sports Learning Game</span><span class="m">03</span></li></ul>
+    <a class="btn" href="https://equalfields.framer.website/" target="_blank" rel="noopener">View the project</a>
+  </div>
+</div></section>
+
+<section class="sec" id="experience"><div class="pad">
+  <p class="m" style="margin-bottom:28px">Experience / selected roles</p>
+  <ul class="exp">
+    <li><span class="m">2026</span><span>West Elm India</span><span class="m">Interior Stylist. Client design and sales, 3D visualisations and AutoCAD layouts, site visits and styling, showroom visual merchandising. Styled Roha Villa from selection to shoot day. Reached 150% of target in my second month.</span></li>
+    <li><span class="m">2025</span><span>Mono Architecture</span><span class="m">Creative Producer and Designer, senior-most on the shoot days. Styled and sourced the talk-show sets, wrote the scripts, questionnaires and games, hosted 25+ leading Indian designers, ran the creatives and social media, and edited two editions of the publication.</span></li>
+    <li><span class="m">2025</span><span>The Last Goldfish</span><span class="m">Interior design studio, worked alongside my role at Mono. Took the homes Kala and Deco from 3D to site: selection, sizing, sourcing and installation, with direct client contact. Both featured in Architectural Digest India.</span></li>
+    <li><span class="m">2023</span><span>Better Alt / AlcoveDesigns</span><span class="m">Product and visual design for a US startup. Social media and 3D lookbook work for an architectural and interior design studio.</span></li>
+    <li><span class="m">2021 - now</span><span>Ethereal Rocks</span><span class="m">Founder. Built and grew a crystals brand with its own e-commerce site and a furniture line.</span></li>
+  </ul>
+  <p class="m" style="margin-top:26px">Tools / AutoCAD, SketchUp, Blender, Adobe Suite, Lightroom. Also / Space planning, Vastu consultation, furniture design, creative direction.</p>
+</div></section>
+
+<section class="sec" id="contact"><div class="pad cols">
+  <div class="c1"><p class="m">Contact</p></div>
+  <div></div>
+  <div class="c3">
+    <p>Open to relocate. Let us make something.</p>
+    <div class="rows">
+      <div class="row"><span class="m">Email</span><b id="em">sansjain777@gmail.com</b><button class="copy" data-t="em">Copy</button></div>
+      <div class="row"><span class="m">Phone</span><b id="ph">+91 83694 06911</b><button class="copy" data-t="ph">Copy</button></div>
+      <div class="row"><span class="m">LinkedIn</span><a href="https://www.linkedin.com/in/sanskriti-jain-27b2321b9" target="_blank" rel="noopener">sanskriti-jain-27b2321b9</a></div>
+      <div class="row"><span class="m">Instagram</span><a href="https://www.instagram.com/s4nsxzy" target="_blank" rel="noopener">@s4nsxzy</a></div>
+    </div>
+  </div>
+</div></section>
+
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbx">Close</button><button class="pv" id="lbp" aria-label="Previous">Prev</button><img id="lbi" alt=""><button class="nx" id="lbn" aria-label="Next">Next</button><span class="m ct2" id="lbc"></span></div>
+
+<footer>
+  <div class="pad"><div class="mark" aria-hidden="true">Sans.</div></div>
+  <div class="pad end"><span>Sanskriti Jain / Portfolio</span><span class="m">Mumbai / 2026</span><span class="m">Index <span id="foot">01</span></span></div>
+</footer>
+
+<script>
+const MODES = { bayer: 0, bayer4: 1, bayer2: 2, halftone: 3, lines: 4, crosshatch: 5, noise: 6, none: 7 };
+const EFFECTS = { erase: 0, reveal: 1, ripple: 2 };
+const MAX_TRAIL = 16;
+const MAX_RIPPLES = 4;
+const MAX_PALETTE = 8;
+const INTRO_SECONDS = 1.8;
+const RIPPLE_SECONDS = 1.6;
+
+const VERTEX = `#version 300 es
+in vec2 aPosition;
+void main() {
+  gl_Position = vec4(aPosition, 0.0, 1.0);
+}`;
+
+const WAVE_FRAGMENT = `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 uResolution;
+uniform float uCell;
+uniform float uTime;
+uniform float uWaveSpeed;
+uniform float uWaveFrequency;
+uniform float uWaveAmplitude;
+uniform float uScale;
+uniform float uContrast;
+uniform float uBrightness;
+uniform int uEffect;
+uniform float uRadius;
+uniform float uStrength;
+uniform vec3 uTrail[${MAX_TRAIL}];
+uniform int uTrailCount;
+uniform vec4 uRipples[${MAX_RIPPLES}];
+uniform int uRippleCount;
+uniform float uIntro;
+uniform float uReach;
+out vec4 outColor;
+
+vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+vec2 fade(vec2 t) { return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
+
+float cnoise(vec2 P) {
+  vec4 Pi = floor(P.xyxy) + vec4(0.0, 0.0, 1.0, 1.0);
+  vec4 Pf = fract(P.xyxy) - vec4(0.0, 0.0, 1.0, 1.0);
+  Pi = mod289(Pi);
+  vec4 ix = Pi.xzxz;
+  vec4 iy = Pi.yyww;
+  vec4 fx = Pf.xzxz;
+  vec4 fy = Pf.yyww;
+  vec4 i = permute(permute(ix) + iy);
+  vec4 gx = fract(i * (1.0 / 41.0)) * 2.0 - 1.0;
+  vec4 gy = abs(gx) - 0.5;
+  vec4 tx = floor(gx + 0.5);
+  gx = gx - tx;
+  vec2 g00 = vec2(gx.x, gy.x);
+  vec2 g10 = vec2(gx.y, gy.y);
+  vec2 g01 = vec2(gx.z, gy.z);
+  vec2 g11 = vec2(gx.w, gy.w);
+  vec4 norm = taylorInvSqrt(vec4(dot(g00, g00), dot(g01, g01), dot(g10, g10), dot(g11, g11)));
+  g00 *= norm.x;
+  g01 *= norm.y;
+  g10 *= norm.z;
+  g11 *= norm.w;
+  float n00 = dot(g00, vec2(fx.x, fy.x));
+  float n10 = dot(g10, vec2(fx.y, fy.y));
+  float n01 = dot(g01, vec2(fx.z, fy.z));
+  float n11 = dot(g11, vec2(fx.w, fy.w));
+  vec2 fadeXY = fade(Pf.xy);
+  vec2 nx = mix(vec2(n00, n01), vec2(n10, n11), fadeXY.x);
+  return 2.3 * mix(nx.x, nx.y, fadeXY.y);
+}
+
+float fbm(vec2 p) {
+  float value = 0.0;
+  float amp = 1.0;
+  for (int i = 0; i < 4; i++) {
+    value += amp * abs(cnoise(p));
+    p *= uWaveFrequency;
+    amp *= uWaveAmplitude;
+  }
+  return value;
+}
+
+float pattern(vec2 p) {
+  vec2 p2 = p - uTime * uWaveSpeed;
+  return fbm(p + fbm(p2));
+}
+
+void main() {
+  vec2 corner = (gl_FragCoord.xy - 0.5) * uCell;
+  vec2 uv = corner / uResolution - 0.5;
+  uv.x *= uResolution.x / uResolution.y;
+
+  float touch = 0.0;
+  for (int i = 0; i < ${MAX_TRAIL}; i++) {
+    if (i >= uTrailCount) break;
+    vec3 point = uTrail[i];
+    float reach = uRadius * mix(0.55, 1.0, point.z);
+    touch = max(touch, point.z * (1.0 - smoothstep(0.0, reach, length(uv - point.xy))));
+  }
+
+  vec2 warp = vec2(0.0);
+  float ring = 0.0;
+  for (int i = 0; i < ${MAX_RIPPLES}; i++) {
+    if (i >= uRippleCount) break;
+    vec4 ripple = uRipples[i];
+    vec2 delta = uv - ripple.xy;
+    float dist = length(delta);
+    float life = clamp(ripple.z / ${RIPPLE_SECONDS.toFixed(2)}, 0.0, 1.0);
+    float wave = exp(-pow((dist - ripple.z * 0.9) / 0.07, 2.0)) * (1.0 - life) * (1.0 - life) * ripple.w;
+    warp += (dist > 0.0001 ? delta / dist : vec2(0.0)) * wave * 0.035;
+    ring += wave;
+  }
+
+  if (uEffect == 2 && touch > 0.0) {
+    vec3 head = uTrail[0];
+    vec2 delta = uv - head.xy;
+    float dist = length(delta);
+    warp += (dist > 0.0001 ? delta / dist : vec2(0.0)) * sin(dist / max(uRadius, 0.001) * 16.0 - uTime * 7.0) * 0.04 * touch * uStrength;
+  }
+
+  float f = pattern((uv + warp) / uScale);
+  if (uEffect == 0) f -= 0.5 * touch * uStrength;
+  if (uEffect == 1) f += 0.5 * touch * uStrength;
+  f += ring * 0.55;
+  f = (f - 0.5) * uContrast + 0.5 + uBrightness;
+  float show = clamp((uIntro * uReach - length(uv)) / 0.45, 0.0, 1.0);
+  float v = clamp(f, 0.0, 1.0) * show * show * (3.0 - 2.0 * show);
+  outColor = vec4(floor(v * 255.0) / 255.0, fract(v * 255.0), 0.0, 1.0);
+}`;
+
+const DITHER_FRAGMENT = `#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D uField;
+uniform ivec2 uFieldSize;
+uniform float uCellDevice;
+uniform int uMode;
+uniform float uColorNum;
+uniform vec3 uWave;
+uniform vec3 uBackground;
+uniform vec3 uPalette[${MAX_PALETTE}];
+uniform int uPaletteCount;
+uniform float uTransparent;
+out vec4 outColor;
+
+const float bayer8[64] = float[64](
+  0.0 / 64.0, 48.0 / 64.0, 12.0 / 64.0, 60.0 / 64.0, 3.0 / 64.0, 51.0 / 64.0, 15.0 / 64.0, 63.0 / 64.0,
+  32.0 / 64.0, 16.0 / 64.0, 44.0 / 64.0, 28.0 / 64.0, 35.0 / 64.0, 19.0 / 64.0, 47.0 / 64.0, 31.0 / 64.0,
+  8.0 / 64.0, 56.0 / 64.0, 4.0 / 64.0, 52.0 / 64.0, 11.0 / 64.0, 59.0 / 64.0, 7.0 / 64.0, 55.0 / 64.0,
+  40.0 / 64.0, 24.0 / 64.0, 36.0 / 64.0, 20.0 / 64.0, 43.0 / 64.0, 27.0 / 64.0, 39.0 / 64.0, 23.0 / 64.0,
+  2.0 / 64.0, 50.0 / 64.0, 14.0 / 64.0, 62.0 / 64.0, 1.0 / 64.0, 49.0 / 64.0, 13.0 / 64.0, 61.0 / 64.0,
+  34.0 / 64.0, 18.0 / 64.0, 46.0 / 64.0, 30.0 / 64.0, 33.0 / 64.0, 17.0 / 64.0, 45.0 / 64.0, 29.0 / 64.0,
+  10.0 / 64.0, 58.0 / 64.0, 6.0 / 64.0, 54.0 / 64.0, 9.0 / 64.0, 57.0 / 64.0, 5.0 / 64.0, 53.0 / 64.0,
+  42.0 / 64.0, 26.0 / 64.0, 38.0 / 64.0, 22.0 / 64.0, 41.0 / 64.0, 25.0 / 64.0, 37.0 / 64.0, 21.0 / 64.0
+);
+
+const float bayer4[16] = float[16](
+  0.0 / 16.0, 8.0 / 16.0, 2.0 / 16.0, 10.0 / 16.0,
+  12.0 / 16.0, 4.0 / 16.0, 14.0 / 16.0, 6.0 / 16.0,
+  3.0 / 16.0, 11.0 / 16.0, 1.0 / 16.0, 9.0 / 16.0,
+  15.0 / 16.0, 7.0 / 16.0, 13.0 / 16.0, 5.0 / 16.0
+);
+
+const float bayer2[4] = float[4](0.0 / 4.0, 2.0 / 4.0, 3.0 / 4.0, 1.0 / 4.0);
+
+float threshold(vec2 cell) {
+  if (uMode == 1) {
+    ivec2 c = ivec2(mod(cell, 4.0));
+    return bayer4[c.y * 4 + c.x];
+  }
+  if (uMode == 2) {
+    ivec2 c = ivec2(mod(cell, 2.0));
+    return bayer2[c.y * 2 + c.x];
+  }
+  if (uMode == 3) {
+    vec2 r = vec2(cell.x + cell.y, cell.x - cell.y) * 0.70710678 / 4.0;
+    return clamp(length(fract(r) - 0.5) * 1.41421356, 0.0, 0.999);
+  }
+  if (uMode == 4) {
+    return abs(fract(cell.y / 4.0) - 0.5) * 2.0 * 0.999;
+  }
+  if (uMode == 5) {
+    float a = abs(fract((cell.x + cell.y) / 6.0) - 0.5) * 2.0;
+    float b = abs(fract((cell.x - cell.y) / 6.0) - 0.5) * 2.0;
+    return min(a, b) * 0.999;
+  }
+  if (uMode == 6) {
+    return fract(52.9829189 * fract(dot(cell, vec2(0.06711056, 0.00583715))));
+  }
+  if (uMode == 7) {
+    return 0.25;
+  }
+  ivec2 c = ivec2(mod(cell, 8.0));
+  return bayer8[c.y * 8 + c.x];
+}
+
+vec3 toSrgb(vec3 c) {
+  c = clamp(c, 0.0, 1.0);
+  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+
+void main() {
+  vec2 cell = floor(gl_FragCoord.xy / uCellDevice);
+  vec4 sampleValue = texelFetch(uField, clamp(ivec2(cell), ivec2(0), uFieldSize - 1), 0);
+  float f = sampleValue.r + sampleValue.g / 255.0;
+  float t = threshold(cell) - 0.25;
+
+  if (uPaletteCount > 1) {
+    float n = float(uPaletteCount);
+    float v = f + t / (n - 1.0);
+    v = clamp(v - mix(0.2, 0.0, smoothstep(0.45, 0.8, v)), 0.0, 1.0);
+    int index = int(floor(v * (n - 1.0) + 0.5));
+    outColor = vec4(toSrgb(uPalette[index]), 1.0);
+    return;
+  }
+
+  float levels = max(uColorNum, 1.01) - 1.0;
+  if (uTransparent > 0.5) {
+    float v = f + t / levels;
+    v = clamp(v - mix(0.2, 0.0, smoothstep(0.45, 0.8, v)), 0.0, 1.0);
+    float a = floor(v * levels + 0.5) / levels;
+    outColor = vec4(toSrgb(uWave) * a, a);
+    return;
+  }
+
+  float base = dot(uBackground, vec3(0.2126, 0.7152, 0.0722));
+  vec3 offset = (uWave - vec3(base)) * f + t / levels;
+  float luminance = dot(uBackground + offset, vec3(0.2126, 0.7152, 0.0722));
+  offset -= mix(0.2, 0.0, smoothstep(0.45, 0.8, luminance));
+  bool rising = dot(uWave, vec3(0.2126, 0.7152, 0.0722)) >= base;
+  float lower = rising ? 0.0 : -max(uBackground.r, max(uBackground.g, uBackground.b));
+  float upper = rising ? 1.0 - min(uBackground.r, min(uBackground.g, uBackground.b)) : 0.0;
+  offset = floor(clamp(offset, lower, upper) * levels + 0.5) / levels;
+  outColor = vec4(toSrgb(uBackground + offset), 1.0);
+}`;
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+const compile = (gl, type, source) => {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+  gl.deleteShader(shader);
+  return null;
+};
+
+const link = (gl, fragmentSource) => {
+  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
+  const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+  const program = gl.createProgram();
+  if (!vertex || !fragment || !program) return null;
+  gl.attachShader(program, vertex);
+  gl.attachShader(program, fragment);
+  gl.bindAttribLocation(program, 0, 'aPosition');
+  gl.linkProgram(program);
+  gl.deleteShader(vertex);
+  gl.deleteShader(fragment);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    gl.deleteProgram(program);
+    return null;
+  }
+  const uniforms = {};
+  const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < count; i++) {
+    const info = gl.getActiveUniform(program, i);
+    if (info) uniforms[info.name.replace('[0]', '')] = gl.getUniformLocation(program, info.name);
+  }
+  return { program, uniforms };
+};
+
+const toLinear = value => (value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4));
+
+
+function createDither(container, canvas, opts) {
+  const o = Object.assign({
+    waveSpeed: 0.05, waveFrequency: 3, waveAmplitude: 0.3, waveColor: [0.5, 0.5, 0.5], backgroundColor: [0, 0, 0],
+    colorNum: 4, pixelSize: 2, disableAnimation: false, enableMouseInteraction: true, mouseRadius: 1, ditherMode: 'bayer',
+    palette: [], scale: 1, contrast: 1, brightness: 0, mouseEffect: 'erase', mouseStrength: 1, trail: 0.5, clickRipple: true, intro: true, dpr: undefined
+  }, opts || {});
+  const settingsRef = { current: {
+    waveSpeed: o.waveSpeed, waveFrequency: o.waveFrequency, waveAmplitude: o.waveAmplitude, waveColor: o.waveColor, backgroundColor: o.backgroundColor,
+    colorNum: Math.max(2, o.colorNum), pixelSize: Math.max(1, o.pixelSize), disableAnimation: o.disableAnimation,
+    enableMouseInteraction: o.enableMouseInteraction, mouseRadius: Math.max(0.001, o.mouseRadius), mode: MODES[o.ditherMode] ?? 0,
+    palette: Array.isArray(o.palette) ? o.palette.filter(Boolean).slice(0, MAX_PALETTE) : [], scale: Math.max(0.05, o.scale),
+    contrast: o.contrast, brightness: o.brightness, effect: EFFECTS[o.mouseEffect] ?? 0, mouseStrength: Math.max(0, o.mouseStrength),
+    trail: clamp(o.trail, 0, 1), clickRipple: o.clickRipple, intro: o.intro, dpr: o.dpr
+  } };
+  const wakeRef = { current: null };
+    const gl = canvas?.getContext('webgl2', {
+      alpha: true,
+      premultipliedAlpha: true,
+      antialias: false,
+      depth: false,
+      stencil: false
+    });
+    if (!container || !canvas || !gl) return null;
+
+    const wave = link(gl, WAVE_FRAGMENT);
+    const dither = link(gl, DITHER_FRAGMENT);
+    if (!wave || !dither) return null;
+
+    const buffer = gl.createBuffer();
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    const field = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, field);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const framebuffer = gl.createFramebuffer();
+
+    const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const cache = new Map();
+    const toColor = value => {
+      if (Array.isArray(value)) return [0, 1, 2].map(i => clamp(Number(value[i]) || 0, 0, 1));
+      const key = String(value);
+      if (cache.has(key)) return cache.get(key);
+      let rgb = [0, 0, 0];
+      if (probe) {
+        probe.clearRect(0, 0, 1, 1);
+        probe.fillStyle = '#000000';
+        probe.fillStyle = key;
+        probe.fillRect(0, 0, 1, 1);
+        const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+        rgb = [r, g, b].map(channel => toLinear(channel / 255));
+      }
+      cache.set(key, rgb);
+      return rgb;
+    };
+
+    const view = { width: 1, height: 1, ratio: 1, cell: 1, cellCss: 1, cols: 1, rows: 1 };
+    const pointer = { x: 0, y: 0, inside: false, set: false };
+    const trailPoints = [];
+    const ripples = [];
+    const trailData = new Float32Array(MAX_TRAIL * 3);
+    const rippleData = new Float32Array(MAX_RIPPLES * 4);
+    const paletteData = new Float32Array(MAX_PALETTE * 3);
+    const state = {
+      time: 0,
+      hx: 0,
+      hy: 0,
+      presence: 0,
+      reveal: settingsRef.current.intro && !reduce ? 0 : 1
+    };
+    let raf = 0;
+    let last = 0;
+    let visible = true;
+
+    const allocate = () => {
+      const s = settingsRef.current;
+      view.cell = Math.max(1, Math.round(s.pixelSize * view.ratio));
+      view.cellCss = view.cell / view.ratio;
+      view.cols = Math.max(1, Math.ceil(canvas.width / view.cell));
+      view.rows = Math.max(1, Math.ceil(canvas.height / view.cell));
+      gl.bindTexture(gl.TEXTURE_2D, field);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, view.cols, view.rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, field, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    };
+
+    const toUv = (x, y) => {
+      const aspect = view.width / view.height;
+      return [(x / view.width - 0.5) * aspect, -(y / view.height - 0.5)];
+    };
+
+    const render = () => {
+      const s = settingsRef.current;
+      const expected = Math.max(1, Math.round(s.pixelSize * view.ratio));
+      if (expected !== view.cell) allocate();
+
+      let trailCount = 0;
+      for (let i = 0; i < trailPoints.length && trailCount < MAX_TRAIL; i++) {
+        const point = trailPoints[i];
+        if (point.weight <= 0.01) continue;
+        trailData.set([point.x, point.y, point.weight], trailCount * 3);
+        trailCount++;
+      }
+      let rippleCount = 0;
+      for (let i = ripples.length - 1; i >= 0 && rippleCount < MAX_RIPPLES; i--) {
+        rippleData.set([ripples[i].x, ripples[i].y, ripples[i].age, 1], rippleCount * 4);
+        rippleCount++;
+      }
+
+      const eased = s.intro && !reduce ? state.reveal * state.reveal * (3 - 2 * state.reveal) : 1;
+
+      gl.bindVertexArray(vao);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.viewport(0, 0, view.cols, view.rows);
+      gl.useProgram(wave.program);
+      const w = wave.uniforms;
+      gl.uniform2f(w.uResolution, canvas.width / view.ratio, canvas.height / view.ratio);
+      gl.uniform1f(w.uCell, view.cellCss);
+      gl.uniform1f(w.uTime, state.time);
+      gl.uniform1f(w.uWaveSpeed, s.waveSpeed);
+      gl.uniform1f(w.uWaveFrequency, s.waveFrequency);
+      gl.uniform1f(w.uWaveAmplitude, s.waveAmplitude);
+      gl.uniform1f(w.uScale, s.scale);
+      gl.uniform1f(w.uContrast, s.contrast);
+      gl.uniform1f(w.uBrightness, s.brightness);
+      gl.uniform1i(w.uEffect, s.effect);
+      gl.uniform1f(w.uRadius, s.mouseRadius);
+      gl.uniform1f(w.uStrength, s.mouseStrength);
+      gl.uniform3fv(w.uTrail, trailData);
+      gl.uniform1i(w.uTrailCount, trailCount);
+      gl.uniform4fv(w.uRipples, rippleData);
+      gl.uniform1i(w.uRippleCount, rippleCount);
+      gl.uniform1f(w.uIntro, eased);
+      gl.uniform1f(w.uReach, 0.5 * Math.hypot(view.width / view.height, 1) + 0.45);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(dither.program);
+      const d = dither.uniforms;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, field);
+      gl.uniform1i(d.uField, 0);
+      gl.uniform2i(d.uFieldSize, view.cols, view.rows);
+      gl.uniform1f(d.uCellDevice, view.cell);
+      gl.uniform1i(d.uMode, s.mode);
+      gl.uniform1f(d.uColorNum, s.colorNum);
+      gl.uniform3fv(d.uWave, toColor(s.waveColor));
+      const transparent = s.backgroundColor === 'transparent';
+      gl.uniform3fv(d.uBackground, transparent ? [0, 0, 0] : toColor(s.backgroundColor));
+      gl.uniform1f(d.uTransparent, transparent ? 1 : 0);
+      s.palette.forEach((value, index) => paletteData.set(toColor(value), index * 3));
+      gl.uniform3fv(d.uPalette, paletteData);
+      gl.uniform1i(d.uPaletteCount, s.palette.length);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const frame = now => {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      const s = settingsRef.current;
+      const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
+      last = now;
+      if (!s.disableAnimation && !reduce) state.time += dt;
+
+      const engaged = s.enableMouseInteraction && pointer.inside && !reduce;
+      state.presence += ((engaged ? 1 : 0) - state.presence) * (1 - Math.exp(-dt / (engaged ? 0.12 : 0.35)));
+      if (pointer.set) {
+        const [tx, ty] = toUv(pointer.x, pointer.y);
+        const follow = 1 - Math.exp(-dt / 0.06);
+        const moved = Math.hypot(tx - state.hx, ty - state.hy);
+        state.hx += (tx - state.hx) * follow;
+        state.hy += (ty - state.hy) * follow;
+        const decay = Math.exp(-dt / (0.08 + s.trail * 0.7));
+        trailPoints.forEach(point => {
+          point.weight *= decay;
+        });
+        const head = trailPoints[0];
+        if (!head || Math.hypot(head.x - state.hx, head.y - state.hy) > 0.012 || moved > 0.012) {
+          trailPoints.unshift({ x: state.hx, y: state.hy, weight: state.presence });
+        } else {
+          head.x = state.hx;
+          head.y = state.hy;
+          head.weight = state.presence;
+        }
+        if (s.trail <= 0.001) trailPoints.length = Math.min(trailPoints.length, 1);
+        while (
+          trailPoints.length > MAX_TRAIL ||
+          (trailPoints.length > 1 && trailPoints[trailPoints.length - 1].weight < 0.01)
+        ) {
+          trailPoints.pop();
+        }
+      }
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        ripples[i].age += dt;
+        if (ripples[i].age >= RIPPLE_SECONDS) ripples.splice(i, 1);
+      }
+
+      if (!s.intro || reduce) state.reveal = 1;
+      else if (state.reveal < 1) state.reveal = Math.min(1, state.reveal + dt / INTRO_SECONDS);
+
+      render();
+      const busy =
+        !s.disableAnimation ||
+        state.reveal < 1 ||
+        ripples.length > 0 ||
+        state.presence > 0.002 ||
+        trailPoints.some(point => point.weight > 0.01);
+      if (busy && !reduce) raf = requestAnimationFrame(frame);
+      else last = 0;
+    };
+
+    const wake = () => {
+      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    };
+
+    const resize = () => {
+      const s = settingsRef.current;
+      const width = Math.max(1, container.clientWidth);
+      const height = Math.max(1, container.clientHeight);
+      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      view.width = width;
+      view.height = height;
+      canvas.width = Math.max(1, Math.round(width * ratio));
+      canvas.height = Math.max(1, Math.round(height * ratio));
+      view.ratio = canvas.width / width;
+      allocate();
+      render();
+      wake();
+    };
+
+    const locate = event => {
+      const rect = container.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.inside = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= rect.width && pointer.y <= rect.height;
+      if (pointer.inside && !pointer.set) {
+        const [x, y] = toUv(pointer.x, pointer.y);
+        state.hx = x;
+        state.hy = y;
+        pointer.set = true;
+      }
+    };
+
+    const onPointerMove = event => {
+      locate(event);
+      wake();
+    };
+
+    const onPointerDown = event => {
+      const s = settingsRef.current;
+      locate(event);
+      if (!pointer.inside || !s.clickRipple || reduce) return;
+      const [x, y] = toUv(pointer.x, pointer.y);
+      ripples.push({ x, y, age: 0 });
+      if (ripples.length > MAX_RIPPLES) ripples.shift();
+      wake();
+    };
+
+    const onPointerUp = event => {
+      if (event.pointerType !== 'mouse') pointer.inside = false;
+    };
+
+    const onPointerLeave = () => {
+      pointer.inside = false;
+    };
+
+    const onVisibility = () => {
+      last = 0;
+      wake();
+    };
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container);
+    const intersection = new IntersectionObserver(entries => {
+      visible = entries.some(entry => entry.isIntersecting);
+      if (visible) {
+        last = 0;
+        wake();
+      }
+    });
+    intersection.observe(container);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('pointercancel', onPointerUp, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
+    document.addEventListener('visibilitychange', onVisibility);
+    resize();
+
+    let lastDpr = settingsRef.current.dpr;
+    wakeRef.current = () => {
+      const s = settingsRef.current;
+      if (s.dpr !== lastDpr) {
+        lastDpr = s.dpr;
+        resize();
+        return;
+      }
+      if (!raf) render();
+      wake();
+    };
+
+    return () => {
+      cancelAnimationFrame(raf);
+      wakeRef.current = null;
+      resizeObserver.disconnect();
+      intersection.disconnect();
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
+      gl.deleteProgram(wave.program);
+      gl.deleteProgram(dither.program);
+      gl.deleteBuffer(buffer);
+      gl.deleteVertexArray(vao);
+      gl.deleteTexture(field);
+      gl.deleteFramebuffer(framebuffer);
+      if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    };
+}
+
+
+/* Dither background (ported from React Bits "Dither", dependency-free WebGL2) */
+(function(){
+  var box=document.getElementById('dither'),cv=document.getElementById('ditherCanvas'),root=document.documentElement;
+  if(!box||!cv)return;
+  var inst=null;
+  try{
+    inst=createDither(box,cv,{waveColor:'#bcbcbc',backgroundColor:'#120f17',ditherMode:'bayer',colorNum:4,pixelSize:2,waveSpeed:0.05,waveFrequency:3,waveAmplitude:0.3,mouseEffect:'erase',mouseRadius:0.3});
+  }catch(e){inst=null}
+  if(!inst){box.style.display='none';root.style.setProperty('--p','1');return}      /* no WebGL2: plain light page */
+  var hidden=false;
+  function fade(){
+    var p=Math.min(1,Math.max(0,window.scrollY/(window.innerHeight*0.8)));
+    root.style.setProperty('--p',p.toFixed(3));
+    box.style.opacity=String(1-p);
+    root.classList.toggle('dk',p<0.5);
+    if(p>=1&&!hidden){hidden=true;box.style.display='none'}
+    else if(p<1&&hidden){hidden=false;box.style.display='block'}
+  }
+  root.classList.add('dk');
+  fade();
+  window.addEventListener('scroll',fade,{passive:true});
+  window.addEventListener('resize',fade);
+})();
+</script>
+<script>
+(function(){
+  /* copy buttons */
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.t);
+      var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+      try{navigator.clipboard.writeText(el.textContent).then(done,function(){sel(el)})}catch(e){sel(el)}
+    });
+  });
+  function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+  /* videos: load when near view, play only while visible, tap to play if autoplay is blocked */
+  function fallback(v){
+    if(v.dataset.done)return; v.dataset.done='1';
+    var b=v.parentElement&&v.parentElement.querySelector('.pl'); if(b)b.remove();
+    var i=new Image(); i.src=v.dataset.fallback; i.alt=v.dataset.alt; i.loading='lazy';
+    v.replaceWith(i);
+  }
+  var vio='IntersectionObserver' in window ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.target._vis)e.target._vis(e.isIntersecting)})},{rootMargin:'250px 0px 250px 0px'}) : null;
+  document.querySelectorAll('video.clip').forEach(function(v){
+    var fig=v.parentElement,btn=document.createElement('button'),loading=false,loaded=false,inView=!vio;
+    btn.type='button';btn.className='pl';btn.textContent='Play';btn.hidden=true;fig.appendChild(btn);
+    function play(){
+      var p=v.play();
+      if(p&&p.catch)p.catch(function(){btn.hidden=false});
+      setTimeout(function(){if(inView&&loaded&&v.paused)btn.hidden=false},1200);
+    }
+    function load(){
+      if(loading||loaded)return; loading=true;
+      fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+        v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));loaded=true;if(inView)play();
+      }).catch(function(){fallback(v)});
+    }
+    v.addEventListener('playing',function(){btn.hidden=true});
+    v.addEventListener('error',function(){fallback(v)});
+    btn.addEventListener('click',function(e){e.stopPropagation();btn.hidden=true;v.muted=true;play()});
+    fig.addEventListener('click',function(){if(loaded&&v.paused){btn.hidden=true;play()}});
+    v._vis=function(vis){inView=vis;if(vis){load();if(loaded)play()}else{v.pause()}};
+    if(vio)vio.observe(v);else{load()}
+  });
+
+  /* 3D projects: one sideways row per project */
+  document.querySelectorAll('.proj3d .hs').forEach(function(hs){
+    var items=[].slice.call(hs.querySelectorAll('.hi')),pad=hs.closest('.pad'),raf=0;
+    var ctr=pad.querySelector('.hsc'),pv=pad.querySelector('.hsp'),nx=pad.querySelector('.hsn');
+    function upd(){
+      raf=0; if(!ctr)return; var left=hs.scrollLeft,cur=0;
+      for(var k=0;k<items.length;k++){cur=k;if(items[k].offsetLeft+items[k].offsetWidth*0.5>left+4)break}
+      ctr.textContent=items[cur].dataset.n+' / '+(items.length<10?'0':'')+items.length;
+    }
+    hs.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+    if(pv)pv.onclick=function(){hs.scrollBy({left:-hs.clientWidth*0.85,behavior:'smooth'})};
+    if(nx)nx.onclick=function(){hs.scrollBy({left:hs.clientWidth*0.85,behavior:'smooth'})};
+    var down=false,sx=0,sl=0;
+    hs.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.target.closest('button'))return;down=true;sx=e.clientX;sl=hs.scrollLeft;hs.classList.add('drag')});
+    window.addEventListener('pointermove',function(e){if(down)hs.scrollLeft=sl-(e.clientX-sx)});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;hs.classList.remove('drag')});
+    hs.addEventListener('keydown',function(e){if(e.key==='ArrowRight')hs.scrollBy({left:hs.clientWidth*0.5,behavior:'smooth'});if(e.key==='ArrowLeft')hs.scrollBy({left:-hs.clientWidth*0.5,behavior:'smooth'})});
+    upd();
+  });
+
+  /* lightbox */
+  (function(){
+    var box=document.getElementById('lb'),im=document.getElementById('lbi'),cnt=document.getElementById('lbc'),list=[],i=0;
+    function show(){var a=list[i];im.src=a.src;im.alt=a.alt;cnt.textContent=(i+1)+' / '+list.length}
+    function open(g,el){list=[].slice.call(g.querySelectorAll('img:not([data-fallback])'));i=list.indexOf(el);if(i<0)return;show();box.classList.add('on')}
+    function close(){box.classList.remove('on');im.removeAttribute('src')}
+    document.querySelectorAll('.gal').forEach(function(g){g.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&!e.target.closest('.vid'))open(g,e.target)})});
+    document.getElementById('lbx').onclick=close;box.addEventListener('click',function(e){if(e.target===box)close()});
+    document.getElementById('lbp').onclick=function(){i=(i-1+list.length)%list.length;show()};
+    document.getElementById('lbn').onclick=function(){i=(i+1)%list.length;show()};
+    document.addEventListener('keydown',function(e){if(!box.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')document.getElementById('lbp').onclick();if(e.key==='ArrowRight')document.getElementById('lbn').onclick()});
+  })();
+})();
+</script>
+
+</body>
+</html>
