@@ -134,7 +134,8 @@ header.top .m,.hero .m,.strip .m,.strip .n,.strip .ct{color:var(--muted);color:v
 .gal .vid{aspect-ratio:540/900}
 .gal video,.gal .vid img{width:100%;height:100%;object-fit:cover;display:block;cursor:default}
 @media(max-width:900px){.gal{columns:2}}
-@media(max-width:560px){.gal{columns:1}}
+.gal.wide{columns:2}
+@media(max-width:560px){.gal,.gal.wide{columns:1}}
 .credit{margin-top:34px}
 #mono .big{font-size:clamp(40px,5.2vw,84px)}
 section[id]{scroll-margin-top:56px}
@@ -146,6 +147,33 @@ section[id]{scroll-margin-top:56px}
 .lb .x{top:max(14px,env(safe-area-inset-top,0px));right:14px}
 .lb .pv{left:6px;top:50%}.lb .nx{right:6px;top:50%}
 .lb .ct2{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%)}
+
+
+/* 3D worlds: horizontal scroller */
+.hshead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:clamp(60px,9vw,130px) 0 28px}
+.hshead .big{font-family:var(--display);font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.9;margin-top:14px}
+.hsctl{display:flex;align-items:center;gap:12px}
+.hsctl button,.pl{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;cursor:pointer}
+.hsctl button:hover,.pl:hover{border-color:var(--accent);color:var(--accent)}
+.hs{position:relative;display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:16px;cursor:grab;scrollbar-width:thin;overscroll-behavior-x:contain}
+.hs.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.hi{flex:0 0 auto;margin:0;position:relative;overflow:hidden;background:var(--line);scroll-snap-align:start;aspect-ratio:var(--ar);width:min(88vw,calc(clamp(240px,62vh,560px)*var(--ar)))}
+.hi img,.hi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.hi figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.pl{position:absolute;left:12px;top:12px;z-index:3;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.pl[hidden]{display:none}
+.hint{margin-top:14px}
+
+
+/* 3D projects: one sideways row per project */
+.proj3d .big{font-size:clamp(40px,4.6vw,72px)}
+.big3d{font-family:var(--display);font-weight:900;font-size:clamp(56px,10vw,150px);line-height:.88;margin-top:16px}
+.intro3d{margin-top:22px;max-width:56ch}
+.proj3d .hs{--hh:clamp(220px,54vh,480px)}
+.proj3d .hi{width:min(88vw,calc(var(--hh)*var(--ar)))}
+.hsbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:14px}
+.hsbar button{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;cursor:pointer}
+.hsbar button:hover{border-color:var(--accent);color:var(--accent)}
 
 /* wordmark */
 .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,24vw,360px);line-height:.78;letter-spacing:-.01em;padding-top:clamp(40px,6vw,80px);white-space:nowrap;overflow:hidden}
@@ -258,7 +286,6 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
     <figure><img src="mono-bts-03.jpg" width="1199" height="1601" alt="Talk-show set with a terracotta wall and cameras" loading="lazy"></figure>
     <figure><img src="mono-bts-04.jpg" width="1199" height="1601" alt="Talk-show set in an industrial space with shelving" loading="lazy"></figure>
     <figure class="vid" style="aspect-ratio:720/406"><video class="clip" muted loop playsinline preload="auto" poster="mono-painting-set.jpg" data-src="mono-painting-set.mp4" data-fallback="mono-painting-set.webp" data-alt="Behind the scenes on a white studio set with an easel" aria-label="Behind the scenes on a white studio set with an easel"></video></figure>
-    <figure><img src="mono-bts-05.jpg" width="1199" height="2137" alt="Studio set with a draped fabric ceiling" loading="lazy"></figure>
     <figure><img src="mono-grid-3.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer jury and episode creatives" loading="lazy"></figure>
     <figure><img src="mono-bts-06.jpg" width="1199" height="1601" alt="Talk-show set with dark walls and a red lamp" loading="lazy"></figure>
     <figure class="vid" style="aspect-ratio:540/960"><video class="clip" muted loop playsinline preload="auto" poster="mono-ceiling-set.jpg" data-src="mono-ceiling-set.mp4" data-fallback="mono-ceiling-set.webp" data-alt="Draped ceiling set on a Mono shoot day" aria-label="Draped ceiling set on a Mono shoot day"></video></figure>
@@ -266,30 +293,170 @@ footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wr
     <figure><img src="mono-bts-08.jpg" width="1199" height="2137" alt="Talk-show set with a sofa, a coffee table and the Mono magazine" loading="lazy"></figure>
   </div>
 </div></section>
-<section id="work"><div class="pad work">
-  <aside>
-    <div><p class="m">3D worlds / personal work</p><p class="big" id="curTitle" style="margin-top:14px">The Fountain Field</p></div>
-    <div class="cnt"><p class="m">Index</p><p id="curNum">01 / 10</p></div>
-    <p class="m">3D worlds / renders / motion.<br>Surreal worlds built for myself.</p>
-  </aside>
-  <div class="mid">
-    <p class="m">Curated by<br>Sanskriti Jain</p>
-    <p>Surreal spaces built in 3D. Quiet, odd and a little cinematic, made to feel like somewhere you have almost been.</p>
+<section class="sec" id="worlds"><div class="pad">
+  <p class="m">3D worlds / personal work</p>
+  <p class="big3d">3D Worlds</p>
+  <p class="intro3d">Surreal worlds built for myself. Each project scrolls sideways.</p>
+</div></section>
+<section class="sec proj proj3d" id="work"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">01 / 3D world</p><p class="big">The Fountain<br>Field</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>5 renders and 1 animation</p></div></div>
+    <div class="c3"><p>A misty wildflower meadow around a stone fountain and a lone tower. Renders and a 3D animation.</p></div>
   </div>
-  <div class="stack">
-    <figure class="fig" id="w1" data-title="The Fountain Field" data-n="01"><video class="clip" muted loop playsinline preload="auto" poster="fountain-clip.jpg" data-src="fountain-clip.mp4" data-fallback="fountain-clip.webp" data-alt="Looping clip of water pouring in a stone fountain" aria-label="Looping clip of water pouring in a stone fountain"></video><figcaption><span>01 The Fountain Field</span><span>3D animation</span></figcaption></figure>
-    <figure class="fig" id="w2" data-title="The Fountain Field" data-n="02"><img src="fountain-meadow.jpg" alt="A stone fountain in a wildflower meadow under a grey sky" loading="lazy"><figcaption><span>02 The Fountain Field</span><span>Render</span></figcaption></figure>
-    <figure class="fig" id="w3" data-title="Red Rain" data-n="03"><img src="red-figure.jpg" alt="A red spiked figure in a rainy night garden next to a wet floor sign" loading="lazy"><figcaption><span>03 Red Rain</span><span>Render</span></figcaption></figure>
-    <figure class="fig" id="w4" data-title="Red Rain" data-n="04"><video class="clip" muted loop playsinline preload="auto" poster="red-rain-clip.jpg" data-src="red-rain-clip.mp4" data-fallback="red-rain-clip.webp" data-alt="Looping clip of red spiked figures in a rainy night garden" aria-label="Looping clip of red spiked figures in a rainy night garden"></video><figcaption><span>04 Red Rain</span><span>3D animation</span></figcaption></figure>
-    <figure class="fig" id="w5" data-title="Caladium Pond" data-n="05"><img src="caladium-pond.jpg" alt="Red and green caladium leaves beside a pond and pale stones" loading="lazy"><figcaption><span>05 Caladium Pond</span><span>Render</span></figcaption></figure>
-    <figure class="fig" id="w6" data-title="Dusk Table" data-n="06"><img src="dusk-table.jpg" alt="A dark figure beside a table under a ringed sky at dusk" loading="lazy"><figcaption><span>06 Dusk Table</span><span>Render</span></figcaption></figure>
-    <figure class="fig" id="w7" data-title="Dusk Monolith" data-n="07"><video class="clip" muted loop playsinline preload="auto" poster="dusk-moon-clip.jpg" data-src="dusk-moon-clip.mp4" data-fallback="dusk-moon-clip.webp" data-alt="Looping clip of a dark figure against a pale moon at dusk" aria-label="Looping clip of a dark figure against a pale moon at dusk"></video><figcaption><span>07 Dusk Monolith</span><span>3D animation</span></figcaption></figure>
-    <figure class="fig" id="w8" data-title="Ice Temple" data-n="08"><img src="ice-temple.jpg" alt="A ruined temple and obelisk among frozen mountains" loading="lazy"><figcaption><span>08 Ice Temple</span><span>Render</span></figcaption></figure>
-    <figure class="fig" id="w9" data-title="Temple at Dusk" data-n="09"><img src="temple-dusk.jpg" alt="The same temple lit by glowing lamps at dusk" loading="lazy"><figcaption><span>09 Temple at Dusk</span><span>Render</span></figcaption></figure>
-    <figure class="fig" id="w10" data-title="Backrooms" data-n="10"><video class="clip" muted loop playsinline preload="auto" poster="backrooms-clip.jpg" data-src="backrooms-clip.mp4" data-fallback="backrooms-clip.webp" data-alt="Looping clip of a red-lit corridor of patterned walls" aria-label="Looping clip of a red-lit corridor of patterned walls"></video><figcaption><span>10 Backrooms</span><span>3D animation</span></figcaption></figure>
+  <div class="hsbar"><span class="m hsc">01 / 06</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="The Fountain Field, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="fountain-meadow.jpg" alt="A stone fountain in a wildflower meadow under a grey sky" loading="lazy" draggable="false"><figcaption><span>01 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="hi vd" style="--ar:1.7778" data-n="02"><video class="clip" muted loop playsinline preload="none" poster="fountain-clip.jpg" data-src="fountain-clip.mp4" data-fallback="fountain-clip.webp" data-alt="Looping clip of water pouring in a stone fountain" aria-label="Looping clip of water pouring in a stone fountain"></video><figcaption><span>02 The Fountain Field</span><span>3D animation</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="fountain-02.jpg" alt="Wildflowers and tall grass with a stone tower and fountain in the mist" loading="lazy" draggable="false"><figcaption><span>03 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="fountain-03.jpg" alt="Water falling into the basin of a stone fountain" loading="lazy" draggable="false"><figcaption><span>04 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="fountain-04.jpg" alt="Purple and yellow wildflowers in front of the fountain" loading="lazy" draggable="false"><figcaption><span>05 The Fountain Field</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="fountain-05.jpg" alt="Yellow flowers in the foreground of the fountain meadow" loading="lazy" draggable="false"><figcaption><span>06 The Fountain Field</span><span>Render</span></figcaption></figure>
   </div>
 </div></section>
-
+<section class="sec proj proj3d" id="metro"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">02 / 3D world</p><p class="big">Metro</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>10 renders</p></div></div>
+    <div class="c3"><p>A brutalist underground metro station with oversized animals. Renders.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 10</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Metro, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="metro-01.jpg" alt="Metro station render 1: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>01 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="metro-02.jpg" alt="Metro station render 2: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>02 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="metro-03.jpg" alt="Metro station render 3: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>03 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="metro-04.jpg" alt="Metro station render 4: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>04 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="metro-05.jpg" alt="Metro station render 5: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>05 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="metro-06.jpg" alt="Metro station render 6: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>06 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="07"><img src="metro-07.jpg" alt="Metro station render 7: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>07 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="08"><img src="metro-08.jpg" alt="Metro station render 8: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>08 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="09"><img src="metro-09.jpg" alt="Metro station render 9: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>09 Metro</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="10"><img src="metro-10.jpg" alt="Metro station render 10: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>10 Metro</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="mindweb"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">03 / 3D world</p><p class="big">Mindweb</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>1 animation</p></div></div>
+    <div class="c3"><p>A surreal night road: a plane landing where it should not, an overturned car, an ambulance and a calm deer. A 3D animation.</p></div>
+  </div>
+  
+  <div class="hs" tabindex="0" aria-label="Mindweb, scroll sideways">
+    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="mindweb-clip.jpg" data-src="mindweb-clip.mp4" data-fallback="mindweb-clip.webp" data-alt="Looping clip of a plane landing over a road with an overturned car, an ambulance and a deer" aria-label="Looping clip of a plane landing over a road with an overturned car, an ambulance and a deer"></video><figcaption><span>01 Mindweb</span><span>3D animation</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="red-rain"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">04 / 3D world</p><p class="big">Red<br>Rain</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>3 renders and 2 animations</p></div></div>
+    <div class="c3"><p>A rainy night garden with red, spiked figures and a wet-floor sign. Renders and two animations.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 05</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Red Rain, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="red-figure.jpg" alt="A red spiked figure in a rainy night garden next to a wet floor sign" loading="lazy" draggable="false"><figcaption><span>01 Red Rain</span><span>Render</span></figcaption></figure>
+    <figure class="hi vd" style="--ar:1.7778" data-n="02"><video class="clip" muted loop playsinline preload="none" poster="red-rain-clip.jpg" data-src="red-rain-clip.mp4" data-fallback="red-rain-clip.webp" data-alt="Looping clip of red spiked figures in a rainy night garden" aria-label="Looping clip of red spiked figures in a rainy night garden"></video><figcaption><span>02 Red Rain</span><span>3D animation</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="red-03.jpg" alt="A wide view of the rainy garden with two glowing red figures" loading="lazy" draggable="false"><figcaption><span>03 Red Rain</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="red-04.jpg" alt="A close-up of a red figure covered in golden spikes" loading="lazy" draggable="false"><figcaption><span>04 Red Rain</span><span>Render</span></figcaption></figure>
+    <figure class="hi vd" style="--ar:1.7778" data-n="05"><video class="clip" muted loop playsinline preload="none" poster="red-rain-2-clip.jpg" data-src="red-rain-2-clip.mp4" data-fallback="red-rain-2-clip.webp" data-alt="Looping close-up clip of a red spiked figure" aria-label="Looping close-up clip of a red spiked figure"></video><figcaption><span>05 Red Rain</span><span>3D animation</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="backrooms"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">05 / 3D world</p><p class="big">Backrooms</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>1 animation</p></div></div>
+    <div class="c3"><p>A 3D animation of the Backrooms: endless corridors of patterned wallpaper under fluorescent lights.</p></div>
+  </div>
+  
+  <div class="hs" tabindex="0" aria-label="Backrooms, scroll sideways">
+    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="backrooms-clip.jpg" data-src="backrooms-clip.mp4" data-fallback="backrooms-clip.webp" data-alt="Looping clip of a red-lit corridor of patterned walls" aria-label="Looping clip of a red-lit corridor of patterned walls"></video><figcaption><span>01 Backrooms</span><span>3D animation</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="dusk"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">06 / 3D world</p><p class="big">Dusk<br>Monolith</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>4 renders and 1 animation</p></div></div>
+    <div class="c3"><p>A figure, a table and a dark monolith under a ringed sky at dusk. Renders and an animation.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 05</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Dusk Monolith, scroll sideways">
+    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="dusk-moon-clip.jpg" data-src="dusk-moon-clip.mp4" data-fallback="dusk-moon-clip.webp" data-alt="Looping clip of a dark figure against a pale moon at dusk" aria-label="Looping clip of a dark figure against a pale moon at dusk"></video><figcaption><span>01 Dusk Monolith</span><span>3D animation</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="dusk-table.jpg" alt="A dark figure beside a table under a ringed sky at dusk" loading="lazy" draggable="false"><figcaption><span>02 Dusk Monolith</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="dusk-02.jpg" alt="A close view of the dark figure in front of a pale moon" loading="lazy" draggable="false"><figcaption><span>03 Dusk Monolith</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="dusk-03.jpg" alt="A tall dark monolith on a dusk hillside" loading="lazy" draggable="false"><figcaption><span>04 Dusk Monolith</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="dusk-04.jpg" alt="Two small figures walking toward the monolith under a ring in the sky" loading="lazy" draggable="false"><figcaption><span>05 Dusk Monolith</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="caladium"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">07 / 3D world</p><p class="big">Caladium<br>Pond</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>1 render</p></div></div>
+    <div class="c3"><p>Red and green caladium leaves beside a still pond and pale stones.</p></div>
+  </div>
+  
+  <div class="hs" tabindex="0" aria-label="Caladium Pond, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="caladium-pond.jpg" alt="Red and green caladium leaves beside a pond and pale stones" loading="lazy" draggable="false"><figcaption><span>01 Caladium Pond</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="meadow"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">08 / 3D world</p><p class="big">Pink<br>Meadow</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>9 renders</p></div></div>
+    <div class="c3"><p>A pink-sky meadow with chrome figures, a mirrored ring, a rabbit and a deer. Renders.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 09</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Pink Meadow, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="meadow-01.jpg" alt="Pink meadow render 1: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>01 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="meadow-02.jpg" alt="Pink meadow render 2: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>02 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="meadow-03.jpg" alt="Pink meadow render 3: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>03 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="meadow-04.jpg" alt="Pink meadow render 4: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>04 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="meadow-05.jpg" alt="Pink meadow render 5: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>05 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="meadow-06.jpg" alt="Pink meadow render 6: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>06 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="07"><img src="meadow-07.jpg" alt="Pink meadow render 7: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>07 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="08"><img src="meadow-08.jpg" alt="Pink meadow render 8: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>08 Pink Meadow</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="09"><img src="meadow-09.jpg" alt="Pink meadow render 9: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>09 Pink Meadow</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="dusk-garden"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">09 / 3D world</p><p class="big">Dusk<br>Garden</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>1 render</p></div></div>
+    <div class="c3"><p>A giant cat looking over a garden wall at dusk, with a pink tree and a misty pond. A render.</p></div>
+  </div>
+  
+  <div class="hs" tabindex="0" aria-label="Dusk Garden, scroll sideways">
+    <figure class="hi img" style="--ar:1.7778" data-n="01"><img src="dusk-cat.jpg" alt="A giant cat looking over a garden wall at dusk, with a pink tree and a misty pond" loading="lazy" draggable="false"><figcaption><span>01 Dusk Garden</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj proj3d" id="temple"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">10 / 3D world</p><p class="big">Ice<br>Temple</p></div>
+    <div class="meta"><div><p class="m">Includes</p><p>3 renders</p></div></div>
+    <div class="c3"><p>A ruined temple and obelisk among frozen mountains, shown by day, at dusk and at night.</p></div>
+  </div>
+  <div class="hsbar"><span class="m hsc">01 / 03</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
+  <div class="hs" tabindex="0" aria-label="Ice Temple, scroll sideways">
+    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="ice-temple.jpg" alt="A ruined temple and obelisk among frozen mountains" loading="lazy" draggable="false"><figcaption><span>01 Ice Temple</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="temple-dusk.jpg" alt="The same temple at dusk with golden light" loading="lazy" draggable="false"><figcaption><span>02 Ice Temple</span><span>Render</span></figcaption></figure>
+    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="temple-night.jpg" alt="The temple at night lit by glowing lamps" loading="lazy" draggable="false"><figcaption><span>03 Ice Temple</span><span>Render</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="sec proj" id="blender"><div class="pad">
+  <div class="cols">
+    <div class="c1"><p class="m" style="margin-bottom:18px">3D / Process</p><p class="big">Behind<br>the Scenes</p></div>
+    <div class="meta"><div><p class="m">Software</p><p>Blender</p></div><div><p class="m">What you see</p><p>Scenes in progress: figures sculpted and posed, sets blocked out in grey, then lit and dressed</p></div><div><p class="m">Recording</p><p>Viewport screen recording, 15 seconds</p></div></div>
+    <div class="c3"><p>A look behind the 3D worlds above. These are screenshots and a screen recording from my Blender scenes while they are still being built, from the first blocked-out forms to the lit, detailed set.</p></div>
+  </div>
+  <div class="gal wide">
+    <figure class="vid" style="aspect-ratio:720/402"><video class="clip" muted loop playsinline preload="auto" poster="blender-clip.jpg" data-src="blender-clip.mp4" data-fallback="blender-clip.webp" data-alt="Screen recording of a 3D scene in the Blender viewport" aria-label="Screen recording of a 3D scene in the Blender viewport"></video></figure>
+    <figure><img src="blender-01.jpg" width="1400" height="723" alt="Blender viewport screenshot 1 from a 3D scene in progress" loading="lazy"></figure>
+    <figure><img src="blender-02.jpg" width="1400" height="723" alt="Blender viewport screenshot 2 from a 3D scene in progress" loading="lazy"></figure>
+    <figure><img src="blender-03.jpg" width="1400" height="723" alt="Blender viewport screenshot 3 from a 3D scene in progress" loading="lazy"></figure>
+    <figure><img src="blender-06.jpg" width="1400" height="716" alt="Blender viewport screenshot 6 from a 3D scene in progress" loading="lazy"></figure>
+    <figure><img src="blender-07.jpg" width="1400" height="716" alt="Blender viewport screenshot 7 from a 3D scene in progress" loading="lazy"></figure>
+    <figure><img src="blender-08.jpg" width="1400" height="716" alt="Blender viewport screenshot 8 from a 3D scene in progress" loading="lazy"></figure>
+    <figure><img src="blender-09.jpg" width="1400" height="716" alt="Blender viewport screenshot 9 from a 3D scene in progress" loading="lazy"></figure>
+  </div>
+</div></section>
 <section class="sec" id="confidential"><div class="pad cols">
   <div class="c1"><p class="m">Confidential work</p></div>
   <div></div>
@@ -993,32 +1160,55 @@ function createDither(container, canvas, opts) {
   });
   function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
 
-  /* videos: load as blob, fall back to an animated image */
+  /* videos: load when near view, play only while visible, tap to play if autoplay is blocked */
   function fallback(v){
     if(v.dataset.done)return; v.dataset.done='1';
+    var b=v.parentElement&&v.parentElement.querySelector('.pl'); if(b)b.remove();
     var i=new Image(); i.src=v.dataset.fallback; i.alt=v.dataset.alt; i.loading='lazy';
     v.replaceWith(i);
   }
+  var vio='IntersectionObserver' in window ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.target._vis)e.target._vis(e.isIntersecting)})},{rootMargin:'250px 0px 250px 0px'}) : null;
   document.querySelectorAll('video.clip').forEach(function(v){
+    var fig=v.parentElement,btn=document.createElement('button'),loading=false,loaded=false,inView=!vio;
+    btn.type='button';btn.className='pl';btn.textContent='Play';btn.hidden=true;fig.appendChild(btn);
+    function play(){
+      var p=v.play();
+      if(p&&p.catch)p.catch(function(){btn.hidden=false});
+      setTimeout(function(){if(inView&&loaded&&v.paused)btn.hidden=false},1200);
+    }
+    function load(){
+      if(loading||loaded)return; loading=true;
+      fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+        v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));loaded=true;if(inView)play();
+      }).catch(function(){fallback(v)});
+    }
+    v.addEventListener('playing',function(){btn.hidden=true});
     v.addEventListener('error',function(){fallback(v)});
-    fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
-      v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));
-      var p=v.play(); if(p&&p.catch)p.catch(function(){});
-    }).catch(function(){fallback(v)});
+    btn.addEventListener('click',function(e){e.stopPropagation();btn.hidden=true;v.muted=true;play()});
+    fig.addEventListener('click',function(){if(loaded&&v.paused){btn.hidden=true;play()}});
+    v._vis=function(vis){inView=vis;if(vis){load();if(loaded)play()}else{v.pause()}};
+    if(vio)vio.observe(v);else{load()}
   });
 
-  /* sticky note follows the image in view */
-  var t=document.getElementById('curTitle'),n=document.getElementById('curNum'),f=document.getElementById('foot');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){
-          var el=e.target; t.textContent=el.dataset.title; n.textContent=el.dataset.n+' / 10'; f.textContent=el.dataset.n;
-        }
-      });
-    },{rootMargin:'-45% 0px -45% 0px'});
-    document.querySelectorAll('.fig').forEach(function(el){io.observe(el)});
-  }
+  /* 3D projects: one sideways row per project */
+  document.querySelectorAll('.proj3d .hs').forEach(function(hs){
+    var items=[].slice.call(hs.querySelectorAll('.hi')),pad=hs.closest('.pad'),raf=0;
+    var ctr=pad.querySelector('.hsc'),pv=pad.querySelector('.hsp'),nx=pad.querySelector('.hsn');
+    function upd(){
+      raf=0; if(!ctr)return; var left=hs.scrollLeft,cur=0;
+      for(var k=0;k<items.length;k++){cur=k;if(items[k].offsetLeft+items[k].offsetWidth*0.5>left+4)break}
+      ctr.textContent=items[cur].dataset.n+' / '+(items.length<10?'0':'')+items.length;
+    }
+    hs.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+    if(pv)pv.onclick=function(){hs.scrollBy({left:-hs.clientWidth*0.85,behavior:'smooth'})};
+    if(nx)nx.onclick=function(){hs.scrollBy({left:hs.clientWidth*0.85,behavior:'smooth'})};
+    var down=false,sx=0,sl=0;
+    hs.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.target.closest('button'))return;down=true;sx=e.clientX;sl=hs.scrollLeft;hs.classList.add('drag')});
+    window.addEventListener('pointermove',function(e){if(down)hs.scrollLeft=sl-(e.clientX-sx)});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;hs.classList.remove('drag')});
+    hs.addEventListener('keydown',function(e){if(e.key==='ArrowRight')hs.scrollBy({left:hs.clientWidth*0.5,behavior:'smooth'});if(e.key==='ArrowLeft')hs.scrollBy({left:-hs.clientWidth*0.5,behavior:'smooth'})});
+    upd();
+  });
 
   /* lightbox */
   (function(){
