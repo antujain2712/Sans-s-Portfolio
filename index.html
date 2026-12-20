@@ -3,1235 +3,545 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanskriti Jain - Portfolio</title>
 <meta name="description" content="Portfolio of Sanskriti Jain: creative director, game designer and interior stylist based in Mumbai.">
 <meta property="og:title" content="Sanskriti Jain - Portfolio">
 <meta property="og:description" content="Creative director, game designer and interior stylist. Mumbai.">
 <meta property="og:image" content="roha-01.jpg">
-<meta name="color-scheme" content="light dark">
-<title>Sanskriti Jain - Portfolio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sofia+Sans+Extra+Condensed:wght@700;900&display=swap">
+<meta name="theme-color" content="#020202">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Pinyon+Script&family=Reenie+Beanie&family=Nanum+Pen+Script&display=swap">
 <style>
-/* Layout: editorial index. Tiny mono capitals, huge white space, numbered thumbnail strip, sticky notes beside a long image stack, giant condensed wordmark at the end. */
+/* Folder portfolio: black page with film grain, a pale paper folder with tabs, dotted grid, embossed script, handwritten notes. */
 :root{
-  --bg:#F6F6F4; --ink:#121212; --muted:#8A8A85; --line:#DCDCD8; --accent:#7D63E8;
-  --p:1;
-  --topfg:var(--ink);
-  --topmuted:var(--muted);
-  --display:'Sofia Sans Extra Condensed','Arial Narrow',Impact,sans-serif;
-  --mono:'DM Mono','American Typewriter','Courier New',monospace;
+  --ink:#1C1C1C; --black:#020202; --white:#F4F4F1;
+  --c-about:#DEE5E8; --c-works:#D0D8E1; --c-play:#CBCFC6; --c-exp:#D6CEC0; --c-contact:#BFB4BD;
+  --t-about:#E6EBED; --t-works:#D2DAE4; --t-play:#C9CDC3; --t-exp:#D5CCBE; --t-contact:#BFB3BE;
+  --paper:var(--c-about);
+  --hl1:#CED7E6; --hl2:#C6CABC; --hl3:#C3AFC1; --hl4:#D7CEBE;
+  --sans:'Switzer','Inter Tight','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --script:'Pinyon Script','Snell Roundhand',cursive;
+  --hand:'Reenie Beanie','Nanum Pen Script',cursive;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#101011;--ink:#EDEDE9;--muted:#8C8C87;--line:#2B2B2D;--accent:#A692FF;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101011;--ink:#EDEDE9;--muted:#8C8C87;--line:#2B2B2D;--accent:#A692FF;color-scheme:dark}
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:11px;line-height:1.65;letter-spacing:.03em;text-transform:uppercase;overflow-x:hidden}
-.pad{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+html{background:var(--black)}
+body{margin:0;background:var(--black);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.2;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-a:hover{color:var(--accent)}
-p{margin:0}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.m{color:var(--muted)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) calc(var(--p)*100%),transparent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img,video{display:block}
+.mono{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:0}
 
-/* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;color:var(--ink);color:var(--topfg);background:color-mix(in srgb,var(--bg) calc(var(--p)*100%),rgba(18,15,23,.72));backdrop-filter:blur(calc(var(--p)*8px));-webkit-backdrop-filter:blur(calc(var(--p)*8px))}
-header.top a:hover,.hero a:hover{color:var(--accent)}
-header.top .pad{display:flex;justify-content:space-between;gap:20px;padding-block:16px}
-header.top nav{display:flex;gap:28px}
-header.top .r{display:flex;gap:28px}
-@media(max-width:700px){header.top .r{display:none}header.top nav{gap:18px;flex-wrap:wrap}}
+/* film grain over the black page */
+.grain{position:fixed;inset:-60%;z-index:50;pointer-events:none;background:var(--noise);opacity:.3;mix-blend-mode:screen;animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
 
-/* hero */
-.hero{padding-top:clamp(70px,14vw,170px);padding-bottom:clamp(56px,8vw,110px)}
-.hero .tag{margin-bottom:22px;color:var(--ink);color:var(--topfg)}
-.hero .name{font-family:var(--display);font-weight:900;font-size:clamp(48px,6.4vw,96px);line-height:.88;letter-spacing:-.005em;text-transform:uppercase;margin:0 0 22px}
-.hero p.lede{max-width:56ch}
-.hlinks{display:flex;gap:24px;margin-top:22px}
-.hlinks a{border-bottom:1px solid var(--ink);padding-bottom:2px}
-.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.36s}
-@keyframes rise{from{transform:translateY(26px)}to{transform:none}}
+/* stage + folder */
+.stage{min-height:100dvh;display:grid;place-items:center;padding:20px 20px 20px 20px;position:relative}
+.folder{position:relative;width:min(820px,calc(100vw - 150px));height:min(calc(100dvh - 40px),940px);margin-right:44px;container-type:inline-size}
+.folder[data-tab=about]{--paper:var(--c-about)}
+.folder[data-tab=works]{--paper:var(--c-works)}
+.folder[data-tab=playground]{--paper:var(--c-play)}
+.folder[data-tab=experience]{--paper:var(--c-exp)}
+.folder[data-tab=contact]{--paper:var(--c-contact)}
 
+.sheet{position:absolute;inset:0;background:var(--paper);transition:background-color .6s ease;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 30px 80px rgba(0,0,0,.7)}
+/* dotted grid */
+.sheet::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle at 3px 3px,rgba(28,28,28,.62) 1.5px,transparent 2px);background-size:121px 140px;background-position:5px 10px}
+/* paper grain over everything */
+.sheet::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:var(--noise);opacity:.36;mix-blend-mode:multiply}
+.sheet .fiber{position:absolute;inset:0;z-index:6;pointer-events:none;background:var(--noise);background-size:340px;opacity:.16;mix-blend-mode:soft-light}
 
-/* dither background: fixed behind the first screen, fades out as you scroll */
-html.dk{--topfg:#F4F2F8;--topmuted:#B9B4C4}
-.dither-container{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#120f17}
-.dither-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-.hero,.strip{color:var(--ink);color:var(--topfg)}
-html.dk header.top,html.dk .hero,html.dk .strip{text-shadow:0 0 3px rgba(18,15,23,.95),0 0 9px rgba(18,15,23,.9)}
-header.top .m,.hero .m,.strip .m,.strip .n,.strip .ct{color:var(--muted);color:var(--topmuted)}
-.hero .pad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:40px;align-items:start}
-.herotext{position:relative;z-index:0}
-.herotext::before{content:"";position:absolute;inset:-110px -110px -80px -80px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(18,15,23,.94) 62%,rgba(18,15,23,0));opacity:calc(1 - var(--p))}
-.hero .hlinks a{border-bottom-color:currentColor}
-.me{margin:0}
-.me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;background:#fff}
-.me figcaption{margin-top:10px;display:flex;justify-content:space-between;gap:12px}
-@media(max-width:800px){.hero .pad{grid-template-columns:1fr}.me{max-width:150px}.herotext::before{inset:-30px -20px}}
+/* tabs */
+.tabs{position:absolute;left:100%;top:30px;display:flex;flex-direction:column;z-index:3;margin-left:-3px}
+.tab{position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:100px;margin-top:-1px;writing-mode:vertical-rl;font-family:var(--mono);font-weight:500;font-size:12px;line-height:1;text-transform:uppercase;color:var(--ink);background:var(--tc);border-radius:0 14px 14px 0;box-shadow:inset -1px 0 0 rgba(255,255,255,.4),1px 2px 3px rgba(0,0,0,.35);transition:width .35s cubic-bezier(.2,.8,.2,1),filter .3s;padding:0 0 0 3px}
+.tab:hover{filter:brightness(1.05)}
+.tab.on{width:40px;background:var(--paper);z-index:2}
+.tab::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--noise);opacity:.3;mix-blend-mode:multiply;pointer-events:none}
+.t-about{--tc:var(--t-about)}.t-works{--tc:var(--t-works)}.t-play{--tc:var(--t-play)}.t-exp{--tc:var(--t-exp)}.t-contact{--tc:var(--t-contact)}
 
-/* index strip */
-.strip{display:flex;gap:clamp(14px,2.4vw,30px);overflow-x:auto;padding:26px max(16px,env(safe-area-inset-left,0px)) 34px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.strip::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;width:clamp(104px,12vw,150px);scroll-snap-align:center;display:block}
-.chip .n{display:block;margin-bottom:10px}
-.chip .th{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--line);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.chip img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.55);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.chip:hover .th{transform:translateY(-8px)}
-.chip:hover img{filter:none;transform:scale(1.06)}
+/* handwritten pointer outside the folder */
+.pointer{position:absolute;left:calc(100% + 56px);top:158px;color:#F2F2EE;font-family:var(--hand);font-size:34px;line-height:.85;pointer-events:none;display:flex;align-items:center;gap:8px;transition:opacity .4s;opacity:0}
+.folder[data-tab=about] .pointer{opacity:1}
+.pointer svg{width:50px;height:24px;flex:none}
 
-/* work: sticky notes + image stack */
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px);padding-block:clamp(60px,9vw,130px)}
-.work aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);align-self:start;display:grid;gap:44px}
-.work aside .big{font-family:var(--display);font-weight:900;font-size:clamp(38px,4.6vw,64px);line-height:.9;letter-spacing:-.005em}
-.work .mid{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);display:grid;gap:22px}
-.stack{display:grid;gap:clamp(14px,2vw,26px)}
-.fig{margin:0;position:relative;aspect-ratio:5/6;overflow:hidden;background:var(--line);scroll-margin-top:70px}
-.fig img,.fig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);display:flex;justify-content:space-between;gap:12px}
-@media(max-width:900px){
-  .work{grid-template-columns:1fr}
-  .work aside,.work .mid{position:static}
-  .work aside .big{font-size:clamp(44px,13vw,70px)}
-  .work aside .cnt{display:none}
-}
+/* pages */
+.page{position:absolute;inset:0;z-index:2;overflow-y:auto;overflow-x:hidden;padding:12px;display:none;scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}
+.page.on{display:block;animation:pgin .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wm{position:absolute;z-index:1;left:-2%;bottom:-3cqw;width:104%;text-align:center;font-family:var(--script);font-size:29cqw;line-height:.8;white-space:nowrap;color:rgba(255,255,255,.16);text-shadow:-1px -1px 1px rgba(20,20,20,.16),1px 1px 1px rgba(255,255,255,.7);transform:rotate(-8deg);transform-origin:50% 60%;pointer-events:none;user-select:none;transition:opacity .4s}
+.wm.sw{opacity:0}
 
-/* sections */
-.sec{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,130px)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,48px)}
-.cols .c1 .big{font-family:var(--display);font-weight:900;font-size:clamp(46px,7vw,110px);line-height:.88;letter-spacing:-.005em}
-.cols .c3{display:grid;gap:22px;align-content:start}
-.list{display:grid;gap:0;padding:0;margin:8px 0 0}
-.list li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding-block:11px;border-top:1px solid var(--line)}
-.list li:last-child{border-bottom:1px solid var(--line)}
-.btn{display:inline-block;border-bottom:1px solid var(--ink);padding-bottom:3px;justify-self:start;transition:letter-spacing .4s}
-.btn:hover{letter-spacing:.12em;border-color:var(--accent)}
-.nda{border:1px dashed var(--muted);padding:22px;display:grid;gap:10px}
-@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.ttl{margin:0;font-family:var(--sans);font-weight:600;font-size:clamp(46px,8.4cqw,74px);line-height:.95;letter-spacing:-.06em;word-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.ttl span{display:inline-block;animation:letter .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes letter{from{opacity:0;filter:blur(10px);transform:translateY(16px)}to{opacity:1;filter:blur(0);transform:none}}
+.hl{display:inline-block;padding:1px 4px;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;line-height:1.3}
+.hl.k{background:var(--ink);color:#F4F4F1}
+.h1c{background:var(--hl1)}.h2c{background:var(--hl2)}.h3c{background:var(--hl3)}.h4c{background:var(--hl4)}
+.num{font-family:var(--mono);font-weight:500;font-size:12px}
+.ulink{font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:2px;display:inline-block}
+.ulink:hover{opacity:.6}
+.bk{display:inline-block;background:var(--ink);color:#F4F4F1;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;padding:9px 12px;border:0;cursor:pointer;transition:transform .25s}
+.bk:hover{transform:translateY(-2px)}
+.hand{font-family:var(--hand);color:var(--ink);line-height:.88}
 
-.dl{display:inline-block;margin-top:40px;border:1px solid var(--ink);padding:14px 24px;letter-spacing:.08em;transition:background .3s,color .3s,border-color .3s}
-.dl:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.exp{padding:0;margin:0;list-style:none}
-.exp li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.9fr);gap:12px clamp(16px,3vw,48px);padding-block:20px;border-top:1px solid var(--line)}
-.exp li:last-child{border-bottom:1px solid var(--line)}
-@media(max-width:800px){.exp li{grid-template-columns:1fr}}
+/* ABOUT */
+.about{position:relative;min-height:760px;height:100%}
+.clip{position:absolute;left:2px;top:2px;z-index:3;width:112px;height:64px;background:#EFEFEB;transform:rotate(-1.5deg);box-shadow:0 1px 0 rgba(0,0,0,.12),0 3px 6px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:flex-end;padding:0 12px 0 0;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;color:var(--ink);overflow:hidden}
+.clip::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.25;mix-blend-mode:multiply}
+.clip svg{position:absolute;left:8px;top:-14px;width:30px;height:70px;z-index:2}
+.about .ttl{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:clamp(52px,10.7cqw,88px)}
+.about .lede{position:absolute;left:33.5%;top:158px;width:49%;margin:0;font-size:14.5px;line-height:1.16;font-weight:400;letter-spacing:-.005em}
+.about .talk{position:absolute;left:33.5%;top:262px}
+.stamp{position:absolute;left:33.5%;top:312px;width:31.5%;aspect-ratio:240/290;--r:7px;--s:22px;background:#999;-webkit-mask:linear-gradient(#000 0 0),radial-gradient(circle var(--r) at 50% 0,#000 96%,#0000) 0 0/var(--s) var(--r) repeat-x,radial-gradient(circle var(--r) at 50% 100%,#000 96%,#0000) 0 100%/var(--s) var(--r) repeat-x,radial-gradient(circle var(--r) at 0 50%,#000 96%,#0000) 0 0/var(--r) var(--s) repeat-y,radial-gradient(circle var(--r) at 100% 50%,#000 96%,#0000) 100% 0/var(--r) var(--s) repeat-y;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0),radial-gradient(circle var(--r) at 50% 0,#000 96%,#0000) 0 0/var(--s) var(--r) repeat-x,radial-gradient(circle var(--r) at 50% 100%,#000 96%,#0000) 0 100%/var(--s) var(--r) repeat-x,radial-gradient(circle var(--r) at 0 50%,#000 96%,#0000) 0 0/var(--r) var(--s) repeat-y,radial-gradient(circle var(--r) at 100% 50%,#000 96%,#0000) 100% 0/var(--r) var(--s) repeat-y;mask-composite:exclude}
+.stamp img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(.15) contrast(1.04)}
+.about .note{position:absolute;left:61%;top:590px;font-size:31px;transform:rotate(-13deg);width:200px}
+.about .tags{position:absolute;left:12px;right:12px;bottom:112px}
+.about .tags div{display:flex;align-items:center;gap:20px;height:35px}
+.about .tags div:nth-child(2){margin-left:16%}
+.about .tags div:nth-child(3){margin-left:32%}
+.about .yr{position:absolute;right:12px;bottom:146px}
+.about .foot{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;z-index:3}
+.about .foot i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ink);margin:0 8px 2px;vertical-align:middle}
+.about .foot time{font-size:11px}
 
-.rows{display:grid;margin-top:4px;max-width:640px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:13px;border-top:1px solid var(--line);flex-wrap:wrap}
-.row:last-child{border-bottom:1px solid var(--line)}
-.copy{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:4px 11px;cursor:pointer}
-.copy:hover{border-color:var(--accent);color:var(--accent)}
-.row b{font-weight:500;overflow-wrap:anywhere}
+/* WORKS */
+.wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.toggle{display:flex;gap:10px;margin:62px 22% 0 0;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase}
+.toggle button{background:none;border:0;padding:1px 4px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:#F4F4F1}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;padding:36px 12px 80px}
+.wcol:nth-child(2){padding-top:140px}
+.wcard{display:block;width:62%;margin:0 0 98px;cursor:pointer}
+.wcard .num{display:block;margin-bottom:8px}
+.wcard .im{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
+.wcard .im img,.wcard .im .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.wcard:hover .im img{transform:scale(1.05)}
+.wcard .ph{background:#101010;color:#F2F2EE;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:clamp(20px,4.3cqw,36px);letter-spacing:-.05em;line-height:.95;text-transform:uppercase;padding:10px}
+.wcard .nm{display:block;margin-top:10px}
+.wcard .cat{display:block;margin-top:4px;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase}
+.wlist{display:none;padding:44px 12px 80px}
+.wlist a{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(28,28,28,.55);font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase}
+.wlist a:last-child{border-bottom:1px solid rgba(28,28,28,.55)}
+.wlist a b{font-family:var(--sans);font-weight:600;font-size:clamp(20px,3.6cqw,30px);letter-spacing:-.05em;line-height:1}
+.wlist a:hover{background:rgba(255,255,255,.35)}
+#wview[data-view=list] .wgrid{display:none}
+#wview[data-view=list] .wlist{display:block}
+#pv{position:fixed;z-index:60;width:170px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 
+/* project detail */
+.wd{display:none;padding:0 0 80px}
+.back{display:inline-block;margin:2px 0 26px}
+.wd .ttl{font-size:clamp(44px,8cqw,70px)}
+.wmeta{margin:34px 0 0;border-top:1px solid rgba(28,28,28,.55)}
+.wmeta div{display:grid;grid-template-columns:34% 1fr;gap:12px;padding:9px 0;border-bottom:1px solid rgba(28,28,28,.55);font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;line-height:1.35}
+.wtext{margin:28px 0 0;max-width:64%;font-size:14.5px;line-height:1.2}
+.wtext p{margin:0 0 13px}
+.railhead{display:flex;justify-content:space-between;align-items:center;margin:44px 0 12px;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase}
+.railhead .btns{display:flex;gap:6px}
+.railhead button{background:none;border:1px solid rgba(28,28,28,.7);padding:5px 12px;cursor:pointer;font:inherit;text-transform:uppercase}
+.railhead button:hover{background:var(--ink);color:#F4F4F1}
+.rail{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:0 0 14px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(28,28,28,.5) transparent;cursor:grab;--rh:clamp(240px,48cqw,440px)}
+.rail.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.ri{flex:0 0 auto;margin:0;position:relative;scroll-snap-align:start;height:var(--rh);aspect-ratio:var(--ar);background:#1a1a1a}
+.ri img,.ri video{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.ri .n{position:absolute;left:0;top:-20px;font-family:var(--mono);font-weight:500;font-size:12px}
+.ri-wrap{padding-top:22px}
+.credit{margin:18px 0 0;font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;opacity:.75}
+.ef-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;margin-top:34px}
+.ef-grid h4{margin:0 0 6px;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;opacity:.7}
+.ef-grid p{margin:0 0 12px;font-size:14.5px}
+.plist{margin:26px 0 0;padding:0;list-style:none;border-top:1px solid rgba(28,28,28,.55)}
+.plist li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(28,28,28,.55);font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase}
+.play-btn{position:absolute;left:10px;top:10px;z-index:3;background:var(--ink);color:#F4F4F1;border:0;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;padding:6px 10px;cursor:pointer}
+.play-btn[hidden]{display:none}
 
-.chip .ct{display:block;margin-top:10px}
-.chip{width:clamp(120px,15vw,190px)}
-/* projects */
-.proj .cols{margin-bottom:clamp(34px,5vw,64px)}
-.meta{display:grid;gap:18px;align-content:start}
-.meta p.m{margin-bottom:2px}
-.gal{columns:3;column-gap:clamp(12px,1.6vw,22px)}
-.gal figure{margin:0 0 clamp(12px,1.6vw,22px);break-inside:avoid;background:var(--line);position:relative;overflow:hidden}
-.gal img{display:block;width:100%;height:auto;cursor:zoom-in;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.gal figure:hover img{transform:scale(1.025)}
-.gal .vid{aspect-ratio:540/900}
-.gal video,.gal .vid img{width:100%;height:100%;object-fit:cover;display:block;cursor:default}
-@media(max-width:900px){.gal{columns:2}}
-.gal.wide{columns:2}
-@media(max-width:560px){.gal,.gal.wide{columns:1}}
-.credit{margin-top:34px}
-#mono .big{font-size:clamp(40px,5.2vw,84px)}
-section[id]{scroll-margin-top:56px}
+/* PLAYGROUND */
+.page.pgp{padding:12px 0 0;overflow:hidden}
+.page.pgp .ttl{margin-left:12px}
+.pgwrap{position:absolute;left:0;right:0;top:112px;bottom:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab}
+.pgwrap::-webkit-scrollbar{display:none}
+.pgwrap.drag{cursor:grabbing;user-select:none}
+.pgcanvas{position:relative;height:100%;min-width:100%}
+.pgnote{position:absolute;left:46px;top:14%;font-size:44px;width:300px;pointer-events:none;z-index:2}
+.pgnote span:nth-child(5){padding-left:92px}
+.pgswipe{position:absolute;left:46px;bottom:6%;font-size:28px;z-index:2;pointer-events:none}
+.pgswipe svg{display:block;width:70px;height:14px;margin-top:2px}
+.pgt{position:absolute;margin:0;cursor:zoom-in}
+.pgt img,.pgt video{width:100%;height:100%;object-fit:cover;background:#1a1a1a;-webkit-user-drag:none;user-select:none}
+.pgt .pn{position:absolute;left:0;top:-20px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.pgt.vd{cursor:default}
+
+/* EXPERIENCE */
+.xt{width:100%;border-collapse:collapse;margin:0}
+.xrow{display:grid;grid-template-columns:96px 1fr;gap:6px 14px;padding:13px 0;border-top:1px solid rgba(28,28,28,.55)}
+.xrow:last-child{border-bottom:1px solid rgba(28,28,28,.55)}
+.xrow .y{font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;opacity:.8}
+.xrow .c{font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase}
+.xrow .d{grid-column:2;font-size:14.5px;line-height:1.2;margin-top:2px}
+.xh{margin:44px 0 12px;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase}
+.page.xp .lead{margin:70px 0 6px}
+.xtools{margin:26px 0 0;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;line-height:1.45;opacity:.85}
+.xdl{margin-top:34px;padding-bottom:90px}
+
+/* CONTACT */
+.cl{margin:118px 0 0;max-width:62%;font-size:clamp(22px,3.8cqw,31px);font-weight:500;line-height:1.1;letter-spacing:-.03em}
+.ctable{margin:70px 0 0 28.5%;width:71.5%;font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase}
+.crow{display:grid;grid-template-columns:25% 1fr auto;align-items:center;border-top:1px solid rgba(28,28,28,.7);min-height:34px}
+.crow:last-child{border-bottom:1px solid rgba(28,28,28,.7)}
+.crow>*{padding:6px 0}
+.crow a:hover{opacity:.6}
+.crow .links{grid-column:2/4;display:flex}
+.crow .links a{flex:1;padding:6px 10px;border-left:1px solid rgba(28,28,28,.7)}
+.crow .links a:first-child{border-left:0;padding-left:0}
+.crow button{background:none;border:0;cursor:pointer;font:inherit;text-transform:uppercase}
+.cform{margin:36px 0 0 28.5%;width:71.5%;font-family:var(--mono);font-weight:500;font-size:12px}
+.cform label{display:grid;grid-template-columns:25% 1fr;gap:0;border-top:1px solid rgba(28,28,28,.7);padding:8px 0;align-items:start;text-transform:uppercase}
+.cform input,.cform select,.cform textarea{background:none;border:0;outline:0;width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);padding:0;text-transform:none}
+.cform textarea{min-height:64px;resize:vertical}
+.cform .end{border-top:1px solid rgba(28,28,28,.7);padding:18px 0 90px;text-align:center}
+.cform input::placeholder,.cform textarea::placeholder{color:rgba(28,28,28,.5)}
+.cform .msg{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;text-transform:uppercase}
+
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);display:none;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px))}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(2,2,2,.94);display:none;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px))}
 .lb.on{display:flex}
-.lb img{max-width:min(94vw,1100px);max-height:86vh;width:auto;height:auto;display:block}
-.lb button{position:absolute;font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--ink);cursor:pointer;padding:12px}
-.lb .x{top:max(14px,env(safe-area-inset-top,0px));right:14px}
-.lb .pv{left:6px;top:50%}.lb .nx{right:6px;top:50%}
-.lb .ct2{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%)}
+.lb img{max-width:min(94vw,1200px);max-height:86vh;width:auto;height:auto}
+.lb button{position:absolute;font:inherit;font-family:var(--mono);text-transform:uppercase;background:none;border:0;color:#F2F2EE;cursor:pointer;padding:12px;font-size:12px}
+.lb .x{top:max(14px,env(safe-area-inset-top,0px));right:14px}.lb .pv{left:6px;top:50%}.lb .nx{right:6px;top:50%}
+.lb .ct{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#F2F2EE;font-family:var(--mono);font-size:12px}
 
+/* phone / narrow */
+@media(max-width:860px){
+  .stage{padding:12px}
+  .folder{width:100%;height:calc(100dvh - 24px);margin-right:0;display:flex;flex-direction:column}
+  .tabs{position:relative;left:auto;top:auto;flex-direction:row;margin:0 0 -1px;padding:0 8px;overflow-x:auto;scrollbar-width:none;z-index:4;flex:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{writing-mode:horizontal-tb;width:auto;min-width:84px;height:44px;margin:0 -6px 0 0;padding:0 16px;border-radius:16px 16px 0 0;font-size:12px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 -2px 3px rgba(0,0,0,.3)}
+  .tab.on{width:auto;height:48px;margin-top:-4px}
+  .sheet{position:relative;inset:auto;flex:1;min-height:0}
+  .pointer{display:none}
+  .page{padding:12px}
+  .about{min-height:0;height:auto;display:flex;flex-direction:column;padding-bottom:20px}
+  .about .ttl,.about .lede,.about .talk,.about .stamp,.about .note,.about .tags,.about .yr,.about .foot,.about .clip{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+  .about .clip{margin:-2px 0 0 -4px}
+  .about .ttl{margin:12px 0 0;text-align:right;padding-right:4px;font-size:clamp(44px,15vw,72px)}
+  .about .lede{width:auto;margin:34px 0 0 22%;font-size:15px}
+  .about .talk{margin:22px 0 0 22%;align-self:flex-start}
+  .about .stamp{width:56%;margin:40px 0 0 22%}
+  .about .note{margin:14px 0 0 48%;font-size:30px;width:200px}
+  .about .tags{margin:66px 0 0}
+  .about .tags div:nth-child(2){margin-left:10%}.about .tags div:nth-child(3){margin-left:20%}
+  .about .yr{align-self:flex-end;margin:-124px 0 0}
+  .about .foot{margin-top:100px}
+  .ttl{font-size:clamp(38px,12.6vw,64px)}
+  .wd .ttl{font-size:clamp(38px,12vw,58px)}
+  .toggle{margin:40px 0 0}
+  .wgrid{grid-template-columns:1fr;padding:26px 6px 60px}
+  .wcol:nth-child(2){padding-top:0}
+  .wcard{width:100%;margin-bottom:56px}
+  .wtext{max-width:none}
+  .wmeta div{grid-template-columns:38% 1fr}
+  .rail{--rh:clamp(220px,62vw,360px)}
+  .pgwrap{top:92px}
+  .pgnote{font-size:38px;left:24px}
+  .ef-grid{grid-template-columns:1fr}
+  .cl{margin-top:80px;max-width:none;font-size:24px}
+  .ctable,.cform{margin-left:0;width:100%}
+  .crow{grid-template-columns:30% 1fr auto}
+  .cform label{grid-template-columns:30% 1fr}
+  .xrow{grid-template-columns:78px 1fr}
+  .wm{font-size:36cqw}
+}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}.page.on{animation:none}.ttl span{opacity:1;animation:none!important}}
 
-/* 3D worlds: horizontal scroller */
-.hshead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:clamp(60px,9vw,130px) 0 28px}
-.hshead .big{font-family:var(--display);font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.9;margin-top:14px}
-.hsctl{display:flex;align-items:center;gap:12px}
-.hsctl button,.pl{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;cursor:pointer}
-.hsctl button:hover,.pl:hover{border-color:var(--accent);color:var(--accent)}
-.hs{position:relative;display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:16px;cursor:grab;scrollbar-width:thin;overscroll-behavior-x:contain}
-.hs.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
-.hi{flex:0 0 auto;margin:0;position:relative;overflow:hidden;background:var(--line);scroll-snap-align:start;aspect-ratio:var(--ar);width:min(88vw,calc(clamp(240px,62vh,560px)*var(--ar)))}
-.hi img,.hi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
-.hi figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);display:flex;justify-content:space-between;gap:12px;pointer-events:none}
-.pl{position:absolute;left:12px;top:12px;z-index:3;background:color-mix(in srgb,var(--bg) 92%,transparent)}
-.pl[hidden]{display:none}
-.hint{margin-top:14px}
-
-
-/* 3D projects: one sideways row per project */
-.proj3d .big{font-size:clamp(40px,4.6vw,72px)}
-.big3d{font-family:var(--display);font-weight:900;font-size:clamp(56px,10vw,150px);line-height:.88;margin-top:16px}
-.intro3d{margin-top:22px;max-width:56ch}
-.proj3d .hs{--hh:clamp(220px,54vh,480px)}
-.proj3d .hi{width:min(88vw,calc(var(--hh)*var(--ar)))}
-.hsbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:14px}
-.hsbar button{font:inherit;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;cursor:pointer}
-.hsbar button:hover{border-color:var(--accent);color:var(--accent)}
-
-/* wordmark */
-.mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,24vw,360px);line-height:.78;letter-spacing:-.01em;padding-top:clamp(40px,6vw,80px);white-space:nowrap;overflow:hidden}
-footer .pad.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:22px 34px;border-top:1px solid var(--line);margin-top:24px}
-
-@media(prefers-reduced-motion:reduce){.rise{animation:none}.chip .th,.chip img,.btn{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-
-<div class="dither-container" id="dither" aria-hidden="true"><canvas class="dither-canvas" id="ditherCanvas"></canvas></div>
-
-<header class="top"><div class="pad">
-  <nav><a href="#interiors">Interiors</a><a href="#mono">Mono</a><a href="#work">3D worlds</a><a href="#equal-fields">Equal Fields</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-  <div class="r"><a href="Sanskriti-Jain-Resume.pdf" download="Sanskriti-Jain-Resume.pdf">Resume</a><a href="https://www.instagram.com/s4nsxzy" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/sanskriti-jain-27b2321b9" target="_blank" rel="noopener">LinkedIn</a><span class="m">Open to relocate</span></div>
-</div></header>
-
-<section class="hero"><div class="pad">
-  <div class="herotext">
-  <p class="name rise">Sanskriti Jain</p>
-  <p class="tag rise d1">Interior designer / stylist / 3D visualiser</p>
-  <p class="lede rise d1">Creative director, game designer, interior stylist. Trained in interior design, curious about everything else. I learn fast, I think in ideas, and I act before I overthink. Give me five projects at once and I’m happiest.</p>
+<div class="grain" aria-hidden="true"></div>
+<div class="stage">
+  <div class="folder" id="folder" data-tab="about">
+    <nav class="tabs" aria-label="Sections"><a class="tab t-about on" href="#about" data-go="about">About</a><a class="tab t-works" href="#works" data-go="works">Works</a><a class="tab t-play" href="#playground" data-go="playground">Playground</a><a class="tab t-exp" href="#experience" data-go="experience">Experience</a><a class="tab t-contact" href="#contact" data-go="contact">Contact</a></nav>
+    <div class="sheet" id="sheet">
+      <div class="wm" id="wm" aria-hidden="true">About</div>
+      <section class="page on" id="pg-about" data-tab="about">
+  <div class="about">
+    <div class="clip"><svg viewBox="0 0 32 70" aria-hidden="true"><path d="M12 60V22a8 8 0 0 1 16 0v34a12 12 0 0 1-24 0V18" fill="none" stroke="#8a9096" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 60V22a8 8 0 0 1 16 0v34a12 12 0 0 1-24 0V18" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round" transform="translate(-.7 -.7)"/></svg><span>About me</span></div>
+    <h1 class="ttl">Sanskriti</h1>
+    <p class="lede">Creative director, game designer, interior stylist. Trained in interior design, curious about everything else. I learn fast, I think in ideas, and I act before I overthink. Give me five projects at once and I&#8217;m happiest.</p>
+    <a class="ulink talk" href="#contact">Let&#8217;s talk &#8594;</a>
+    <figure class="stamp"><img src="portrait-2.jpg" width="800" height="1000" alt="Portrait of Sanskriti Jain"></figure>
+    <p class="hand note">act first, think<br>while moving</p>
+    <div class="tags">
+      <div><span class="num">(01)</span><span class="hl h1c">Interior design</span></div>
+      <div><span class="num">(02)</span><span class="hl h2c">Styling</span></div>
+      <div><span class="num">(03)</span><span class="hl h3c">3D visualisation</span></div>
+    </div>
+    <span class="num yr">(2026)</span>
+    <div class="foot"><span>Mumbai<i></i><time id="clk"></time></span><span>Open to relocate</span></div>
   </div>
-  <figure class="me rise d3"><img src="portrait-2.jpg" width="800" height="1000" alt="Portrait of Sanskriti Jain"><figcaption><span>Sanskriti Jain</span><span class="m">Mumbai</span></figcaption></figure>
-</div></section>
-
-<div class="strip rise d2" aria-label="Index of work">
-  <a class="chip" href="#roha"><span class="n">01</span><span class="th"><img src="roha-01.jpg" width="1200" height="1638" alt="" loading="lazy"></span><span class="ct">Roha Villa</span></a>
-  <a class="chip" href="#kala"><span class="n">02</span><span class="th"><img src="kala-01.jpg" width="1200" height="1618" alt="" loading="lazy"></span><span class="ct">Kala</span></a>
-  <a class="chip" href="#deco"><span class="n">03</span><span class="th"><img src="deco-01.jpg" width="1200" height="1595" alt="" loading="lazy"></span><span class="ct">Deco</span></a>
-  <a class="chip" href="#mono"><span class="n">04</span><span class="th"><img src="mono-grid-1.jpg" width="1200" height="2135" alt="" loading="lazy"></span><span class="ct">Mono</span></a>
-  <a class="chip" href="#work"><span class="n">05</span><span class="th"><img src="fountain-meadow.jpg" alt="" loading="lazy"></span><span class="ct">3D worlds</span></a>
-</div>
-
-<div id="interiors"></div>
-<section class="sec proj" id="roha"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">01 / Interiors / West Elm India</p><p class="big">Roha<br>Villa</p></div>
-    <div class="meta"><div><p class="m">Residence of</p><p>Filmmaker Hansal Mehta</p></div><div><p class="m">Architecture</p><p>S.alt Studio</p></div><div><p class="m">Styling and furnishing</p><p>West Elm India</p></div><div><p class="m">My role</p><p>Led the interior styling with my West Elm team, from furniture and linen selection to the shoot day</p></div></div>
-    <div class="c3"><p>A brick-and-timber villa built as a quiet place away from the script. The architecture is by S.alt Studio. Everything inside it was chosen and styled by me and my team at West Elm India: the furniture, the linens, the accessories and the final styling.</p><p>I worked on the project from first selection through to the shoot day, when the rooms were finished and photographed.</p></div>
+</section>
+      <section class="page" id="pg-works" data-tab="works">
+  <div id="wview" data-view="grid">
+    <div class="wtop"><h1 class="ttl">Works</h1><div class="toggle"><button type="button" data-v="grid" aria-pressed="true">Grid</button><button type="button" data-v="list" aria-pressed="false">List</button></div></div>
+    <div class="wgrid"><div class="wcol"><a class="wcard" href="#roha"><span class="num">(01)</span><span class="im"><img src="roha-01.jpg" alt="" loading="lazy" draggable="false"></span><span class="nm"><span class="hl k">Roha Villa</span></span><span class="cat">Interior styling</span></a><a class="wcard" href="#deco"><span class="num">(03)</span><span class="im"><img src="deco-01.jpg" alt="" loading="lazy" draggable="false"></span><span class="nm"><span class="hl k">Deco</span></span><span class="cat">Interiors</span></a><a class="wcard" href="#equal-fields"><span class="num">(05)</span><span class="im"><span class="ph">Equal<br>Fields</span></span><span class="nm"><span class="hl k">Equal Fields</span></span><span class="cat">Research and strategy</span></a></div><div class="wcol"><a class="wcard" href="#kala"><span class="num">(02)</span><span class="im"><img src="kala-01.jpg" alt="" loading="lazy" draggable="false"></span><span class="nm"><span class="hl k">Kala</span></span><span class="cat">Interiors</span></a><a class="wcard" href="#mono"><span class="num">(04)</span><span class="im"><img src="mono-bts-02.jpg" alt="" loading="lazy" draggable="false"></span><span class="nm"><span class="hl k">Mono Architecture</span></span><span class="cat">Media and creative</span></a><a class="wcard" href="#playground"><span class="num">(06)</span><span class="im"><img src="fountain-meadow.jpg" alt="" loading="lazy" draggable="false"></span><span class="nm"><span class="hl k">3D Worlds</span></span><span class="cat">Personal work</span></a></div></div>
+    <div class="wlist"><a href="#roha" data-img="roha-01.jpg"><span>(01)</span><b>Roha Villa</b><span>Interior styling</span></a><a href="#kala" data-img="kala-01.jpg"><span>(02)</span><b>Kala</b><span>Interiors</span></a><a href="#deco" data-img="deco-01.jpg"><span>(03)</span><b>Deco</b><span>Interiors</span></a><a href="#mono" data-img="mono-bts-02.jpg"><span>(04)</span><b>Mono Architecture</b><span>Media and creative</span></a><a href="#equal-fields"><span>(05)</span><b>Equal Fields</b><span>Research and strategy</span></a><a href="#playground" data-img="fountain-meadow.jpg"><span>(06)</span><b>3D Worlds</b><span>Personal work</span></a></div>
   </div>
-  <div class="gal">
-    <figure><img src="roha-01.jpg" width="1200" height="1638" alt="Roha Villa interior photograph 1" loading="lazy"></figure>
-    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="roha-clip.jpg" data-src="roha-clip.mp4" data-fallback="roha-clip.webp" data-alt="Walkthrough of the Roha Villa living area" aria-label="Walkthrough of the Roha Villa living area"></video></figure>
-    <figure><img src="roha-02.jpg" width="1200" height="1743" alt="Roha Villa interior photograph 2" loading="lazy"></figure>
-    <figure><img src="roha-03.jpg" width="1200" height="1625" alt="Roha Villa interior photograph 3" loading="lazy"></figure>
-    <figure><img src="roha-04.jpg" width="1200" height="1606" alt="Roha Villa interior photograph 4" loading="lazy"></figure>
-    <figure><img src="roha-05.jpg" width="1200" height="1506" alt="Roha Villa interior photograph 5" loading="lazy"></figure>
-    <figure><img src="roha-06.jpg" width="1200" height="1659" alt="Roha Villa interior photograph 6" loading="lazy"></figure>
-    <figure><img src="roha-07.jpg" width="1200" height="1390" alt="Roha Villa interior photograph 7" loading="lazy"></figure>
-    <figure><img src="roha-08.jpg" width="1200" height="1665" alt="Roha Villa interior photograph 8" loading="lazy"></figure>
-    <figure><img src="roha-09.jpg" width="1200" height="1625" alt="Roha Villa interior photograph 9" loading="lazy"></figure>
-    <figure><img src="roha-10.jpg" width="1200" height="1629" alt="Roha Villa interior photograph 10" loading="lazy"></figure>
-    <figure><img src="roha-11.jpg" width="1200" height="1314" alt="Roha Villa interior photograph 11" loading="lazy"></figure>
-    <figure><img src="roha-12.jpg" width="1200" height="1713" alt="Roha Villa interior photograph 12" loading="lazy"></figure>
+  <div class="wd" id="wd-roha">
+    <a class="back ulink" href="#works">&#8592; Works</a>
+    <h1 class="ttl">Roha Villa</h1>
+    <div class="wmeta"><div><span>Residence of</span><span>Filmmaker Hansal Mehta</span></div><div><span>Architecture</span><span>S.alt Studio</span></div><div><span>Styling and furnishing</span><span>West Elm India</span></div><div><span>My role</span><span>Led the interior styling with my West Elm team, from furniture and linen selection to the shoot day</span></div></div>
+    <div class="wtext"><p>A brick-and-timber villa built as a quiet place away from the script. The architecture is by S.alt Studio. Everything inside it was chosen and styled by me and my team at West Elm India: the furniture, the linens, the accessories and the final styling.</p><p>I worked on the project from first selection through to the shoot day, when the rooms were finished and photographed.</p></div>
+    <div class="railhead"><span class="rc">01 / 13</span><span class="btns"><button type="button" data-d="p">Prev</button><button type="button" data-d="n">Next</button></span></div>
+    <div class="rail" data-lb><figure class="ri" style="--ar:0.7326"><span class="n">(01)</span><img src="roha-01.jpg" width="1200" height="1638" alt="Roha Villa interior photograph 1" loading="lazy" draggable="false"></figure><figure class="ri vd" style="--ar:0.6013"><span class="n">(02)</span><video class="clip" muted loop playsinline preload="none" poster="roha-clip.jpg" data-src="roha-clip.mp4" data-fallback="roha-clip.webp" data-alt="Walkthrough of the Roha Villa living area" aria-label="Walkthrough of the Roha Villa living area"></video></figure><figure class="ri" style="--ar:0.6885"><span class="n">(03)</span><img src="roha-02.jpg" width="1200" height="1743" alt="Roha Villa interior photograph 2" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7385"><span class="n">(04)</span><img src="roha-03.jpg" width="1200" height="1625" alt="Roha Villa interior photograph 3" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7472"><span class="n">(05)</span><img src="roha-04.jpg" width="1200" height="1606" alt="Roha Villa interior photograph 4" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7968"><span class="n">(06)</span><img src="roha-05.jpg" width="1200" height="1506" alt="Roha Villa interior photograph 5" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7233"><span class="n">(07)</span><img src="roha-06.jpg" width="1200" height="1659" alt="Roha Villa interior photograph 6" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.8633"><span class="n">(08)</span><img src="roha-07.jpg" width="1200" height="1390" alt="Roha Villa interior photograph 7" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7207"><span class="n">(09)</span><img src="roha-08.jpg" width="1200" height="1665" alt="Roha Villa interior photograph 8" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7385"><span class="n">(10)</span><img src="roha-09.jpg" width="1200" height="1625" alt="Roha Villa interior photograph 9" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7366"><span class="n">(11)</span><img src="roha-10.jpg" width="1200" height="1629" alt="Roha Villa interior photograph 10" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.9132"><span class="n">(12)</span><img src="roha-11.jpg" width="1200" height="1314" alt="Roha Villa interior photograph 11" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7005"><span class="n">(13)</span><img src="roha-12.jpg" width="1200" height="1713" alt="Roha Villa interior photograph 12" loading="lazy" draggable="false"></figure></div>
+    
   </div>
-</div></section>
-<section class="sec proj" id="kala"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">02 / Interiors / The Last Goldfish</p><p class="big">Kala</p></div>
-    <div class="meta"><div><p class="m">Location</p><p>Mumbai</p></div><div><p class="m">Studio</p><p>The Last Goldfish</p></div><div><p class="m">Press</p><p>Featured in Architectural Digest India</p></div><div><p class="m">My role</p><p>3D, product selection, size checks, sourcing, on-site installation, direct client contact</p></div></div>
-    <div class="c3"><p>A Mumbai home completed from the ground up, with handcrafted furniture made for the rooms and a palette of timber, terrazzo and soft floral wallpaper.</p><p>This house was under me for most of the project. I took it from 3D to selection, checked sizes, sourced the products, followed them to site and made sure everything came together. I spoke to the clients directly and had room to make some design decisions.</p></div>
+  <div class="wd" id="wd-kala">
+    <a class="back ulink" href="#works">&#8592; Works</a>
+    <h1 class="ttl">Kala</h1>
+    <div class="wmeta"><div><span>Location</span><span>Mumbai</span></div><div><span>Studio</span><span>The Last Goldfish</span></div><div><span>Press</span><span>Featured in Architectural Digest India</span></div><div><span>My role</span><span>3D, product selection, size checks, sourcing, on-site installation, direct client contact</span></div></div>
+    <div class="wtext"><p>A Mumbai home completed from the ground up, with handcrafted furniture made for the rooms and a palette of timber, terrazzo and soft floral wallpaper.</p><p>This house was under me for most of the project. I took it from 3D to selection, checked sizes, sourced the products, followed them to site and made sure everything came together. I spoke to the clients directly and had room to make some design decisions.</p></div>
+    <div class="railhead"><span class="rc">01 / 06</span><span class="btns"><button type="button" data-d="p">Prev</button><button type="button" data-d="n">Next</button></span></div>
+    <div class="rail" data-lb><figure class="ri" style="--ar:0.7417"><span class="n">(01)</span><img src="kala-01.jpg" width="1200" height="1618" alt="Kala interior photograph 1" loading="lazy" draggable="false"></figure><figure class="ri vd" style="--ar:0.5947"><span class="n">(02)</span><video class="clip" muted loop playsinline preload="none" poster="kala-clip.jpg" data-src="kala-clip.mp4" data-fallback="kala-clip.webp" data-alt="Walkthrough of the Kala home" aria-label="Walkthrough of the Kala home"></video></figure><figure class="ri" style="--ar:0.7762"><span class="n">(03)</span><img src="kala-02.jpg" width="1200" height="1546" alt="Kala interior photograph 2" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7156"><span class="n">(04)</span><img src="kala-03.jpg" width="1200" height="1677" alt="Kala interior photograph 3" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7453"><span class="n">(05)</span><img src="kala-04.jpg" width="1200" height="1610" alt="Kala interior photograph 4" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7151"><span class="n">(06)</span><img src="kala-05.jpg" width="1200" height="1678" alt="Kala interior photograph 5" loading="lazy" draggable="false"></figure></div>
+    
   </div>
-  <div class="gal">
-    <figure><img src="kala-01.jpg" width="1200" height="1618" alt="Kala interior photograph 1" loading="lazy"></figure>
-    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="kala-clip.jpg" data-src="kala-clip.mp4" data-fallback="kala-clip.webp" data-alt="Walkthrough of the Kala home" aria-label="Walkthrough of the Kala home"></video></figure>
-    <figure><img src="kala-02.jpg" width="1200" height="1546" alt="Kala interior photograph 2" loading="lazy"></figure>
-    <figure><img src="kala-03.jpg" width="1200" height="1677" alt="Kala interior photograph 3" loading="lazy"></figure>
-    <figure><img src="kala-04.jpg" width="1200" height="1610" alt="Kala interior photograph 4" loading="lazy"></figure>
-    <figure><img src="kala-05.jpg" width="1200" height="1678" alt="Kala interior photograph 5" loading="lazy"></figure>
+  <div class="wd" id="wd-deco">
+    <a class="back ulink" href="#works">&#8592; Works</a>
+    <h1 class="ttl">Deco</h1>
+    <div class="wmeta"><div><span>Location</span><span>Marine Drive, Mumbai</span></div><div><span>Studio</span><span>The Last Goldfish</span></div><div><span>Press</span><span>Featured in Architectural Digest India</span></div><div><span>Photography</span><span>Yadnyesh Joshi</span></div><div><span>My role</span><span>3D, product selection, size checks, sourcing, on-site installation, direct client contact</span></div></div>
+    <div class="wtext"><p>A 3,000 sq. ft. residence in an Art Deco building on Marine Drive. Warm timber, patinated brass in the kitchen, and bathtubs, basins and counters cast on site.</p><p>Like Kala, this house was under me for most of the project. I handled it from 3D through to selection, sizing, sourcing and installation on site, worked directly with the clients and made some of the design decisions.</p></div>
+    <div class="railhead"><span class="rc">01 / 13</span><span class="btns"><button type="button" data-d="p">Prev</button><button type="button" data-d="n">Next</button></span></div>
+    <div class="rail" data-lb><figure class="ri" style="--ar:0.7524"><span class="n">(01)</span><img src="deco-01.jpg" width="1200" height="1595" alt="Deco interior photograph 1" loading="lazy" draggable="false"></figure><figure class="ri vd" style="--ar:0.5882"><span class="n">(02)</span><video class="clip" muted loop playsinline preload="none" poster="deco-clip.jpg" data-src="deco-clip.mp4" data-fallback="deco-clip.webp" data-alt="Walkthrough of the Deco residence" aria-label="Walkthrough of the Deco residence"></video></figure><figure class="ri" style="--ar:0.8070"><span class="n">(03)</span><img src="deco-02.jpg" width="1200" height="1487" alt="Deco interior photograph 2" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7500"><span class="n">(04)</span><img src="deco-03.jpg" width="1200" height="1600" alt="Deco interior photograph 3" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.8169"><span class="n">(05)</span><img src="deco-04.jpg" width="1200" height="1469" alt="Deco interior photograph 4" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.8163"><span class="n">(06)</span><img src="deco-05.jpg" width="1200" height="1470" alt="Deco interior photograph 5" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.8152"><span class="n">(07)</span><img src="deco-06.jpg" width="1200" height="1472" alt="Deco interior photograph 6" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.8016"><span class="n">(08)</span><img src="deco-07.jpg" width="1200" height="1497" alt="Deco interior photograph 7" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7109"><span class="n">(09)</span><img src="deco-08.jpg" width="1200" height="1688" alt="Deco interior photograph 8" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7910"><span class="n">(10)</span><img src="deco-09.jpg" width="1200" height="1517" alt="Deco interior photograph 9" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7181"><span class="n">(11)</span><img src="deco-10.jpg" width="1200" height="1671" alt="Deco interior photograph 10" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.6965"><span class="n">(12)</span><img src="deco-11.jpg" width="1200" height="1723" alt="Deco interior photograph 11" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7398"><span class="n">(13)</span><img src="deco-12.jpg" width="1200" height="1622" alt="Deco interior photograph 12" loading="lazy" draggable="false"></figure></div>
+    <p class="credit">Project photographs courtesy of S.alt Studio and The Last Goldfish.</p>
   </div>
-</div></section>
-<section class="sec proj" id="deco"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">03 / Interiors / The Last Goldfish</p><p class="big">Deco</p></div>
-    <div class="meta"><div><p class="m">Location</p><p>Marine Drive, Mumbai</p></div><div><p class="m">Studio</p><p>The Last Goldfish</p></div><div><p class="m">Press</p><p>Featured in Architectural Digest India</p></div><div><p class="m">Photography</p><p>Yadnyesh Joshi</p></div><div><p class="m">My role</p><p>3D, product selection, size checks, sourcing, on-site installation, direct client contact</p></div></div>
-    <div class="c3"><p>A 3,000 sq. ft. residence in an Art Deco building on Marine Drive. Warm timber, patinated brass in the kitchen, and bathtubs, basins and counters cast on site.</p><p>Like Kala, this house was under me for most of the project. I handled it from 3D through to selection, sizing, sourcing and installation on site, worked directly with the clients and made some of the design decisions.</p></div>
+  <div class="wd" id="wd-mono">
+    <a class="back ulink" href="#works">&#8592; Works</a>
+    <h1 class="ttl">Mono Architecture</h1>
+    <div class="wmeta"><div><span>Role</span><span>Creative Producer and Designer, senior-most on the shoot days</span></div><div><span>Studio</span><span>Mono Architecture, architecture and design media</span></div><div><span>Scope</span><span>Set styling, sourcing, scripts, creatives, social media, two print editions</span></div><div><span>Guests</span><span>25+ of India’s leading designers</span></div></div>
+    <div class="wtext"><p>I styled the sets for Mono’s talk shows. With my team I decided where each chair goes, which rug to use, what the background should be and where every piece sits, then sourced the materials and had them on site for the day.</p><p>I also wrote the talk-show scripts, the questionnaires and the games. I hosted the designers on shoot days, took them around, introduced them to our sponsors and made sure they had everything they needed. I have worked with more than 25 of the best designers in India.</p><p>On the creative side I pulled references, selected the creatives and ran the photo shoots and reels for social media, keeping the talk show and the content on time and on one aesthetic. That covered the covers and the look of Mono’s Instagram.</p><p>I edited two editions of Mono’s publication: choosing and editing the projects, reaching out to people who wanted to be featured, and selecting projects for Mono’s Instagram, which run on social only and not in print.</p></div>
+    <div class="railhead"><span class="rc">01 / 14</span><span class="btns"><button type="button" data-d="p">Prev</button><button type="button" data-d="n">Next</button></span></div>
+    <div class="rail" data-lb><figure class="ri" style="--ar:0.5621"><span class="n">(01)</span><img src="mono-grid-1.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of talk-show creatives" loading="lazy" draggable="false"></figure><figure class="ri vd" style="--ar:0.7500"><span class="n">(02)</span><video class="clip" muted loop playsinline preload="none" poster="mono-red-set.jpg" data-src="mono-red-set.mp4" data-fallback="mono-red-set.webp" data-alt="Behind the scenes on a red-draped talk-show set" aria-label="Behind the scenes on a red-draped talk-show set"></video></figure><figure class="ri" style="--ar:0.5611"><span class="n">(03)</span><img src="mono-bts-01.jpg" width="1199" height="2137" alt="Talk-show set with arched windows, a rug and two chairs" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7489"><span class="n">(04)</span><img src="mono-bts-02.jpg" width="1199" height="1601" alt="Talk-show set with red drapes and studio lights" loading="lazy" draggable="false"></figure><figure class="ri vd" style="--ar:1.7734"><span class="n">(05)</span><video class="clip" muted loop playsinline preload="none" poster="mono-rugs.jpg" data-src="mono-rugs.mp4" data-fallback="mono-rugs.webp" data-alt="Choosing rugs at a showroom for the talk-show sets" aria-label="Choosing rugs at a showroom for the talk-show sets"></video></figure><figure class="ri" style="--ar:0.5621"><span class="n">(06)</span><img src="mono-grid-2.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer episode creatives" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7489"><span class="n">(07)</span><img src="mono-bts-03.jpg" width="1199" height="1601" alt="Talk-show set with a terracotta wall and cameras" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7489"><span class="n">(08)</span><img src="mono-bts-04.jpg" width="1199" height="1601" alt="Talk-show set in an industrial space with shelving" loading="lazy" draggable="false"></figure><figure class="ri vd" style="--ar:1.7734"><span class="n">(09)</span><video class="clip" muted loop playsinline preload="none" poster="mono-painting-set.jpg" data-src="mono-painting-set.mp4" data-fallback="mono-painting-set.webp" data-alt="Behind the scenes on a white studio set with an easel" aria-label="Behind the scenes on a white studio set with an easel"></video></figure><figure class="ri" style="--ar:0.5621"><span class="n">(10)</span><img src="mono-grid-3.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer jury and episode creatives" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.7489"><span class="n">(11)</span><img src="mono-bts-06.jpg" width="1199" height="1601" alt="Talk-show set with dark walls and a red lamp" loading="lazy" draggable="false"></figure><figure class="ri vd" style="--ar:0.5625"><span class="n">(12)</span><video class="clip" muted loop playsinline preload="none" poster="mono-ceiling-set.jpg" data-src="mono-ceiling-set.mp4" data-fallback="mono-ceiling-set.webp" data-alt="Draped ceiling set on a Mono shoot day" aria-label="Draped ceiling set on a Mono shoot day"></video></figure><figure class="ri" style="--ar:0.7489"><span class="n">(13)</span><img src="mono-bts-07.jpg" width="1199" height="1601" alt="Talk-show set with leopard-print wallpaper and an orange wall" loading="lazy" draggable="false"></figure><figure class="ri" style="--ar:0.5611"><span class="n">(14)</span><img src="mono-bts-08.jpg" width="1199" height="2137" alt="Talk-show set with a sofa, a coffee table and the Mono magazine" loading="lazy" draggable="false"></figure></div>
+    
   </div>
-  <div class="gal">
-    <figure><img src="deco-01.jpg" width="1200" height="1595" alt="Deco interior photograph 1" loading="lazy"></figure>
-    <figure class="vid"><video class="clip" muted loop playsinline preload="auto" poster="deco-clip.jpg" data-src="deco-clip.mp4" data-fallback="deco-clip.webp" data-alt="Walkthrough of the Deco residence" aria-label="Walkthrough of the Deco residence"></video></figure>
-    <figure><img src="deco-02.jpg" width="1200" height="1487" alt="Deco interior photograph 2" loading="lazy"></figure>
-    <figure><img src="deco-03.jpg" width="1200" height="1600" alt="Deco interior photograph 3" loading="lazy"></figure>
-    <figure><img src="deco-04.jpg" width="1200" height="1469" alt="Deco interior photograph 4" loading="lazy"></figure>
-    <figure><img src="deco-05.jpg" width="1200" height="1470" alt="Deco interior photograph 5" loading="lazy"></figure>
-    <figure><img src="deco-06.jpg" width="1200" height="1472" alt="Deco interior photograph 6" loading="lazy"></figure>
-    <figure><img src="deco-07.jpg" width="1200" height="1497" alt="Deco interior photograph 7" loading="lazy"></figure>
-    <figure><img src="deco-08.jpg" width="1200" height="1688" alt="Deco interior photograph 8" loading="lazy"></figure>
-    <figure><img src="deco-09.jpg" width="1200" height="1517" alt="Deco interior photograph 9" loading="lazy"></figure>
-    <figure><img src="deco-10.jpg" width="1200" height="1671" alt="Deco interior photograph 10" loading="lazy"></figure>
-    <figure><img src="deco-11.jpg" width="1200" height="1723" alt="Deco interior photograph 11" loading="lazy"></figure>
-    <figure><img src="deco-12.jpg" width="1200" height="1622" alt="Deco interior photograph 12" loading="lazy"></figure>
+  <div class="wd" id="wd-equal-fields">
+    <a class="back ulink" href="#works">&#8592; Works</a>
+    <h1 class="ttl">Equal Fields</h1>
+    <div class="wmeta"><div><span>Project</span><span>End-semester research project</span></div><div><span>University</span><span>Atlas SkillTech University</span></div><div><span>Faculty</span><span>Prof. Divya Vijaychandran</span></div><div><span>My role</span><span>Futures &amp; Innovation Strategist</span></div></div>
+    <div class="wtext"><p>Almost six months of research went into one idea: bring sport to everyone in the country, whatever their background. Equal Fields is a national sports innovation lab that closes the gap between grassroots play and elite performance.</p><p>The lab works in three stages: insight from athletes and coaches in the field, devices engineered and serialised at scale, and a data loop that makes each product smarter the more people use it. We also planned a partnership with an NGO that runs a library on wheels, so sport could reach communities where they already are.</p><p>My part was scanning global trends in sport, wellness and tech to shape future-ready products, spaces and narratives that can scale across India.</p></div>
+    <div class="ef-grid"><div><h4>Team</h4><p>Sian Mendonca<br>Aniket Pandirkar<br>Jiya Galla<br>Sanskriti Jain</p></div><div><h4>Products</h4><p>Athlete Tracking System<br>Smart Yoga Pants<br>AR/VR Sports Learning Game</p></div></div>
+    <p style="margin-top:22px"><a class="bk" href="https://equalfields.framer.website/" target="_blank" rel="noopener">View the project &#8599;</a></p>
   </div>
-  <p class="m credit">Project photographs courtesy of S.alt Studio and The Last Goldfish.</p>
-</div></section>
-<section class="sec proj" id="mono"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">04 / Media / Mono Architecture / 2025</p><p class="big">Mono<br>Architecture</p></div>
-    <div class="meta"><div><p class="m">Role</p><p>Creative Producer and Designer, senior-most on the shoot days</p></div><div><p class="m">Studio</p><p>Mono Architecture, architecture and design media</p></div><div><p class="m">Scope</p><p>Set styling, sourcing, scripts, creatives, social media, two print editions</p></div><div><p class="m">Guests</p><p>25+ of India’s leading designers</p></div></div>
-    <div class="c3"><p>I styled the sets for Mono’s talk shows. With my team I decided where each chair goes, which rug to use, what the background should be and where every piece sits, then sourced the materials and had them on site for the day.</p><p>I also wrote the talk-show scripts, the questionnaires and the games. I hosted the designers on shoot days, took them around, introduced them to our sponsors and made sure they had everything they needed. I have worked with more than 25 of the best designers in India.</p><p>On the creative side I pulled references, selected the creatives and ran the photo shoots and reels for social media, keeping the talk show and the content on time and on one aesthetic. That covered the covers and the look of Mono’s Instagram.</p><p>I edited two editions of Mono’s publication: choosing and editing the projects, reaching out to people who wanted to be featured, and selecting projects for Mono’s Instagram, which run on social only and not in print.</p></div>
-  </div>
-  <div class="gal">
-    <figure><img src="mono-grid-1.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of talk-show creatives" loading="lazy"></figure>
-    <figure class="vid" style="aspect-ratio:540/720"><video class="clip" muted loop playsinline preload="auto" poster="mono-red-set.jpg" data-src="mono-red-set.mp4" data-fallback="mono-red-set.webp" data-alt="Behind the scenes on a red-draped talk-show set" aria-label="Behind the scenes on a red-draped talk-show set"></video></figure>
-    <figure><img src="mono-bts-01.jpg" width="1199" height="2137" alt="Talk-show set with arched windows, a rug and two chairs" loading="lazy"></figure>
-    <figure><img src="mono-bts-02.jpg" width="1199" height="1601" alt="Talk-show set with red drapes and studio lights" loading="lazy"></figure>
-    <figure class="vid" style="aspect-ratio:720/406"><video class="clip" muted loop playsinline preload="auto" poster="mono-rugs.jpg" data-src="mono-rugs.mp4" data-fallback="mono-rugs.webp" data-alt="Choosing rugs at a showroom for the talk-show sets" aria-label="Choosing rugs at a showroom for the talk-show sets"></video></figure>
-    <figure><img src="mono-grid-2.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer episode creatives" loading="lazy"></figure>
-    <figure><img src="mono-bts-03.jpg" width="1199" height="1601" alt="Talk-show set with a terracotta wall and cameras" loading="lazy"></figure>
-    <figure><img src="mono-bts-04.jpg" width="1199" height="1601" alt="Talk-show set in an industrial space with shelving" loading="lazy"></figure>
-    <figure class="vid" style="aspect-ratio:720/406"><video class="clip" muted loop playsinline preload="auto" poster="mono-painting-set.jpg" data-src="mono-painting-set.mp4" data-fallback="mono-painting-set.webp" data-alt="Behind the scenes on a white studio set with an easel" aria-label="Behind the scenes on a white studio set with an easel"></video></figure>
-    <figure><img src="mono-grid-3.jpg" width="1200" height="2135" alt="Mono Architecture Instagram grid of designer jury and episode creatives" loading="lazy"></figure>
-    <figure><img src="mono-bts-06.jpg" width="1199" height="1601" alt="Talk-show set with dark walls and a red lamp" loading="lazy"></figure>
-    <figure class="vid" style="aspect-ratio:540/960"><video class="clip" muted loop playsinline preload="auto" poster="mono-ceiling-set.jpg" data-src="mono-ceiling-set.mp4" data-fallback="mono-ceiling-set.webp" data-alt="Draped ceiling set on a Mono shoot day" aria-label="Draped ceiling set on a Mono shoot day"></video></figure>
-    <figure><img src="mono-bts-07.jpg" width="1199" height="1601" alt="Talk-show set with leopard-print wallpaper and an orange wall" loading="lazy"></figure>
-    <figure><img src="mono-bts-08.jpg" width="1199" height="2137" alt="Talk-show set with a sofa, a coffee table and the Mono magazine" loading="lazy"></figure>
-  </div>
-</div></section>
-<section class="sec" id="worlds"><div class="pad">
-  <p class="m">3D worlds / personal work</p>
-  <p class="big3d">3D Worlds</p>
-  <p class="intro3d">Surreal worlds built for myself. Each project scrolls sideways.</p>
-</div></section>
-<section class="sec proj proj3d" id="work"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">01 / 3D world</p><p class="big">The Fountain<br>Field</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>5 renders and 1 animation</p></div></div>
-    <div class="c3"><p>A misty wildflower meadow around a stone fountain and a lone tower. Renders and a 3D animation.</p></div>
-  </div>
-  <div class="hsbar"><span class="m hsc">01 / 06</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
-  <div class="hs" tabindex="0" aria-label="The Fountain Field, scroll sideways">
-    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="fountain-meadow.jpg" alt="A stone fountain in a wildflower meadow under a grey sky" loading="lazy" draggable="false"><figcaption><span>01 The Fountain Field</span><span>Render</span></figcaption></figure>
-    <figure class="hi vd" style="--ar:1.7778" data-n="02"><video class="clip" muted loop playsinline preload="none" poster="fountain-clip.jpg" data-src="fountain-clip.mp4" data-fallback="fountain-clip.webp" data-alt="Looping clip of water pouring in a stone fountain" aria-label="Looping clip of water pouring in a stone fountain"></video><figcaption><span>02 The Fountain Field</span><span>3D animation</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="fountain-02.jpg" alt="Wildflowers and tall grass with a stone tower and fountain in the mist" loading="lazy" draggable="false"><figcaption><span>03 The Fountain Field</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="fountain-03.jpg" alt="Water falling into the basin of a stone fountain" loading="lazy" draggable="false"><figcaption><span>04 The Fountain Field</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="fountain-04.jpg" alt="Purple and yellow wildflowers in front of the fountain" loading="lazy" draggable="false"><figcaption><span>05 The Fountain Field</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="fountain-05.jpg" alt="Yellow flowers in the foreground of the fountain meadow" loading="lazy" draggable="false"><figcaption><span>06 The Fountain Field</span><span>Render</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="metro"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">02 / 3D world</p><p class="big">Metro</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>10 renders</p></div></div>
-    <div class="c3"><p>A brutalist underground metro station with oversized animals. Renders.</p></div>
-  </div>
-  <div class="hsbar"><span class="m hsc">01 / 10</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
-  <div class="hs" tabindex="0" aria-label="Metro, scroll sideways">
-    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="metro-01.jpg" alt="Metro station render 1: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>01 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="metro-02.jpg" alt="Metro station render 2: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>02 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="metro-03.jpg" alt="Metro station render 3: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>03 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="metro-04.jpg" alt="Metro station render 4: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>04 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="metro-05.jpg" alt="Metro station render 5: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>05 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="metro-06.jpg" alt="Metro station render 6: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>06 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="07"><img src="metro-07.jpg" alt="Metro station render 7: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>07 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="08"><img src="metro-08.jpg" alt="Metro station render 8: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>08 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="09"><img src="metro-09.jpg" alt="Metro station render 9: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>09 Metro</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="10"><img src="metro-10.jpg" alt="Metro station render 10: a concrete underground station with escalators" loading="lazy" draggable="false"><figcaption><span>10 Metro</span><span>Render</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="mindweb"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">03 / 3D world</p><p class="big">Mindweb</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>1 animation</p></div></div>
-    <div class="c3"><p>A surreal night road: a plane landing where it should not, an overturned car, an ambulance and a calm deer. A 3D animation.</p></div>
-  </div>
-  
-  <div class="hs" tabindex="0" aria-label="Mindweb, scroll sideways">
-    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="mindweb-clip.jpg" data-src="mindweb-clip.mp4" data-fallback="mindweb-clip.webp" data-alt="Looping clip of a plane landing over a road with an overturned car, an ambulance and a deer" aria-label="Looping clip of a plane landing over a road with an overturned car, an ambulance and a deer"></video><figcaption><span>01 Mindweb</span><span>3D animation</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="red-rain"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">04 / 3D world</p><p class="big">Red<br>Rain</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>3 renders and 2 animations</p></div></div>
-    <div class="c3"><p>A rainy night garden with red, spiked figures and a wet-floor sign. Renders and two animations.</p></div>
-  </div>
-  <div class="hsbar"><span class="m hsc">01 / 05</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
-  <div class="hs" tabindex="0" aria-label="Red Rain, scroll sideways">
-    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="red-figure.jpg" alt="A red spiked figure in a rainy night garden next to a wet floor sign" loading="lazy" draggable="false"><figcaption><span>01 Red Rain</span><span>Render</span></figcaption></figure>
-    <figure class="hi vd" style="--ar:1.7778" data-n="02"><video class="clip" muted loop playsinline preload="none" poster="red-rain-clip.jpg" data-src="red-rain-clip.mp4" data-fallback="red-rain-clip.webp" data-alt="Looping clip of red spiked figures in a rainy night garden" aria-label="Looping clip of red spiked figures in a rainy night garden"></video><figcaption><span>02 Red Rain</span><span>3D animation</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="red-03.jpg" alt="A wide view of the rainy garden with two glowing red figures" loading="lazy" draggable="false"><figcaption><span>03 Red Rain</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="red-04.jpg" alt="A close-up of a red figure covered in golden spikes" loading="lazy" draggable="false"><figcaption><span>04 Red Rain</span><span>Render</span></figcaption></figure>
-    <figure class="hi vd" style="--ar:1.7778" data-n="05"><video class="clip" muted loop playsinline preload="none" poster="red-rain-2-clip.jpg" data-src="red-rain-2-clip.mp4" data-fallback="red-rain-2-clip.webp" data-alt="Looping close-up clip of a red spiked figure" aria-label="Looping close-up clip of a red spiked figure"></video><figcaption><span>05 Red Rain</span><span>3D animation</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="backrooms"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">05 / 3D world</p><p class="big">Backrooms</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>1 animation</p></div></div>
-    <div class="c3"><p>A 3D animation of the Backrooms: endless corridors of patterned wallpaper under fluorescent lights.</p></div>
-  </div>
-  
-  <div class="hs" tabindex="0" aria-label="Backrooms, scroll sideways">
-    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="backrooms-clip.jpg" data-src="backrooms-clip.mp4" data-fallback="backrooms-clip.webp" data-alt="Looping clip of a red-lit corridor of patterned walls" aria-label="Looping clip of a red-lit corridor of patterned walls"></video><figcaption><span>01 Backrooms</span><span>3D animation</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="dusk"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">06 / 3D world</p><p class="big">Dusk<br>Monolith</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>4 renders and 1 animation</p></div></div>
-    <div class="c3"><p>A figure, a table and a dark monolith under a ringed sky at dusk. Renders and an animation.</p></div>
-  </div>
-  <div class="hsbar"><span class="m hsc">01 / 05</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
-  <div class="hs" tabindex="0" aria-label="Dusk Monolith, scroll sideways">
-    <figure class="hi vd" style="--ar:1.7778" data-n="01"><video class="clip" muted loop playsinline preload="none" poster="dusk-moon-clip.jpg" data-src="dusk-moon-clip.mp4" data-fallback="dusk-moon-clip.webp" data-alt="Looping clip of a dark figure against a pale moon at dusk" aria-label="Looping clip of a dark figure against a pale moon at dusk"></video><figcaption><span>01 Dusk Monolith</span><span>3D animation</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="dusk-table.jpg" alt="A dark figure beside a table under a ringed sky at dusk" loading="lazy" draggable="false"><figcaption><span>02 Dusk Monolith</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="dusk-02.jpg" alt="A close view of the dark figure in front of a pale moon" loading="lazy" draggable="false"><figcaption><span>03 Dusk Monolith</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="dusk-03.jpg" alt="A tall dark monolith on a dusk hillside" loading="lazy" draggable="false"><figcaption><span>04 Dusk Monolith</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="dusk-04.jpg" alt="Two small figures walking toward the monolith under a ring in the sky" loading="lazy" draggable="false"><figcaption><span>05 Dusk Monolith</span><span>Render</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="caladium"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">07 / 3D world</p><p class="big">Caladium<br>Pond</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>1 render</p></div></div>
-    <div class="c3"><p>I made this pond for a client who wanted to show their product in a setting. The product is under an NDA I signed, so this render shows only the pond, not the product. It is here to show the kind of realistic, detailed digital environment I can build.</p></div>
-  </div>
-  
-  <div class="hs" tabindex="0" aria-label="Caladium Pond, scroll sideways">
-    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="caladium-pond.jpg" alt="Red and green caladium leaves beside a pond and pale stones" loading="lazy" draggable="false"><figcaption><span>01 Caladium Pond</span><span>Render</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="meadow"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">08 / 3D world</p><p class="big">Pink<br>Meadow</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>9 renders</p></div></div>
-    <div class="c3"><p>A pink-sky meadow with chrome figures, a mirrored ring, a rabbit and a deer. Renders.</p></div>
-  </div>
-  <div class="hsbar"><span class="m hsc">01 / 09</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
-  <div class="hs" tabindex="0" aria-label="Pink Meadow, scroll sideways">
-    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="meadow-01.jpg" alt="Pink meadow render 1: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>01 Pink Meadow</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="meadow-02.jpg" alt="Pink meadow render 2: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>02 Pink Meadow</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="meadow-03.jpg" alt="Pink meadow render 3: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>03 Pink Meadow</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="04"><img src="meadow-04.jpg" alt="Pink meadow render 4: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>04 Pink Meadow</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="05"><img src="meadow-05.jpg" alt="Pink meadow render 5: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>05 Pink Meadow</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="06"><img src="meadow-06.jpg" alt="Pink meadow render 6: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>06 Pink Meadow</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="07"><img src="meadow-07.jpg" alt="Pink meadow render 7: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>07 Pink Meadow</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="08"><img src="meadow-08.jpg" alt="Pink meadow render 8: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>08 Pink Meadow</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="09"><img src="meadow-09.jpg" alt="Pink meadow render 9: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"><figcaption><span>09 Pink Meadow</span><span>Render</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="dusk-garden"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">09 / 3D world</p><p class="big">Dusk<br>Garden</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>1 render</p></div></div>
-    <div class="c3"><p>A giant cat looking over a garden wall at dusk, with a pink tree and a misty pond. A render.</p></div>
-  </div>
-  
-  <div class="hs" tabindex="0" aria-label="Dusk Garden, scroll sideways">
-    <figure class="hi img" style="--ar:1.7778" data-n="01"><img src="dusk-cat.jpg" alt="A giant cat looking over a garden wall at dusk, with a pink tree and a misty pond" loading="lazy" draggable="false"><figcaption><span>01 Dusk Garden</span><span>Render</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj proj3d" id="temple"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">10 / 3D world</p><p class="big">Ice<br>Temple</p></div>
-    <div class="meta"><div><p class="m">Includes</p><p>3 renders</p></div></div>
-    <div class="c3"><p>A ruined temple and obelisk among frozen mountains, shown by day, at dusk and at night.</p></div>
-  </div>
-  <div class="hsbar"><span class="m hsc">01 / 03</span><button type="button" class="hsp" aria-label="Previous">Prev</button><button type="button" class="hsn" aria-label="Next">Next</button></div>
-  <div class="hs" tabindex="0" aria-label="Ice Temple, scroll sideways">
-    <figure class="hi img" style="--ar:1.4194" data-n="01"><img src="ice-temple.jpg" alt="A ruined temple and obelisk among frozen mountains" loading="lazy" draggable="false"><figcaption><span>01 Ice Temple</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="02"><img src="temple-dusk.jpg" alt="The same temple at dusk with golden light" loading="lazy" draggable="false"><figcaption><span>02 Ice Temple</span><span>Render</span></figcaption></figure>
-    <figure class="hi img" style="--ar:1.4194" data-n="03"><img src="temple-night.jpg" alt="The temple at night lit by glowing lamps" loading="lazy" draggable="false"><figcaption><span>03 Ice Temple</span><span>Render</span></figcaption></figure>
-  </div>
-</div></section>
-<section class="sec proj" id="blender"><div class="pad">
-  <div class="cols">
-    <div class="c1"><p class="m" style="margin-bottom:18px">3D / Process</p><p class="big">Behind<br>the Scenes</p></div>
-    <div class="meta"><div><p class="m">Software</p><p>Blender</p></div><div><p class="m">What you see</p><p>Scenes in progress: figures sculpted and posed, sets blocked out in grey, then lit and dressed</p></div><div><p class="m">Recording</p><p>Viewport screen recording, 15 seconds</p></div></div>
-    <div class="c3"><p>A look behind the 3D worlds above. These are screenshots and a screen recording from my Blender scenes while they are still being built, from the first blocked-out forms to the lit, detailed set.</p></div>
-  </div>
-  <div class="gal wide">
-    <figure class="vid" style="aspect-ratio:720/402"><video class="clip" muted loop playsinline preload="auto" poster="blender-clip.jpg" data-src="blender-clip.mp4" data-fallback="blender-clip.webp" data-alt="Screen recording of a 3D scene in the Blender viewport" aria-label="Screen recording of a 3D scene in the Blender viewport"></video></figure>
-    <figure><img src="blender-01.jpg" width="1400" height="723" alt="Blender viewport screenshot 1 from a 3D scene in progress" loading="lazy"></figure>
-    <figure><img src="blender-02.jpg" width="1400" height="723" alt="Blender viewport screenshot 2 from a 3D scene in progress" loading="lazy"></figure>
-    <figure><img src="blender-03.jpg" width="1400" height="723" alt="Blender viewport screenshot 3 from a 3D scene in progress" loading="lazy"></figure>
-    <figure><img src="blender-06.jpg" width="1400" height="716" alt="Blender viewport screenshot 6 from a 3D scene in progress" loading="lazy"></figure>
-    <figure><img src="blender-07.jpg" width="1400" height="716" alt="Blender viewport screenshot 7 from a 3D scene in progress" loading="lazy"></figure>
-    <figure><img src="blender-08.jpg" width="1400" height="716" alt="Blender viewport screenshot 8 from a 3D scene in progress" loading="lazy"></figure>
-    <figure><img src="blender-09.jpg" width="1400" height="716" alt="Blender viewport screenshot 9 from a 3D scene in progress" loading="lazy"></figure>
-  </div>
-</div></section>
-<section class="sec" id="confidential"><div class="pad cols">
-  <div class="c1"><p class="m">Confidential work</p></div>
-  <div></div>
-  <div class="c3 nda">
-    <p>Most of my recent professional 3D and design work is under NDA and cannot be shared on any public link.</p>
-    <p class="m">I am happy to walk you through it in person or on a call. Just ask.</p>
-  </div>
-</div></section>
-
-<section class="sec" id="equal-fields"><div class="pad cols">
-  <div class="c1"><p class="m" style="margin-bottom:18px">End-semester project / Atlas SkillTech University</p><p class="big">Equal<br>Fields</p></div>
-  <div><p class="m">Role</p><p>Futures &amp; Innovation Strategist</p><p class="m" style="margin-top:22px">Team</p><p>Sian Mendonca<br>Aniket Pandirkar<br>Jiya Galla<br>Sanskriti Jain</p><p class="m" style="margin-top:22px">Faculty</p><p>Prof. Divya Vijaychandran</p></div>
-  <div class="c3">
-    <p>Almost six months of research went into one idea: bring sport to everyone in the country, whatever their background. Equal Fields is a national sports innovation lab that closes the gap between grassroots play and elite performance.</p>
-    <p>The lab works in three stages: insight from athletes and coaches in the field, devices engineered and serialised at scale, and a data loop that makes each product smarter the more people use it. We also planned a partnership with an NGO that runs a library on wheels, so sport could reach communities where they already are.</p>
-    <p>My part was scanning global trends in sport, wellness and tech to shape future-ready products, spaces and narratives that can scale across India.</p>
-    <ul class="list"><li><span>Athlete Tracking System</span><span class="m">01</span></li><li><span>Smart Yoga Pants</span><span class="m">02</span></li><li><span>AR/VR Sports Learning Game</span><span class="m">03</span></li></ul>
-    <a class="btn" href="https://equalfields.framer.website/" target="_blank" rel="noopener">View the project</a>
-  </div>
-</div></section>
-
-<section class="sec" id="experience"><div class="pad">
-  <p class="m" style="margin-bottom:28px">Experience / selected roles</p>
-  <ul class="exp">
-    <li><span class="m">2026</span><span>West Elm India</span><span class="m">Interior Stylist. Client design and sales, 3D visualisations and AutoCAD layouts, site visits and styling, showroom visual merchandising. Styled Roha Villa from selection to shoot day. Reached 150% of target in my second month.</span></li>
-    <li><span class="m">2025</span><span>Mono Architecture</span><span class="m">Creative Producer and Designer, senior-most on the shoot days. Styled and sourced the talk-show sets, wrote the scripts, questionnaires and games, hosted 25+ leading Indian designers, ran the creatives and social media, and edited two editions of the publication.</span></li>
-    <li><span class="m">2025</span><span>The Last Goldfish</span><span class="m">Interior design studio, worked alongside my role at Mono. Took the homes Kala and Deco from 3D to site: selection, sizing, sourcing and installation, with direct client contact. Both featured in Architectural Digest India.</span></li>
-    <li><span class="m">2023</span><span>Better Alt / AlcoveDesigns</span><span class="m">Product and visual design for a US startup. Social media and 3D lookbook work for an architectural and interior design studio.</span></li>
-    <li><span class="m">2021 - now</span><span>Ethereal Rocks</span><span class="m">Founder. Built and grew a crystals brand with its own e-commerce site and a furniture line.</span></li>
-  </ul>
-  <p class="m" style="margin-top:26px">Tools / AutoCAD, SketchUp, Blender, Adobe Suite, Lightroom. Also / Space planning, Vastu consultation, furniture design, creative direction.</p>
-  <p class="m" style="margin:56px 0 28px">Education</p>
-  <ul class="exp">
-    <li><span class="m">Graduated</span><span>ISDI Atlas SkillTech University / Parsons</span><span class="m">Bachelor of Design (B.Des), Interior Design. Projects include Equal Fields, my end-semester research project.</span></li>
-    <li><span class="m">Before</span><span>Mithibai College for Commerce</span><span class="m">Junior college.</span></li>
-  </ul>
-  <a class="dl" href="Sanskriti-Jain-Resume.pdf" download="Sanskriti-Jain-Resume.pdf">Download resume (PDF)</a>
-</div></section>
-
-<section class="sec" id="contact"><div class="pad cols">
-  <div class="c1"><p class="m">Contact</p></div>
-  <div></div>
-  <div class="c3">
-    <p>Open to relocate. Let us make something.</p>
-    <div class="rows">
-      <div class="row"><span class="m">Email</span><b id="em">sansjain777@gmail.com</b><button class="copy" data-t="em">Copy</button></div>
-      <div class="row"><span class="m">Phone</span><b id="ph">+91 83694 06911</b><button class="copy" data-t="ph">Copy</button></div>
-      <div class="row"><span class="m">LinkedIn</span><a href="https://www.linkedin.com/in/sanskriti-jain-27b2321b9" target="_blank" rel="noopener">sanskriti-jain-27b2321b9</a></div>
-      <div class="row"><span class="m">Instagram</span><a href="https://www.instagram.com/s4nsxzy" target="_blank" rel="noopener">@s4nsxzy</a></div>
+</section>
+      <section class="page pgp" id="pg-playground" data-tab="playground">
+  <h1 class="ttl">Playground</h1>
+  <div class="pgwrap" id="pgwrap">
+    <div class="pgcanvas" id="pgcanvas" data-lb>
+      <p class="hand pgnote"><span>HEY!</span><br><span>THIS IS MY</span><br><span>WORLD</span></p>
+      <p class="hand pgswipe">swipe<svg viewBox="0 0 70 14" aria-hidden="true"><path d="M2 8c14-3 36-3 64-1M66 7l-8-5M66 7l-9 5" fill="none" stroke="#1c1c1c" stroke-width="2" stroke-linecap="round"/></svg></p>
+      <figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(01)</span><span class="hl h1c">The Fountain Field</span></span><img src="fountain-meadow.jpg" alt="A stone fountain in a wildflower meadow under a grey sky" loading="lazy" draggable="false"></figure><figure class="pgt vd" data-ar="1.7778"><span class="pn"><span class="num">(02)</span></span><video class="clip" muted loop playsinline preload="none" poster="fountain-clip.jpg" data-src="fountain-clip.mp4" data-fallback="fountain-clip.webp" data-alt="Looping clip of water pouring in a stone fountain" aria-label="Looping clip of water pouring in a stone fountain"></video></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(03)</span></span><img src="fountain-02.jpg" alt="Wildflowers and tall grass with a stone tower and fountain in the mist" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(04)</span></span><img src="fountain-03.jpg" alt="Water falling into the basin of a stone fountain" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(05)</span></span><img src="fountain-04.jpg" alt="Purple and yellow wildflowers in front of the fountain" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(06)</span></span><img src="fountain-05.jpg" alt="Yellow flowers in the foreground of the fountain meadow" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(07)</span><span class="hl h2c">Metro</span></span><img src="metro-01.jpg" alt="Metro station render 1: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(08)</span></span><img src="metro-02.jpg" alt="Metro station render 2: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(09)</span></span><img src="metro-03.jpg" alt="Metro station render 3: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(10)</span></span><img src="metro-04.jpg" alt="Metro station render 4: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(11)</span></span><img src="metro-05.jpg" alt="Metro station render 5: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(12)</span></span><img src="metro-06.jpg" alt="Metro station render 6: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(13)</span></span><img src="metro-07.jpg" alt="Metro station render 7: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(14)</span></span><img src="metro-08.jpg" alt="Metro station render 8: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(15)</span></span><img src="metro-09.jpg" alt="Metro station render 9: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(16)</span></span><img src="metro-10.jpg" alt="Metro station render 10: a concrete underground station with escalators" loading="lazy" draggable="false"></figure><figure class="pgt vd" data-ar="1.7778"><span class="pn"><span class="num">(17)</span><span class="hl h3c">Mindweb</span></span><video class="clip" muted loop playsinline preload="none" poster="mindweb-clip.jpg" data-src="mindweb-clip.mp4" data-fallback="mindweb-clip.webp" data-alt="Looping clip of a plane landing over a road with an overturned car, an ambulance and a deer" aria-label="Looping clip of a plane landing over a road with an overturned car, an ambulance and a deer"></video></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(18)</span><span class="hl h4c">Red Rain</span></span><img src="red-figure.jpg" alt="A red spiked figure in a rainy night garden next to a wet floor sign" loading="lazy" draggable="false"></figure><figure class="pgt vd" data-ar="1.7778"><span class="pn"><span class="num">(19)</span></span><video class="clip" muted loop playsinline preload="none" poster="red-rain-clip.jpg" data-src="red-rain-clip.mp4" data-fallback="red-rain-clip.webp" data-alt="Looping clip of red spiked figures in a rainy night garden" aria-label="Looping clip of red spiked figures in a rainy night garden"></video></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(20)</span></span><img src="red-03.jpg" alt="A wide view of the rainy garden with two glowing red figures" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(21)</span></span><img src="red-04.jpg" alt="A close-up of a red figure covered in golden spikes" loading="lazy" draggable="false"></figure><figure class="pgt vd" data-ar="1.7778"><span class="pn"><span class="num">(22)</span></span><video class="clip" muted loop playsinline preload="none" poster="red-rain-2-clip.jpg" data-src="red-rain-2-clip.mp4" data-fallback="red-rain-2-clip.webp" data-alt="Looping close-up clip of a red spiked figure" aria-label="Looping close-up clip of a red spiked figure"></video></figure><figure class="pgt vd" data-ar="1.7778"><span class="pn"><span class="num">(23)</span><span class="hl h1c">Backrooms</span></span><video class="clip" muted loop playsinline preload="none" poster="backrooms-clip.jpg" data-src="backrooms-clip.mp4" data-fallback="backrooms-clip.webp" data-alt="Looping clip of a red-lit corridor of patterned walls" aria-label="Looping clip of a red-lit corridor of patterned walls"></video></figure><figure class="pgt vd" data-ar="1.7778"><span class="pn"><span class="num">(24)</span><span class="hl h2c">Dusk Monolith</span></span><video class="clip" muted loop playsinline preload="none" poster="dusk-moon-clip.jpg" data-src="dusk-moon-clip.mp4" data-fallback="dusk-moon-clip.webp" data-alt="Looping clip of a dark figure against a pale moon at dusk" aria-label="Looping clip of a dark figure against a pale moon at dusk"></video></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(25)</span></span><img src="dusk-table.jpg" alt="A dark figure beside a table under a ringed sky at dusk" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(26)</span></span><img src="dusk-02.jpg" alt="A close view of the dark figure in front of a pale moon" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(27)</span></span><img src="dusk-03.jpg" alt="A tall dark monolith on a dusk hillside" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(28)</span></span><img src="dusk-04.jpg" alt="Two small figures walking toward the monolith under a ring in the sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(29)</span><span class="hl h3c">Caladium Pond</span></span><img src="caladium-pond.jpg" alt="Red and green caladium leaves beside a pond and pale stones" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(30)</span><span class="hl h4c">Pink Meadow</span></span><img src="meadow-01.jpg" alt="Pink meadow render 1: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(31)</span></span><img src="meadow-02.jpg" alt="Pink meadow render 2: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(32)</span></span><img src="meadow-03.jpg" alt="Pink meadow render 3: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(33)</span></span><img src="meadow-04.jpg" alt="Pink meadow render 4: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(34)</span></span><img src="meadow-05.jpg" alt="Pink meadow render 5: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(35)</span></span><img src="meadow-06.jpg" alt="Pink meadow render 6: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(36)</span></span><img src="meadow-07.jpg" alt="Pink meadow render 7: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(37)</span></span><img src="meadow-08.jpg" alt="Pink meadow render 8: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(38)</span></span><img src="meadow-09.jpg" alt="Pink meadow render 9: chrome figures, a mirrored ring and wildflowers under a pink sky" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.7778"><span class="pn"><span class="num">(39)</span><span class="hl h1c">Dusk Garden</span></span><img src="dusk-cat.jpg" alt="A giant cat looking over a garden wall at dusk, with a pink tree and a misty pond" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(40)</span><span class="hl h2c">Ice Temple</span></span><img src="ice-temple.jpg" alt="A ruined temple and obelisk among frozen mountains" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(41)</span></span><img src="temple-dusk.jpg" alt="The same temple at dusk with golden light" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.4194"><span class="pn"><span class="num">(42)</span></span><img src="temple-night.jpg" alt="The temple at night lit by glowing lamps" loading="lazy" draggable="false"></figure><figure class="pgt vd" data-ar="1.7910"><span class="pn"><span class="num">(43)</span><span class="hl h3c">Behind the Scenes</span></span><video class="clip" muted loop playsinline preload="none" poster="blender-clip.jpg" data-src="blender-clip.mp4" data-fallback="blender-clip.webp" data-alt="Screen recording of a 3D scene in the Blender viewport" aria-label="Screen recording of a 3D scene in the Blender viewport"></video></figure><figure class="pgt" data-ar="1.9364"><span class="pn"><span class="num">(44)</span></span><img src="blender-01.jpg" alt="Blender viewport screenshot 1 from a 3D scene in progress" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.9364"><span class="pn"><span class="num">(45)</span></span><img src="blender-02.jpg" alt="Blender viewport screenshot 2 from a 3D scene in progress" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.9364"><span class="pn"><span class="num">(46)</span></span><img src="blender-03.jpg" alt="Blender viewport screenshot 3 from a 3D scene in progress" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.9553"><span class="pn"><span class="num">(47)</span></span><img src="blender-06.jpg" alt="Blender viewport screenshot 6 from a 3D scene in progress" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.9553"><span class="pn"><span class="num">(48)</span></span><img src="blender-07.jpg" alt="Blender viewport screenshot 7 from a 3D scene in progress" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.9553"><span class="pn"><span class="num">(49)</span></span><img src="blender-08.jpg" alt="Blender viewport screenshot 8 from a 3D scene in progress" loading="lazy" draggable="false"></figure><figure class="pgt" data-ar="1.9553"><span class="pn"><span class="num">(50)</span></span><img src="blender-09.jpg" alt="Blender viewport screenshot 9 from a 3D scene in progress" loading="lazy" draggable="false"></figure>
     </div>
   </div>
-</div></section>
-
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbx">Close</button><button class="pv" id="lbp" aria-label="Previous">Prev</button><img id="lbi" alt=""><button class="nx" id="lbn" aria-label="Next">Next</button><span class="m ct2" id="lbc"></span></div>
-
-<footer>
-  <div class="pad"><div class="mark" aria-hidden="true">Sans.</div></div>
-  <div class="pad end"><span>Sanskriti Jain / Portfolio</span><span class="m">Mumbai / 2026</span><span class="m">Index <span id="foot">01</span></span></div>
-</footer>
-
-<script>
-const MODES = { bayer: 0, bayer4: 1, bayer2: 2, halftone: 3, lines: 4, crosshatch: 5, noise: 6, none: 7 };
-const EFFECTS = { erase: 0, reveal: 1, ripple: 2 };
-const MAX_TRAIL = 16;
-const MAX_RIPPLES = 4;
-const MAX_PALETTE = 8;
-const INTRO_SECONDS = 1.8;
-const RIPPLE_SECONDS = 1.6;
-
-const VERTEX = `#version 300 es
-in vec2 aPosition;
-void main() {
-  gl_Position = vec4(aPosition, 0.0, 1.0);
-}`;
-
-const WAVE_FRAGMENT = `#version 300 es
-precision highp float;
-precision highp int;
-uniform vec2 uResolution;
-uniform float uCell;
-uniform float uTime;
-uniform float uWaveSpeed;
-uniform float uWaveFrequency;
-uniform float uWaveAmplitude;
-uniform float uScale;
-uniform float uContrast;
-uniform float uBrightness;
-uniform int uEffect;
-uniform float uRadius;
-uniform float uStrength;
-uniform vec3 uTrail[${MAX_TRAIL}];
-uniform int uTrailCount;
-uniform vec4 uRipples[${MAX_RIPPLES}];
-uniform int uRippleCount;
-uniform float uIntro;
-uniform float uReach;
-out vec4 outColor;
-
-vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
-vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
-vec2 fade(vec2 t) { return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
-
-float cnoise(vec2 P) {
-  vec4 Pi = floor(P.xyxy) + vec4(0.0, 0.0, 1.0, 1.0);
-  vec4 Pf = fract(P.xyxy) - vec4(0.0, 0.0, 1.0, 1.0);
-  Pi = mod289(Pi);
-  vec4 ix = Pi.xzxz;
-  vec4 iy = Pi.yyww;
-  vec4 fx = Pf.xzxz;
-  vec4 fy = Pf.yyww;
-  vec4 i = permute(permute(ix) + iy);
-  vec4 gx = fract(i * (1.0 / 41.0)) * 2.0 - 1.0;
-  vec4 gy = abs(gx) - 0.5;
-  vec4 tx = floor(gx + 0.5);
-  gx = gx - tx;
-  vec2 g00 = vec2(gx.x, gy.x);
-  vec2 g10 = vec2(gx.y, gy.y);
-  vec2 g01 = vec2(gx.z, gy.z);
-  vec2 g11 = vec2(gx.w, gy.w);
-  vec4 norm = taylorInvSqrt(vec4(dot(g00, g00), dot(g01, g01), dot(g10, g10), dot(g11, g11)));
-  g00 *= norm.x;
-  g01 *= norm.y;
-  g10 *= norm.z;
-  g11 *= norm.w;
-  float n00 = dot(g00, vec2(fx.x, fy.x));
-  float n10 = dot(g10, vec2(fx.y, fy.y));
-  float n01 = dot(g01, vec2(fx.z, fy.z));
-  float n11 = dot(g11, vec2(fx.w, fy.w));
-  vec2 fadeXY = fade(Pf.xy);
-  vec2 nx = mix(vec2(n00, n01), vec2(n10, n11), fadeXY.x);
-  return 2.3 * mix(nx.x, nx.y, fadeXY.y);
-}
-
-float fbm(vec2 p) {
-  float value = 0.0;
-  float amp = 1.0;
-  for (int i = 0; i < 4; i++) {
-    value += amp * abs(cnoise(p));
-    p *= uWaveFrequency;
-    amp *= uWaveAmplitude;
-  }
-  return value;
-}
-
-float pattern(vec2 p) {
-  vec2 p2 = p - uTime * uWaveSpeed;
-  return fbm(p + fbm(p2));
-}
-
-void main() {
-  vec2 corner = (gl_FragCoord.xy - 0.5) * uCell;
-  vec2 uv = corner / uResolution - 0.5;
-  uv.x *= uResolution.x / uResolution.y;
-
-  float touch = 0.0;
-  for (int i = 0; i < ${MAX_TRAIL}; i++) {
-    if (i >= uTrailCount) break;
-    vec3 point = uTrail[i];
-    float reach = uRadius * mix(0.55, 1.0, point.z);
-    touch = max(touch, point.z * (1.0 - smoothstep(0.0, reach, length(uv - point.xy))));
-  }
-
-  vec2 warp = vec2(0.0);
-  float ring = 0.0;
-  for (int i = 0; i < ${MAX_RIPPLES}; i++) {
-    if (i >= uRippleCount) break;
-    vec4 ripple = uRipples[i];
-    vec2 delta = uv - ripple.xy;
-    float dist = length(delta);
-    float life = clamp(ripple.z / ${RIPPLE_SECONDS.toFixed(2)}, 0.0, 1.0);
-    float wave = exp(-pow((dist - ripple.z * 0.9) / 0.07, 2.0)) * (1.0 - life) * (1.0 - life) * ripple.w;
-    warp += (dist > 0.0001 ? delta / dist : vec2(0.0)) * wave * 0.035;
-    ring += wave;
-  }
-
-  if (uEffect == 2 && touch > 0.0) {
-    vec3 head = uTrail[0];
-    vec2 delta = uv - head.xy;
-    float dist = length(delta);
-    warp += (dist > 0.0001 ? delta / dist : vec2(0.0)) * sin(dist / max(uRadius, 0.001) * 16.0 - uTime * 7.0) * 0.04 * touch * uStrength;
-  }
-
-  float f = pattern((uv + warp) / uScale);
-  if (uEffect == 0) f -= 0.5 * touch * uStrength;
-  if (uEffect == 1) f += 0.5 * touch * uStrength;
-  f += ring * 0.55;
-  f = (f - 0.5) * uContrast + 0.5 + uBrightness;
-  float show = clamp((uIntro * uReach - length(uv)) / 0.45, 0.0, 1.0);
-  float v = clamp(f, 0.0, 1.0) * show * show * (3.0 - 2.0 * show);
-  outColor = vec4(floor(v * 255.0) / 255.0, fract(v * 255.0), 0.0, 1.0);
-}`;
-
-const DITHER_FRAGMENT = `#version 300 es
-precision highp float;
-precision highp int;
-uniform sampler2D uField;
-uniform ivec2 uFieldSize;
-uniform float uCellDevice;
-uniform int uMode;
-uniform float uColorNum;
-uniform vec3 uWave;
-uniform vec3 uBackground;
-uniform vec3 uPalette[${MAX_PALETTE}];
-uniform int uPaletteCount;
-uniform float uTransparent;
-out vec4 outColor;
-
-const float bayer8[64] = float[64](
-  0.0 / 64.0, 48.0 / 64.0, 12.0 / 64.0, 60.0 / 64.0, 3.0 / 64.0, 51.0 / 64.0, 15.0 / 64.0, 63.0 / 64.0,
-  32.0 / 64.0, 16.0 / 64.0, 44.0 / 64.0, 28.0 / 64.0, 35.0 / 64.0, 19.0 / 64.0, 47.0 / 64.0, 31.0 / 64.0,
-  8.0 / 64.0, 56.0 / 64.0, 4.0 / 64.0, 52.0 / 64.0, 11.0 / 64.0, 59.0 / 64.0, 7.0 / 64.0, 55.0 / 64.0,
-  40.0 / 64.0, 24.0 / 64.0, 36.0 / 64.0, 20.0 / 64.0, 43.0 / 64.0, 27.0 / 64.0, 39.0 / 64.0, 23.0 / 64.0,
-  2.0 / 64.0, 50.0 / 64.0, 14.0 / 64.0, 62.0 / 64.0, 1.0 / 64.0, 49.0 / 64.0, 13.0 / 64.0, 61.0 / 64.0,
-  34.0 / 64.0, 18.0 / 64.0, 46.0 / 64.0, 30.0 / 64.0, 33.0 / 64.0, 17.0 / 64.0, 45.0 / 64.0, 29.0 / 64.0,
-  10.0 / 64.0, 58.0 / 64.0, 6.0 / 64.0, 54.0 / 64.0, 9.0 / 64.0, 57.0 / 64.0, 5.0 / 64.0, 53.0 / 64.0,
-  42.0 / 64.0, 26.0 / 64.0, 38.0 / 64.0, 22.0 / 64.0, 41.0 / 64.0, 25.0 / 64.0, 37.0 / 64.0, 21.0 / 64.0
-);
-
-const float bayer4[16] = float[16](
-  0.0 / 16.0, 8.0 / 16.0, 2.0 / 16.0, 10.0 / 16.0,
-  12.0 / 16.0, 4.0 / 16.0, 14.0 / 16.0, 6.0 / 16.0,
-  3.0 / 16.0, 11.0 / 16.0, 1.0 / 16.0, 9.0 / 16.0,
-  15.0 / 16.0, 7.0 / 16.0, 13.0 / 16.0, 5.0 / 16.0
-);
-
-const float bayer2[4] = float[4](0.0 / 4.0, 2.0 / 4.0, 3.0 / 4.0, 1.0 / 4.0);
-
-float threshold(vec2 cell) {
-  if (uMode == 1) {
-    ivec2 c = ivec2(mod(cell, 4.0));
-    return bayer4[c.y * 4 + c.x];
-  }
-  if (uMode == 2) {
-    ivec2 c = ivec2(mod(cell, 2.0));
-    return bayer2[c.y * 2 + c.x];
-  }
-  if (uMode == 3) {
-    vec2 r = vec2(cell.x + cell.y, cell.x - cell.y) * 0.70710678 / 4.0;
-    return clamp(length(fract(r) - 0.5) * 1.41421356, 0.0, 0.999);
-  }
-  if (uMode == 4) {
-    return abs(fract(cell.y / 4.0) - 0.5) * 2.0 * 0.999;
-  }
-  if (uMode == 5) {
-    float a = abs(fract((cell.x + cell.y) / 6.0) - 0.5) * 2.0;
-    float b = abs(fract((cell.x - cell.y) / 6.0) - 0.5) * 2.0;
-    return min(a, b) * 0.999;
-  }
-  if (uMode == 6) {
-    return fract(52.9829189 * fract(dot(cell, vec2(0.06711056, 0.00583715))));
-  }
-  if (uMode == 7) {
-    return 0.25;
-  }
-  ivec2 c = ivec2(mod(cell, 8.0));
-  return bayer8[c.y * 8 + c.x];
-}
-
-vec3 toSrgb(vec3 c) {
-  c = clamp(c, 0.0, 1.0);
-  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
-}
-
-void main() {
-  vec2 cell = floor(gl_FragCoord.xy / uCellDevice);
-  vec4 sampleValue = texelFetch(uField, clamp(ivec2(cell), ivec2(0), uFieldSize - 1), 0);
-  float f = sampleValue.r + sampleValue.g / 255.0;
-  float t = threshold(cell) - 0.25;
-
-  if (uPaletteCount > 1) {
-    float n = float(uPaletteCount);
-    float v = f + t / (n - 1.0);
-    v = clamp(v - mix(0.2, 0.0, smoothstep(0.45, 0.8, v)), 0.0, 1.0);
-    int index = int(floor(v * (n - 1.0) + 0.5));
-    outColor = vec4(toSrgb(uPalette[index]), 1.0);
-    return;
-  }
-
-  float levels = max(uColorNum, 1.01) - 1.0;
-  if (uTransparent > 0.5) {
-    float v = f + t / levels;
-    v = clamp(v - mix(0.2, 0.0, smoothstep(0.45, 0.8, v)), 0.0, 1.0);
-    float a = floor(v * levels + 0.5) / levels;
-    outColor = vec4(toSrgb(uWave) * a, a);
-    return;
-  }
-
-  float base = dot(uBackground, vec3(0.2126, 0.7152, 0.0722));
-  vec3 offset = (uWave - vec3(base)) * f + t / levels;
-  float luminance = dot(uBackground + offset, vec3(0.2126, 0.7152, 0.0722));
-  offset -= mix(0.2, 0.0, smoothstep(0.45, 0.8, luminance));
-  bool rising = dot(uWave, vec3(0.2126, 0.7152, 0.0722)) >= base;
-  float lower = rising ? 0.0 : -max(uBackground.r, max(uBackground.g, uBackground.b));
-  float upper = rising ? 1.0 - min(uBackground.r, min(uBackground.g, uBackground.b)) : 0.0;
-  offset = floor(clamp(offset, lower, upper) * levels + 0.5) / levels;
-  outColor = vec4(toSrgb(uBackground + offset), 1.0);
-}`;
-
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-const compile = (gl, type, source) => {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  return null;
-};
-
-const link = (gl, fragmentSource) => {
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
-  const program = gl.createProgram();
-  if (!vertex || !fragment || !program) return null;
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
-  gl.bindAttribLocation(program, 0, 'aPosition');
-  gl.linkProgram(program);
-  gl.deleteShader(vertex);
-  gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  const uniforms = {};
-  const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
-  for (let i = 0; i < count; i++) {
-    const info = gl.getActiveUniform(program, i);
-    if (info) uniforms[info.name.replace('[0]', '')] = gl.getUniformLocation(program, info.name);
-  }
-  return { program, uniforms };
-};
-
-const toLinear = value => (value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4));
-
-
-function createDither(container, canvas, opts) {
-  const o = Object.assign({
-    waveSpeed: 0.05, waveFrequency: 3, waveAmplitude: 0.3, waveColor: [0.5, 0.5, 0.5], backgroundColor: [0, 0, 0],
-    colorNum: 4, pixelSize: 2, disableAnimation: false, enableMouseInteraction: true, mouseRadius: 1, ditherMode: 'bayer',
-    palette: [], scale: 1, contrast: 1, brightness: 0, mouseEffect: 'erase', mouseStrength: 1, trail: 0.5, clickRipple: true, intro: true, dpr: undefined
-  }, opts || {});
-  const settingsRef = { current: {
-    waveSpeed: o.waveSpeed, waveFrequency: o.waveFrequency, waveAmplitude: o.waveAmplitude, waveColor: o.waveColor, backgroundColor: o.backgroundColor,
-    colorNum: Math.max(2, o.colorNum), pixelSize: Math.max(1, o.pixelSize), disableAnimation: o.disableAnimation,
-    enableMouseInteraction: o.enableMouseInteraction, mouseRadius: Math.max(0.001, o.mouseRadius), mode: MODES[o.ditherMode] ?? 0,
-    palette: Array.isArray(o.palette) ? o.palette.filter(Boolean).slice(0, MAX_PALETTE) : [], scale: Math.max(0.05, o.scale),
-    contrast: o.contrast, brightness: o.brightness, effect: EFFECTS[o.mouseEffect] ?? 0, mouseStrength: Math.max(0, o.mouseStrength),
-    trail: clamp(o.trail, 0, 1), clickRipple: o.clickRipple, intro: o.intro, dpr: o.dpr
-  } };
-  const wakeRef = { current: null };
-    const gl = canvas?.getContext('webgl2', {
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false,
-      depth: false,
-      stencil: false
-    });
-    if (!container || !canvas || !gl) return null;
-
-    const wave = link(gl, WAVE_FRAGMENT);
-    const dither = link(gl, DITHER_FRAGMENT);
-    if (!wave || !dither) return null;
-
-    const buffer = gl.createBuffer();
-    const vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-    const field = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, field);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    const framebuffer = gl.createFramebuffer();
-
-    const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const cache = new Map();
-    const toColor = value => {
-      if (Array.isArray(value)) return [0, 1, 2].map(i => clamp(Number(value[i]) || 0, 0, 1));
-      const key = String(value);
-      if (cache.has(key)) return cache.get(key);
-      let rgb = [0, 0, 0];
-      if (probe) {
-        probe.clearRect(0, 0, 1, 1);
-        probe.fillStyle = '#000000';
-        probe.fillStyle = key;
-        probe.fillRect(0, 0, 1, 1);
-        const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
-        rgb = [r, g, b].map(channel => toLinear(channel / 255));
-      }
-      cache.set(key, rgb);
-      return rgb;
-    };
-
-    const view = { width: 1, height: 1, ratio: 1, cell: 1, cellCss: 1, cols: 1, rows: 1 };
-    const pointer = { x: 0, y: 0, inside: false, set: false };
-    const trailPoints = [];
-    const ripples = [];
-    const trailData = new Float32Array(MAX_TRAIL * 3);
-    const rippleData = new Float32Array(MAX_RIPPLES * 4);
-    const paletteData = new Float32Array(MAX_PALETTE * 3);
-    const state = {
-      time: 0,
-      hx: 0,
-      hy: 0,
-      presence: 0,
-      reveal: settingsRef.current.intro && !reduce ? 0 : 1
-    };
-    let raf = 0;
-    let last = 0;
-    let visible = true;
-
-    const allocate = () => {
-      const s = settingsRef.current;
-      view.cell = Math.max(1, Math.round(s.pixelSize * view.ratio));
-      view.cellCss = view.cell / view.ratio;
-      view.cols = Math.max(1, Math.ceil(canvas.width / view.cell));
-      view.rows = Math.max(1, Math.ceil(canvas.height / view.cell));
-      gl.bindTexture(gl.TEXTURE_2D, field);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, view.cols, view.rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, field, 0);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    };
-
-    const toUv = (x, y) => {
-      const aspect = view.width / view.height;
-      return [(x / view.width - 0.5) * aspect, -(y / view.height - 0.5)];
-    };
-
-    const render = () => {
-      const s = settingsRef.current;
-      const expected = Math.max(1, Math.round(s.pixelSize * view.ratio));
-      if (expected !== view.cell) allocate();
-
-      let trailCount = 0;
-      for (let i = 0; i < trailPoints.length && trailCount < MAX_TRAIL; i++) {
-        const point = trailPoints[i];
-        if (point.weight <= 0.01) continue;
-        trailData.set([point.x, point.y, point.weight], trailCount * 3);
-        trailCount++;
-      }
-      let rippleCount = 0;
-      for (let i = ripples.length - 1; i >= 0 && rippleCount < MAX_RIPPLES; i--) {
-        rippleData.set([ripples[i].x, ripples[i].y, ripples[i].age, 1], rippleCount * 4);
-        rippleCount++;
-      }
-
-      const eased = s.intro && !reduce ? state.reveal * state.reveal * (3 - 2 * state.reveal) : 1;
-
-      gl.bindVertexArray(vao);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-      gl.viewport(0, 0, view.cols, view.rows);
-      gl.useProgram(wave.program);
-      const w = wave.uniforms;
-      gl.uniform2f(w.uResolution, canvas.width / view.ratio, canvas.height / view.ratio);
-      gl.uniform1f(w.uCell, view.cellCss);
-      gl.uniform1f(w.uTime, state.time);
-      gl.uniform1f(w.uWaveSpeed, s.waveSpeed);
-      gl.uniform1f(w.uWaveFrequency, s.waveFrequency);
-      gl.uniform1f(w.uWaveAmplitude, s.waveAmplitude);
-      gl.uniform1f(w.uScale, s.scale);
-      gl.uniform1f(w.uContrast, s.contrast);
-      gl.uniform1f(w.uBrightness, s.brightness);
-      gl.uniform1i(w.uEffect, s.effect);
-      gl.uniform1f(w.uRadius, s.mouseRadius);
-      gl.uniform1f(w.uStrength, s.mouseStrength);
-      gl.uniform3fv(w.uTrail, trailData);
-      gl.uniform1i(w.uTrailCount, trailCount);
-      gl.uniform4fv(w.uRipples, rippleData);
-      gl.uniform1i(w.uRippleCount, rippleCount);
-      gl.uniform1f(w.uIntro, eased);
-      gl.uniform1f(w.uReach, 0.5 * Math.hypot(view.width / view.height, 1) + 0.45);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.useProgram(dither.program);
-      const d = dither.uniforms;
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, field);
-      gl.uniform1i(d.uField, 0);
-      gl.uniform2i(d.uFieldSize, view.cols, view.rows);
-      gl.uniform1f(d.uCellDevice, view.cell);
-      gl.uniform1i(d.uMode, s.mode);
-      gl.uniform1f(d.uColorNum, s.colorNum);
-      gl.uniform3fv(d.uWave, toColor(s.waveColor));
-      const transparent = s.backgroundColor === 'transparent';
-      gl.uniform3fv(d.uBackground, transparent ? [0, 0, 0] : toColor(s.backgroundColor));
-      gl.uniform1f(d.uTransparent, transparent ? 1 : 0);
-      s.palette.forEach((value, index) => paletteData.set(toColor(value), index * 3));
-      gl.uniform3fv(d.uPalette, paletteData);
-      gl.uniform1i(d.uPaletteCount, s.palette.length);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    const frame = now => {
-      raf = 0;
-      if (!visible || document.hidden) return;
-      const s = settingsRef.current;
-      const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
-      last = now;
-      if (!s.disableAnimation && !reduce) state.time += dt;
-
-      const engaged = s.enableMouseInteraction && pointer.inside && !reduce;
-      state.presence += ((engaged ? 1 : 0) - state.presence) * (1 - Math.exp(-dt / (engaged ? 0.12 : 0.35)));
-      if (pointer.set) {
-        const [tx, ty] = toUv(pointer.x, pointer.y);
-        const follow = 1 - Math.exp(-dt / 0.06);
-        const moved = Math.hypot(tx - state.hx, ty - state.hy);
-        state.hx += (tx - state.hx) * follow;
-        state.hy += (ty - state.hy) * follow;
-        const decay = Math.exp(-dt / (0.08 + s.trail * 0.7));
-        trailPoints.forEach(point => {
-          point.weight *= decay;
-        });
-        const head = trailPoints[0];
-        if (!head || Math.hypot(head.x - state.hx, head.y - state.hy) > 0.012 || moved > 0.012) {
-          trailPoints.unshift({ x: state.hx, y: state.hy, weight: state.presence });
-        } else {
-          head.x = state.hx;
-          head.y = state.hy;
-          head.weight = state.presence;
-        }
-        if (s.trail <= 0.001) trailPoints.length = Math.min(trailPoints.length, 1);
-        while (
-          trailPoints.length > MAX_TRAIL ||
-          (trailPoints.length > 1 && trailPoints[trailPoints.length - 1].weight < 0.01)
-        ) {
-          trailPoints.pop();
-        }
-      }
-
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        ripples[i].age += dt;
-        if (ripples[i].age >= RIPPLE_SECONDS) ripples.splice(i, 1);
-      }
-
-      if (!s.intro || reduce) state.reveal = 1;
-      else if (state.reveal < 1) state.reveal = Math.min(1, state.reveal + dt / INTRO_SECONDS);
-
-      render();
-      const busy =
-        !s.disableAnimation ||
-        state.reveal < 1 ||
-        ripples.length > 0 ||
-        state.presence > 0.002 ||
-        trailPoints.some(point => point.weight > 0.01);
-      if (busy && !reduce) raf = requestAnimationFrame(frame);
-      else last = 0;
-    };
-
-    const wake = () => {
-      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
-    };
-
-    const resize = () => {
-      const s = settingsRef.current;
-      const width = Math.max(1, container.clientWidth);
-      const height = Math.max(1, container.clientHeight);
-      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
-      view.width = width;
-      view.height = height;
-      canvas.width = Math.max(1, Math.round(width * ratio));
-      canvas.height = Math.max(1, Math.round(height * ratio));
-      view.ratio = canvas.width / width;
-      allocate();
-      render();
-      wake();
-    };
-
-    const locate = event => {
-      const rect = container.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-      pointer.inside = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= rect.width && pointer.y <= rect.height;
-      if (pointer.inside && !pointer.set) {
-        const [x, y] = toUv(pointer.x, pointer.y);
-        state.hx = x;
-        state.hy = y;
-        pointer.set = true;
-      }
-    };
-
-    const onPointerMove = event => {
-      locate(event);
-      wake();
-    };
-
-    const onPointerDown = event => {
-      const s = settingsRef.current;
-      locate(event);
-      if (!pointer.inside || !s.clickRipple || reduce) return;
-      const [x, y] = toUv(pointer.x, pointer.y);
-      ripples.push({ x, y, age: 0 });
-      if (ripples.length > MAX_RIPPLES) ripples.shift();
-      wake();
-    };
-
-    const onPointerUp = event => {
-      if (event.pointerType !== 'mouse') pointer.inside = false;
-    };
-
-    const onPointerLeave = () => {
-      pointer.inside = false;
-    };
-
-    const onVisibility = () => {
-      last = 0;
-      wake();
-    };
-
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(container);
-    const intersection = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-      if (visible) {
-        last = 0;
-        wake();
-      }
-    });
-    intersection.observe(container);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    window.addEventListener('pointerup', onPointerUp, { passive: true });
-    window.addEventListener('pointercancel', onPointerUp, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onPointerLeave);
-    document.addEventListener('visibilitychange', onVisibility);
-    resize();
-
-    let lastDpr = settingsRef.current.dpr;
-    wakeRef.current = () => {
-      const s = settingsRef.current;
-      if (s.dpr !== lastDpr) {
-        lastDpr = s.dpr;
-        resize();
-        return;
-      }
-      if (!raf) render();
-      wake();
-    };
-
-    return () => {
-      cancelAnimationFrame(raf);
-      wakeRef.current = null;
-      resizeObserver.disconnect();
-      intersection.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
-      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
-      document.removeEventListener('visibilitychange', onVisibility);
-      gl.deleteProgram(wave.program);
-      gl.deleteProgram(dither.program);
-      gl.deleteBuffer(buffer);
-      gl.deleteVertexArray(vao);
-      gl.deleteTexture(field);
-      gl.deleteFramebuffer(framebuffer);
-      if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
-    };
-}
-
-
-/* Dither background (ported from React Bits "Dither", dependency-free WebGL2) */
-(function(){
-  var box=document.getElementById('dither'),cv=document.getElementById('ditherCanvas'),root=document.documentElement;
-  if(!box||!cv)return;
-  var inst=null;
-  try{
-    inst=createDither(box,cv,{waveColor:'#bcbcbc',backgroundColor:'#120f17',ditherMode:'bayer',colorNum:4,pixelSize:2,waveSpeed:0.05,waveFrequency:3,waveAmplitude:0.3,mouseEffect:'erase',mouseRadius:0.3});
-  }catch(e){inst=null}
-  if(!inst){box.style.display='none';root.style.setProperty('--p','1');return}      /* no WebGL2: plain light page */
-  var hidden=false;
-  function fade(){
-    var p=Math.min(1,Math.max(0,window.scrollY/(window.innerHeight*0.8)));
-    root.style.setProperty('--p',p.toFixed(3));
-    box.style.opacity=String(1-p);
-    root.classList.toggle('dk',p<0.5);
-    if(p>=1&&!hidden){hidden=true;box.style.display='none'}
-    else if(p<1&&hidden){hidden=false;box.style.display='block'}
-  }
-  root.classList.add('dk');
-  fade();
-  window.addEventListener('scroll',fade,{passive:true});
-  window.addEventListener('resize',fade);
-})();
-</script>
+</section>
+      <section class="page xp" id="pg-experience" data-tab="experience">
+  <h1 class="ttl">Experience</h1>
+  <div style="margin-top:64px"><div class="xrow"><span class="y">2026</span><span class="c">West Elm India</span><span class="d">Interior Stylist. Client design and sales, 3D visualisations and AutoCAD layouts, site visits and styling, showroom visual merchandising. Styled Roha Villa from selection to shoot day. Reached 150% of target in my second month.</span></div><div class="xrow"><span class="y">2025</span><span class="c">Mono Architecture</span><span class="d">Creative Producer and Designer, senior-most on the shoot days. Styled and sourced the talk-show sets, wrote the scripts, questionnaires and games, hosted 25+ leading Indian designers, ran the creatives and social media, and edited two editions of the publication.</span></div><div class="xrow"><span class="y">2025</span><span class="c">The Last Goldfish</span><span class="d">Interior design studio, worked alongside my role at Mono. Took the homes Kala and Deco from 3D to site: selection, sizing, sourcing and installation, with direct client contact. Both featured in Architectural Digest India.</span></div><div class="xrow"><span class="y">2023</span><span class="c">Better Alt / AlcoveDesigns</span><span class="d">Product and visual design for a US startup. Social media and 3D lookbook work for an architectural and interior design studio.</span></div><div class="xrow"><span class="y">2021 - now</span><span class="c">Ethereal Rocks</span><span class="d">Founder. Built and grew a crystals brand with its own e-commerce site and a furniture line.</span></div></div>
+  <p class="xh">Education</p>
+  <div><div class="xrow"><span class="y">Graduated</span><span class="c">ISDI Atlas SkillTech University / Parsons</span><span class="d">Bachelor of Design (B.Des), Interior Design. Projects include Equal Fields, my end-semester research project.</span></div><div class="xrow"><span class="y">Before</span><span class="c">Mithibai College for Commerce</span><span class="d">Junior college.</span></div></div>
+  <p class="xtools">Tools / AutoCAD, SketchUp, Blender, Adobe Suite, Lightroom. Also / Space planning, Vastu consultation, furniture design, creative direction.</p>
+  <div class="xdl"><a class="bk" href="Sanskriti-Jain-Resume.pdf" download="Sanskriti-Jain-Resume.pdf">Download resume (PDF) &#8595;</a></div>
+</section>
+      <section class="page" id="pg-contact" data-tab="contact">
+  <h1 class="ttl">Contact</h1>
+  <p class="cl">Got a space, a story or a game that needs some love? Let&#8217;s talk.</p>
+  <div class="ctable">
+    <div class="crow"><span>Socials</span><span class="links"><a href="https://www.instagram.com/s4nsxzy" target="_blank" rel="noopener">IG &#8594;</a><a href="https://www.linkedin.com/in/sanskriti-jain-27b2321b9" target="_blank" rel="noopener">IN &#8594;</a></span></div>
+    <div class="crow"><span>Email</span><span id="em">sansjain777@gmail.com</span><button type="button" data-copy="em">Copy</button></div>
+    <div class="crow"><span>Phone</span><span id="ph">+91 83694 06911</span><button type="button" data-copy="ph">Copy</button></div>
+    <div class="crow"><span>Resume</span><a href="Sanskriti-Jain-Resume.pdf" download="Sanskriti-Jain-Resume.pdf">Download (PDF) &#8595;</a><span></span></div>
+    <div class="crow"><span>Based in</span><span>Mumbai, open to relocate</span><span></span></div>
+  </div>
+  <form class="cform" id="cform" novalidate>
+    <label><span>Scope</span><select name="scope" id="f-scope"><option>Interior styling</option><option>Creative direction</option><option>3D visualisation</option><option>Game design</option><option>Other</option></select></label>
+    <label><span>Name</span><input name="name" id="f-name" placeholder="Jane Smith" autocomplete="name"></label>
+    <label><span>Email</span><input name="email" id="f-email" type="email" placeholder="jane@email.com" autocomplete="email"></label>
+    <label><span>Message</span><textarea name="message" id="f-msg" placeholder="Write message"></textarea></label>
+    <div class="end"><button class="bk" type="submit">Submit</button><span class="msg" id="cmsg" aria-live="polite"></span></div>
+  </form>
+</section>
+      <div class="fiber" aria-hidden="true"></div>
+    </div>
+    <div class="pointer" aria-hidden="true"><svg viewBox="0 0 50 24"><path d="M48 12C40 4 34 20 26 12S12 6 4 12M4 12l8-6M4 12l7 7" fill="none" stroke="#F2F2EE" stroke-width="1.6" stroke-linecap="round"/></svg><span>my<br>works</span></div>
+  </div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbx" type="button">Close</button><button class="pv" id="lbp" type="button" aria-label="Previous">Prev</button><img id="lbi" alt=""><button class="nx" id="lbn" type="button" aria-label="Next">Next</button><span class="ct" id="lbc"></span></div><img id="pv" alt="">
 <script>
 (function(){
-  /* copy buttons */
-  document.querySelectorAll('.copy').forEach(function(b){
-    b.addEventListener('click',function(){
-      var el=document.getElementById(b.dataset.t);
-      var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
-      try{navigator.clipboard.writeText(el.textContent).then(done,function(){sel(el)})}catch(e){sel(el)}
-    });
+  var TABS=['about','works','playground','experience','contact'];
+  var PROJ=['roha','kala','deco','mono','equal-fields'];
+  var WM={about:'About',works:'Works',playground:'Playground',experience:'Experience',contact:'Contact'};
+  var folder=document.getElementById('folder'),wm=document.getElementById('wm');
+  var tabEls=[].slice.call(document.querySelectorAll('.tab'));
+  var pages={};TABS.forEach(function(t){pages[t]=document.getElementById('pg-'+t)});
+  var wview=document.getElementById('wview');
+  var current='',currentProj='';
+
+  /* split big titles into letters for the reveal */
+  document.querySelectorAll('.ttl').forEach(function(el){
+    var t=el.textContent.trim();el.setAttribute('aria-label',t);el.textContent='';
+    t.split('').forEach(function(ch,i){if(ch===' '){el.appendChild(document.createTextNode(' '));return}var s=document.createElement('span');s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');s.textContent=ch;el.appendChild(s)});
   });
-  function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
 
-  /* videos: load when near view, play only while visible, tap to play if autoplay is blocked */
-  function fallback(v){
-    if(v.dataset.done)return; v.dataset.done='1';
-    var b=v.parentElement&&v.parentElement.querySelector('.pl'); if(b)b.remove();
-    var i=new Image(); i.src=v.dataset.fallback; i.alt=v.dataset.alt; i.loading='lazy';
-    v.replaceWith(i);
+  /* routing: #about #works #playground #experience #contact and #roha #kala #deco #mono #equal-fields */
+  function parse(){
+    var h=(location.hash||'#about').slice(1).toLowerCase();
+    if(TABS.indexOf(h)>-1)return{tab:h,proj:''};
+    if(PROJ.indexOf(h)>-1)return{tab:'works',proj:h};
+    return{tab:'about',proj:''};
   }
-  var vio='IntersectionObserver' in window ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.target._vis)e.target._vis(e.isIntersecting)})},{rootMargin:'250px 0px 250px 0px'}) : null;
+  function show(){
+    var r=parse(),changed=(r.tab!==current||r.proj!==currentProj);
+    folder.dataset.tab=r.tab;
+    tabEls.forEach(function(a){var on=a.dataset.go===r.tab;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    TABS.forEach(function(t){pages[t].classList.toggle('on',t===r.tab)});
+    wm.textContent=WM[r.tab];
+    if(r.tab==='works'){
+      document.querySelectorAll('.wd').forEach(function(d){d.style.display=(r.proj&&d.id==='wd-'+r.proj)?'block':'none'});
+      wview.style.display=r.proj?'none':'block';
+    }
+    if(changed){pages[r.tab].scrollTop=0}
+    if(r.tab==='playground')requestAnimationFrame(layoutPG);
+    document.querySelectorAll('.rail').forEach(function(rl){if(rl._upd)rl._upd()});
+    current=r.tab;currentProj=r.proj;
+    var ttl={about:'Sanskriti Jain - Portfolio',works:'Works - Sanskriti Jain',playground:'Playground - Sanskriti Jain',experience:'Experience - Sanskriti Jain',contact:'Contact - Sanskriti Jain'};
+    document.title=ttl[r.tab];
+  }
+  window.addEventListener('hashchange',show);
+
+  /* clock (Mumbai) */
+  var clk=document.getElementById('clk');
+  function tick(){try{clk.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){clk.textContent=''}}
+  tick();setInterval(tick,1000);
+
+  /* works: grid / list */
+  var tg=document.querySelectorAll('.toggle button');
+  tg.forEach(function(b){b.addEventListener('click',function(){wview.dataset.view=b.dataset.v;tg.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+  var pv=document.getElementById('pv');
+  document.querySelectorAll('.wlist a').forEach(function(a){
+    a.addEventListener('mouseenter',function(){if(a.dataset.img){pv.src=a.dataset.img;pv.style.display='block'}});
+    a.addEventListener('mousemove',function(e){pv.style.left=(e.clientX+24)+'px';pv.style.top=(e.clientY-70)+'px'});
+    a.addEventListener('mouseleave',function(){pv.style.display='none'});
+  });
+
+  /* drag-to-scroll for mouse (touch scrolls natively) */
+  var dragMoved=false;
+  function dragScroll(el){
+    var down=false,sx=0,sl=0;
+    el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a'))return;down=true;dragMoved=false;sx=e.clientX;sl=el.scrollLeft});
+    window.addEventListener('pointermove',function(e){if(!down)return;var d=e.clientX-sx;if(Math.abs(d)>4){dragMoved=true;el.classList.add('drag')}if(dragMoved)el.scrollLeft=sl-d});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;el.classList.remove('drag');setTimeout(function(){dragMoved=false},0)});
+  }
+
+  /* rails */
+  document.querySelectorAll('.rail').forEach(function(rail){
+    dragScroll(rail);
+    var head=rail.previousElementSibling,rc=head&&head.querySelector('.rc'),items=[].slice.call(rail.children),raf=0;
+    function upd(){raf=0;if(!rc)return;var l=rail.scrollLeft,c=0;if(rail.clientWidth>0){for(var k=0;k<items.length;k++){c=k;if(items[k].offsetLeft+items[k].offsetWidth*0.5>l+4)break}}rc.textContent=(c+1<10?'0':'')+(c+1)+' / '+(items.length<10?'0':'')+items.length}
+    rail.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+    if(head)head.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){rail.scrollBy({left:(b.dataset.d==='n'?1:-1)*rail.clientWidth*0.85,behavior:'smooth'})})});
+    rail._upd=upd;upd();
+  });
+
+  /* playground: scattered tiles on a sideways canvas */
+  var pgwrap=document.getElementById('pgwrap'),pgcanvas=document.getElementById('pgcanvas');
+  dragScroll(pgwrap);
+  pgwrap.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){pgwrap.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  var PAT=[[.34,.30],[.40,.07],[.31,.54],[.44,.17],[.35,.47],[.38,.08],[.32,.55],[.42,.22]];
+  function layoutPG(){
+    var H=pgwrap.clientHeight,W=pgwrap.clientWidth;if(!H)return;
+    var tiles=pgcanvas.querySelectorAll('.pgt');
+    var x=Math.max(300,Math.min(520,W*0.6)),prev=null;
+    tiles.forEach(function(t,i){
+      var p=PAT[i%PAT.length],h=Math.round(H*p[0]),ar=parseFloat(t.dataset.ar)||1.4,w=Math.round(h*ar);
+      if(w>W*0.82){w=Math.round(W*0.82);h=Math.round(w/ar)}
+      var top=Math.round(H*p[1]);if(top+h>H-8)top=H-8-h;if(top<26)top=26;
+      var left=x;
+      if(prev){
+        var overlapV=!(top>=prev.top+prev.h+26||top+h<=prev.top-26);
+        left=overlapV?prev.left+prev.w+Math.round(34+((i*37)%50)):prev.left+Math.round(prev.w*0.45)+Math.round(20+((i*29)%40));
+      }
+      t.style.left=left+'px';t.style.top=top+'px';t.style.width=w+'px';t.style.height=h+'px';
+      prev={left:left,w:w,top:top,h:h};
+    });
+    var last=prev?prev.left+prev.w+120:W;pgcanvas.style.width=Math.max(W,last)+'px';
+  }
+  window.addEventListener('resize',function(){if(current==='playground')layoutPG()});
+
+  /* videos: load when near view, play only while visible, Play button if autoplay is blocked */
+  function fallback(v){
+    if(v.dataset.done)return;v.dataset.done='1';
+    var b=v.parentElement&&v.parentElement.querySelector('.play-btn');if(b)b.remove();
+    var i=new Image();i.src=v.dataset.fallback;i.alt=v.dataset.alt||'';i.draggable=false;v.replaceWith(i);
+  }
+  var vio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.target._vis)e.target._vis(e.isIntersecting)})},{rootMargin:'250px 250px 250px 250px'}):null;
   document.querySelectorAll('video.clip').forEach(function(v){
     var fig=v.parentElement,btn=document.createElement('button'),loading=false,loaded=false,inView=!vio;
-    btn.type='button';btn.className='pl';btn.textContent='Play';btn.hidden=true;fig.appendChild(btn);
-    function play(){
-      var p=v.play();
-      if(p&&p.catch)p.catch(function(){btn.hidden=false});
-      setTimeout(function(){if(inView&&loaded&&v.paused)btn.hidden=false},1200);
-    }
+    btn.type='button';btn.className='play-btn';btn.textContent='Play';btn.hidden=true;fig.appendChild(btn);
+    function play(){var p=v.play();if(p&&p.catch)p.catch(function(){btn.hidden=false});setTimeout(function(){if(inView&&loaded&&v.paused)btn.hidden=false},1200)}
     function load(){
-      if(loading||loaded)return; loading=true;
-      fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
-        v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));loaded=true;if(inView)play();
-      }).catch(function(){fallback(v)});
+      if(loading||loaded)return;loading=true;
+      fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));loaded=true;if(inView)play()}).catch(function(){fallback(v)});
     }
     v.addEventListener('playing',function(){btn.hidden=true});
     v.addEventListener('error',function(){fallback(v)});
     btn.addEventListener('click',function(e){e.stopPropagation();btn.hidden=true;v.muted=true;play()});
     fig.addEventListener('click',function(){if(loaded&&v.paused){btn.hidden=true;play()}});
     v._vis=function(vis){inView=vis;if(vis){load();if(loaded)play()}else{v.pause()}};
-    if(vio)vio.observe(v);else{load()}
+    if(vio)vio.observe(v);else load();
   });
 
-  /* 3D projects: one sideways row per project */
-  document.querySelectorAll('.proj3d .hs').forEach(function(hs){
-    var items=[].slice.call(hs.querySelectorAll('.hi')),pad=hs.closest('.pad'),raf=0;
-    var ctr=pad.querySelector('.hsc'),pv=pad.querySelector('.hsp'),nx=pad.querySelector('.hsn');
-    function upd(){
-      raf=0; if(!ctr)return; var left=hs.scrollLeft,cur=0;
-      for(var k=0;k<items.length;k++){cur=k;if(items[k].offsetLeft+items[k].offsetWidth*0.5>left+4)break}
-      ctr.textContent=items[cur].dataset.n+' / '+(items.length<10?'0':'')+items.length;
-    }
-    hs.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
-    if(pv)pv.onclick=function(){hs.scrollBy({left:-hs.clientWidth*0.85,behavior:'smooth'})};
-    if(nx)nx.onclick=function(){hs.scrollBy({left:hs.clientWidth*0.85,behavior:'smooth'})};
-    var down=false,sx=0,sl=0;
-    hs.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.target.closest('button'))return;down=true;sx=e.clientX;sl=hs.scrollLeft;hs.classList.add('drag')});
-    window.addEventListener('pointermove',function(e){if(down)hs.scrollLeft=sl-(e.clientX-sx)});
-    window.addEventListener('pointerup',function(){if(!down)return;down=false;hs.classList.remove('drag')});
-    hs.addEventListener('keydown',function(e){if(e.key==='ArrowRight')hs.scrollBy({left:hs.clientWidth*0.5,behavior:'smooth'});if(e.key==='ArrowLeft')hs.scrollBy({left:-hs.clientWidth*0.5,behavior:'smooth'})});
-    upd();
+  /* lightbox for photos */
+  var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),list=[],li=0;
+  function lshow(){var a=list[li];lbi.src=a.currentSrc||a.src;lbi.alt=a.alt;lbc.textContent=(li+1)+' / '+list.length}
+  document.querySelectorAll('[data-lb]').forEach(function(c){
+    c.addEventListener('click',function(e){
+      var im=e.target.closest('img');if(!im||dragMoved||!c.contains(im)||im.closest('.vd'))return;
+      list=[].slice.call(c.querySelectorAll('figure:not(.vd) img'));li=list.indexOf(im);if(li<0)return;lshow();lb.classList.add('on');
+    });
+  });
+  function lclose(){lb.classList.remove('on');lbi.removeAttribute('src')}
+  document.getElementById('lbx').onclick=lclose;lb.addEventListener('click',function(e){if(e.target===lb)lclose()});
+  document.getElementById('lbp').onclick=function(){li=(li-1+list.length)%list.length;lshow()};
+  document.getElementById('lbn').onclick=function(){li=(li+1)%list.length;lshow()};
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lclose();if(e.key==='ArrowLeft')document.getElementById('lbp').onclick();if(e.key==='ArrowRight')document.getElementById('lbn').onclick()});
+
+  /* copy buttons */
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy),done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1500)};
+      try{navigator.clipboard.writeText(el.textContent.trim()).then(done,function(){sel(el)})}catch(e){sel(el)}
+    });
+  });
+  function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+  /* contact form: opens the visitor's email app with the message filled in */
+  var form=document.getElementById('cform');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(form),scope=d.get('scope')||'Other';
+    var body='Name: '+(d.get('name')||'')+'\nEmail: '+(d.get('email')||'')+'\n\n'+(d.get('message')||'');
+    var url='mailto:sansjain777@gmail.com?subject='+encodeURIComponent('Portfolio enquiry: '+scope)+'&body='+encodeURIComponent(body);
+    document.getElementById('cmsg').textContent='Opening your email app. If nothing opens, write to sansjain777@gmail.com';
+    window.location.href=url;
   });
 
-  /* lightbox */
-  (function(){
-    var box=document.getElementById('lb'),im=document.getElementById('lbi'),cnt=document.getElementById('lbc'),list=[],i=0;
-    function show(){var a=list[i];im.src=a.src;im.alt=a.alt;cnt.textContent=(i+1)+' / '+list.length}
-    function open(g,el){list=[].slice.call(g.querySelectorAll('img:not([data-fallback])'));i=list.indexOf(el);if(i<0)return;show();box.classList.add('on')}
-    function close(){box.classList.remove('on');im.removeAttribute('src')}
-    document.querySelectorAll('.gal').forEach(function(g){g.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&!e.target.closest('.vid'))open(g,e.target)})});
-    document.getElementById('lbx').onclick=close;box.addEventListener('click',function(e){if(e.target===box)close()});
-    document.getElementById('lbp').onclick=function(){i=(i-1+list.length)%list.length;show()};
-    document.getElementById('lbn').onclick=function(){i=(i+1)%list.length;show()};
-    document.addEventListener('keydown',function(e){if(!box.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')document.getElementById('lbp').onclick();if(e.key==='ArrowRight')document.getElementById('lbn').onclick()});
-  })();
+  show();
 })();
-</script>
 
+</script>
 </body>
 </html>
